@@ -1,0 +1,632 @@
+{
+  "schema_version": "1.0",
+  "device_id": "demo-laptop",
+  "sampling_interval_seconds": 300,
+  "samples": [
+    {
+      "timestamp": "2026-10-23T14:00:00+02:00",
+      "cpu": {
+        "usage_percent": 21.4
+      },
+      "ram": {
+        "used_percent": 55.2,
+        "used_bytes": 18966575579,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.0,
+        "used_bytes": 610124980469,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:05:00+02:00",
+      "cpu": {
+        "usage_percent": 55.3
+      },
+      "ram": {
+        "used_percent": 56.6,
+        "used_bytes": 19447611916,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.02,
+        "used_bytes": 610325021446,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:10:00+02:00",
+      "cpu": {
+        "usage_percent": 60.8
+      },
+      "ram": {
+        "used_percent": 59.7,
+        "used_bytes": 20512763805,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.03,
+        "used_bytes": 610425041935,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:15:00+02:00",
+      "cpu": {
+        "usage_percent": 62.7
+      },
+      "ram": {
+        "used_percent": 55.6,
+        "used_bytes": 19104014532,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.05,
+        "used_bytes": 610625082912,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:20:00+02:00",
+      "cpu": {
+        "usage_percent": 57.1
+      },
+      "ram": {
+        "used_percent": 55.2,
+        "used_bytes": 18966575579,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.07,
+        "used_bytes": 610825123889,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:25:00+02:00",
+      "cpu": {
+        "usage_percent": 54.6
+      },
+      "ram": {
+        "used_percent": 58.5,
+        "used_bytes": 20100446945,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.08,
+        "used_bytes": 610925144378,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:30:00+02:00",
+      "cpu": {
+        "usage_percent": 52.3
+      },
+      "ram": {
+        "used_percent": 56.4,
+        "used_bytes": 19378892439,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.1,
+        "used_bytes": 611125185355,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:35:00+02:00",
+      "cpu": {
+        "usage_percent": 59.8
+      },
+      "ram": {
+        "used_percent": 58.8,
+        "used_bytes": 20203526160,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.12,
+        "used_bytes": 611325226332,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:40:00+02:00",
+      "cpu": {
+        "usage_percent": 54.6
+      },
+      "ram": {
+        "used_percent": 59.1,
+        "used_bytes": 20306605375,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.13,
+        "used_bytes": 611425246821,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:45:00+02:00",
+      "cpu": {
+        "usage_percent": 61.7
+      },
+      "ram": {
+        "used_percent": 55.0,
+        "used_bytes": 18897856102,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.15,
+        "used_bytes": 611625287798,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:50:00+02:00",
+      "cpu": {
+        "usage_percent": 61.7
+      },
+      "ram": {
+        "used_percent": 59.9,
+        "used_bytes": 20581483282,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.17,
+        "used_bytes": 611825328775,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T14:55:00+02:00",
+      "cpu": {
+        "usage_percent": 56.1
+      },
+      "ram": {
+        "used_percent": 56.1,
+        "used_bytes": 19275813224,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.18,
+        "used_bytes": 611925349264,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-10-23T15:00:00+02:00",
+      "cpu": {
+        "usage_percent": 63.5
+      },
+      "ram": {
+        "used_percent": 57.4,
+        "used_bytes": 19722489823,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 61.2,
+        "used_bytes": 612125390241,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:00:00+01:00",
+      "cpu": {
+        "usage_percent": 15.9
+      },
+      "ram": {
+        "used_percent": 65.7,
+        "used_bytes": 22574348107,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:05:00+01:00",
+      "cpu": {
+        "usage_percent": 57.7
+      },
+      "ram": {
+        "used_percent": 69.2,
+        "used_bytes": 23776938950,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:10:00+01:00",
+      "cpu": {
+        "usage_percent": 57.1
+      },
+      "ram": {
+        "used_percent": 70.1,
+        "used_bytes": 24086176595,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:15:00+01:00",
+      "cpu": {
+        "usage_percent": 53.0
+      },
+      "ram": {
+        "used_percent": 71.8,
+        "used_bytes": 24670292148,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:20:00+01:00",
+      "cpu": {
+        "usage_percent": 50.7
+      },
+      "ram": {
+        "used_percent": 68.9,
+        "used_bytes": 23673859735,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:25:00+01:00",
+      "cpu": {
+        "usage_percent": 57.4
+      },
+      "ram": {
+        "used_percent": 69.3,
+        "used_bytes": 23811298689,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:30:00+01:00",
+      "cpu": {
+        "usage_percent": 57.9
+      },
+      "ram": {
+        "used_percent": 69.0,
+        "used_bytes": 23708219473,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:35:00+01:00",
+      "cpu": {
+        "usage_percent": 55.6
+      },
+      "ram": {
+        "used_percent": 65.3,
+        "used_bytes": 22436909154,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:40:00+01:00",
+      "cpu": {
+        "usage_percent": 48.4
+      },
+      "ram": {
+        "used_percent": 67.0,
+        "used_bytes": 23021024706,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:45:00+01:00",
+      "cpu": {
+        "usage_percent": 46.2
+      },
+      "ram": {
+        "used_percent": 66.6,
+        "used_bytes": 22883585753,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:50:00+01:00",
+      "cpu": {
+        "usage_percent": 46.5
+      },
+      "ram": {
+        "used_percent": 66.9,
+        "used_bytes": 22986664968,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T20:55:00+01:00",
+      "cpu": {
+        "usage_percent": 54.5
+      },
+      "ram": {
+        "used_percent": 67.6,
+        "used_bytes": 23227183136,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-20T21:00:00+01:00",
+      "cpu": {
+        "usage_percent": 50.6
+      },
+      "ram": {
+        "used_percent": 66.5,
+        "used_bytes": 22849226014,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.3,
+        "used_bytes": 783160425750,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:00:00+01:00",
+      "cpu": {
+        "usage_percent": 17.7
+      },
+      "ram": {
+        "used_percent": 87.4,
+        "used_bytes": 30030411333,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.4,
+        "used_bytes": 784160630636,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:05:00+01:00",
+      "cpu": {
+        "usage_percent": 79.7
+      },
+      "ram": {
+        "used_percent": 84.1,
+        "used_bytes": 28896539967,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.42,
+        "used_bytes": 784360671613,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:10:00+01:00",
+      "cpu": {
+        "usage_percent": 72.6
+      },
+      "ram": {
+        "used_percent": 85.3,
+        "used_bytes": 29308856827,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.43,
+        "used_bytes": 784460692102,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:15:00+01:00",
+      "cpu": {
+        "usage_percent": 72.5
+      },
+      "ram": {
+        "used_percent": 81.8,
+        "used_bytes": 28106265985,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.45,
+        "used_bytes": 784660733079,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:20:00+01:00",
+      "cpu": {
+        "usage_percent": 84.8
+      },
+      "ram": {
+        "used_percent": 84.4,
+        "used_bytes": 28999619182,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.47,
+        "used_bytes": 784860774056,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:25:00+01:00",
+      "cpu": {
+        "usage_percent": 78.4
+      },
+      "ram": {
+        "used_percent": 84.8,
+        "used_bytes": 29137058136,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.48,
+        "used_bytes": 784960794545,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:30:00+01:00",
+      "cpu": {
+        "usage_percent": 82.6
+      },
+      "ram": {
+        "used_percent": 85.8,
+        "used_bytes": 29480655519,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.5,
+        "used_bytes": 785160835522,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:35:00+01:00",
+      "cpu": {
+        "usage_percent": 73.4
+      },
+      "ram": {
+        "used_percent": 78.3,
+        "used_bytes": 26903675142,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.52,
+        "used_bytes": 785360876499,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:40:00+01:00",
+      "cpu": {
+        "usage_percent": 74.7
+      },
+      "ram": {
+        "used_percent": 80.7,
+        "used_bytes": 27728308862,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.53,
+        "used_bytes": 785460896988,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:45:00+01:00",
+      "cpu": {
+        "usage_percent": 73.2
+      },
+      "ram": {
+        "used_percent": 87.4,
+        "used_bytes": 30030411333,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.55,
+        "used_bytes": 785660937965,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:50:00+01:00",
+      "cpu": {
+        "usage_percent": 83.1
+      },
+      "ram": {
+        "used_percent": 81.1,
+        "used_bytes": 27865747816,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.57,
+        "used_bytes": 785860978942,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T14:55:00+01:00",
+      "cpu": {
+        "usage_percent": 79.8
+      },
+      "ram": {
+        "used_percent": 82.0,
+        "used_bytes": 28174985461,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.58,
+        "used_bytes": 785960999431,
+        "total_bytes": 1000204886016
+      }
+    },
+    {
+      "timestamp": "2026-11-21T15:00:00+01:00",
+      "cpu": {
+        "usage_percent": 83.7
+      },
+      "ram": {
+        "used_percent": 82.6,
+        "used_bytes": 28381143891,
+        "total_bytes": 34359738368
+      },
+      "disk": {
+        "used_percent": 78.6,
+        "used_bytes": 786161040408,
+        "total_bytes": 1000204886016
+      }
+    }
+  ],
+  "timezone": "Europe/Berlin"
+}

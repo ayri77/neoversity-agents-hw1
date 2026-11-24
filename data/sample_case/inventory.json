@@ -1,0 +1,4135 @@
+{
+  "schema_version": "1.0",
+  "device_id": "demo-laptop",
+  "snapshots": [
+    {
+      "collected_at": "2026-10-22T03:00:00+02:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-23T03:00:00+02:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-24T03:00:00+02:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-25T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-26T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-27T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-28T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-29T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-30T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-10-31T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-01T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-02T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-03T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-04T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-05T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-06T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-07T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-08T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-09T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-10T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-11T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2314"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "566.36"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-12T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-13T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-14T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "Notion",
+            "version": "4.2.0",
+            "publisher": "Notion Labs"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Notion",
+            "command": "Notion.exe --startup",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-15T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-16T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-17T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "130.0.6723.70",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-18T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "131.0.6778.86",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-19T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "131.0.6778.86",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-20T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "131.0.6778.86",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-21T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "131.0.6778.86",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "collected_at": "2026-11-22T03:00:00+01:00",
+      "sections": {
+        "hardware": [
+          {
+            "name": "Demo Laptop 16",
+            "type": "laptop",
+            "manufacturer": "Demo",
+            "model": "Demo Laptop 16",
+            "cpu": "8-core x86_64",
+            "ram_total_bytes": 34359738368,
+            "disk_total_bytes": 1000204886016
+          }
+        ],
+        "os": [
+          {
+            "name": "Windows 11",
+            "edition": "Pro",
+            "version": "24H2",
+            "build": "26100.2605"
+          }
+        ],
+        "drivers": [
+          {
+            "device": "GPU (discrete)",
+            "provider": "NVIDIA",
+            "version": "572.16"
+          },
+          {
+            "device": "GPU (integrated)",
+            "provider": "Intel",
+            "version": "32.0.101.6078"
+          },
+          {
+            "device": "Wi-Fi",
+            "provider": "Intel",
+            "version": "23.80.0.4"
+          },
+          {
+            "device": "Audio",
+            "provider": "Realtek",
+            "version": "6.0.9733.1"
+          }
+        ],
+        "software": [
+          {
+            "name": "Python",
+            "version": "3.12.7",
+            "publisher": "Python Software Foundation"
+          },
+          {
+            "name": "Visual Studio Code",
+            "version": "1.94.2",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Google Chrome",
+            "version": "131.0.6778.86",
+            "publisher": "Google"
+          },
+          {
+            "name": "7-Zip",
+            "version": "24.08",
+            "publisher": "Igor Pavlov"
+          },
+          {
+            "name": "Docker Desktop",
+            "version": "4.36.0",
+            "publisher": "Docker Inc."
+          },
+          {
+            "name": "Steam",
+            "version": "3.0",
+            "publisher": "Valve"
+          }
+        ],
+        "startup": [
+          {
+            "name": "OneDrive",
+            "command": "OneDrive.exe /background",
+            "enabled": true
+          },
+          {
+            "name": "SecurityHealth",
+            "command": "SecurityHealthSystray.exe",
+            "enabled": true
+          },
+          {
+            "name": "Docker Desktop",
+            "command": "Docker Desktop.exe -Autostart",
+            "enabled": true
+          },
+          {
+            "name": "Steam",
+            "command": "steam.exe -silent",
+            "enabled": true
+          }
+        ],
+        "services": [
+          {
+            "name": "WSearch",
+            "display_name": "Windows Search",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "SysMain",
+            "display_name": "SysMain",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Spooler",
+            "display_name": "Print Spooler",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "wuauserv",
+            "display_name": "Windows Update",
+            "status": "stopped",
+            "start_type": "manual"
+          },
+          {
+            "name": "com.docker.service",
+            "display_name": "Docker Desktop Service",
+            "status": "running",
+            "start_type": "auto"
+          },
+          {
+            "name": "Steam Client Service",
+            "display_name": "Steam Client Service",
+            "status": "stopped",
+            "start_type": "manual"
+          }
+        ]
+      }
+    }
+  ],
+  "timezone": "Europe/Berlin"
+}
