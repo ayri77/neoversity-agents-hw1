@@ -39,3 +39,13 @@ def now() -> datetime:
 
 MAX_SNAPSHOT_AGE_HOURS = 24 * 3
 RETURN_STALE_INVENTORY = True
+
+MAX_STEPS = 10
+AGENT_TIMEOUT_S = 180
+
+LLM_PROVIDER = "ollama" # "ollama"/"openai"
+LLM_MODEL = "gemma4:12b" # "gemma4:12b"/"qwen3.5:latest"/"qwen3.5:4b"/"gpt-6-luna"
+
+LLM_TEMPERATURE = 0 # determenistic answer
+LLM_REQUEST_TIMEOUT_S = 30
+LLM_COLD_START_TIMEOUT = 120

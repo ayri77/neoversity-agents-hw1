@@ -37,22 +37,22 @@ def _end_less_now(v:datetime) -> datetime:
 
 LocalDatetime = Annotated[datetime, AfterValidator(_convert_to_config_timezone), AfterValidator(_end_less_now)]
 
-def _normalize_choices(v: Any, allowed: tuple[str], choiсes_name: str) -> list[str]:    
+def _normalize_choices(v: Any, allowed: tuple[str], choices_name: str) -> list[str]:    
     """ Нормалізація обраних секцій, метрик: перевести в нижній регістр та перевірити на валідність"""
     if isinstance(v, str):
         v = [v]
     if not isinstance(v, list):
-        raise ValueError(f"{choiсes_name.capitalize()} повинні бути списком з рядків")
+        raise ValueError(f"{choices_name.capitalize()} повинні бути списком з рядків")
     if not all(isinstance(item, str) for item in v):
-        raise ValueError(f"{choiсes_name.capitalize()} повинні бути списком з рядків")
+        raise ValueError(f"{choices_name.capitalize()} повинні бути списком з рядків")
     
     v = [item.lower().strip() for item in v]
     bad = [item for item in v if item not in allowed]
     if bad:   
         # якщо є невідомі, то повертаємо помилку
         raise ValueError(
-            f"Невідомі {choiсes_name}: {', '.join(bad)}. "
-            f"Допустимі {choiсes_name}: {', '.join(allowed)}"
+            f"Невідомі {choices_name}: {', '.join(bad)}. "
+            f"Допустимі {choices_name}: {', '.join(allowed)}"
         )            
 
     # повертаємо список без дублів
