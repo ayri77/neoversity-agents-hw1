@@ -3,7 +3,7 @@ import pytest
 import time
 import config
 
-from agent import AgentState, _find_repeat, _timed_out, _steps_exceeded, guard
+from agent import AgentState, _find_repeat, _timed_out, _steps_exceeded, guard, route, respond
 
 @pytest.mark.parametrize(
     "steps, expected",
@@ -152,3 +152,30 @@ def test_guard_guard_maxsteps_timeout(monkeypatch):
     
     state = AgentState(messages=history_no_repeat, steps=10, started_at=started_at)
     assert guard(state) == {"stop_reason": "timeout"}
+
+
+@pytest.mark.parametrize(
+    "stop_reason, messages, expected",
+    [
+        ("loop", history_repeat, "respond"),
+        (None, history_no_repeat, "tools"),
+        (None, history_no_call, "respond"),
+    ]
+)
+def test_route(stop_reason, messages, expected):
+    state = AgentState(messages=messages, stop_reason=stop_reason)
+    assert route(state) == expected
+
+@pytest.mark.parametrize(
+    "stop_reason, messages, expected",
+    [
+        ("loop", history_no_repeat, "loop"),
+        (None, history_no_call, "sample content"),
+    ]
+)
+def test_respond(stop_reason, messages, expected):
+    state = AgentState(messages=messages, stop_reason=stop_reason)
+    answer = respond(state)
+
+    assert isinstance(answer["messages"][0], AIMessage)
+    assert expected in answer["messages"][0].content

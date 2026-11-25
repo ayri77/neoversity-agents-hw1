@@ -1,3 +1,4 @@
+from email import message
 import time
 
 from langchain_core.messages import AIMessage, HumanMessage
@@ -44,7 +45,7 @@ def _timed_out(started_at: float) -> bool:
 def _steps_exceeded(steps: int) -> bool:
     return steps >= config.MAX_STEPS
 
-def guard(state: AgentState):
+def guard(state: AgentState) -> dict:
 
     if not state["messages"][-1].tool_calls:
         return {}
@@ -61,13 +62,38 @@ def guard(state: AgentState):
     return {}
 
 
+def route(state: AgentState) -> str:
+    if state["stop_reason"]:
+        return "respond"
+    if state["messages"][-1].tool_calls: 
+        return "tools"
+    
+    return "respond"
+
+
+def respond(state: AgentState) -> dict:
+    if state["stop_reason"]:
+        result = AIMessage(content=f"Агент зупинився з причини {state['stop_reason']}")
+    else:
+        result = AIMessage(content=f"Відповідь: {state['messages'][-1].content}")
+    return {"messages": [result]}
+
+
 def build_graph():
+    
     builder = StateGraph(AgentState)
+    
     builder.add_node("agent", agent)
+    builder.add_node("guard", guard)
+    builder.add_node("respond", respond)
     builder.add_node("tools", ToolNode([get_inventory, get_resource_metrics, compare_snapshots]))
+    
     builder.add_edge(START, "agent")
-    builder.add_edge("agent", "tools")
-    builder.add_edge("tools", END)
+    builder.add_edge("agent", "guard")
+    builder.add_conditional_edges("guard", route, ["tools", "respond"])
+    builder.add_edge("tools", "agent")
+    builder.add_edge("respond", END)
+    
     return builder.compile()
 
 if __name__ == "__main__":
@@ -86,3 +112,5 @@ if __name__ == "__main__":
     for m in out["messages"]:
         m.pretty_print()
     print("steps =", out["steps"])
+    print("stop_reason =", out["stop_reason"])
+
