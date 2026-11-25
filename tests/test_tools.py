@@ -3,15 +3,15 @@ import typing
 from pydantic import ValidationError
 
 from datetime import datetime, timedelta
-from config import timezone
 import config
 
 from tools import MetricsInput, ALL_METRICS, get_resource_metrics, _summarize
 from tools import InventoryInput, ALL_INVENTORY, _load_inventory, _snapshot_at, _matches, get_inventory
+from tools import CompareInput, _diff_section, compare_snapshots
 
 
 def test_metrics_validate_dates():
-    with pytest.raises(ValidationError, match="Початок періоду повинен бути раніше закінчення"):
+    with pytest.raises(ValidationError, match="start не може бути пізніше за end"):
         MetricsInput(start=datetime(2026, 10, 23, 14, 55, 0), end=datetime(2026, 10, 23, 14, 50, 0))
 
 
@@ -19,13 +19,13 @@ def test_metrics_convert_naive_datetime_to_timezone():
     start = datetime(2026, 10, 23, 8, 0, 0)
     end = datetime(2026, 10, 23, 22, 0, 0)
     sample = MetricsInput(start=start, end=end)
-    assert sample.start == start.replace(tzinfo=timezone)
-    assert sample.end == end.replace(tzinfo=timezone)
+    assert sample.start == start.replace(tzinfo=config.timezone)
+    assert sample.end == end.replace(tzinfo=config.timezone)
 
 
 def test_metrics_end_less_now():
     with pytest.raises(ValidationError, match="Кінець періоду повинен бути раніше за поточний час"):
-        MetricsInput(start=datetime(2026, 10, 23, 8, 0, 0), end=datetime.now(timezone) + timedelta(hours=1))
+        MetricsInput(start=datetime(2026, 10, 23, 8, 0, 0), end=datetime.now(config.timezone) + timedelta(hours=1))
 
 
 def test_metrics_remove_duplicates():
@@ -36,7 +36,7 @@ def test_metrics_remove_duplicates():
 def test_metrics_validate_unknown():
     with pytest.raises(
         ValidationError, 
-        match=f"Невідомі метрики: gpu\. Допустимі метрики: {', '.join(typing.get_args(ALL_METRICS))}"
+        match=rf"Невідомі метрики: gpu\. Допустимі метрики: {', '.join(typing.get_args(ALL_METRICS))}"
     ):
         MetricsInput(start=datetime(2026, 10, 23, 8, 0, 0), end=datetime(2026, 10, 23, 22, 0, 0), metrics=["cpu", "ram", "disk", "gpu"])
 
@@ -107,7 +107,7 @@ def test_sections_remove_duplicates():
 def test_sections_validate_unknown():
     with pytest.raises(
         ValidationError, 
-        match=f"Невідомі секції: driver\. Допустимі секції: {', '.join(typing.get_args(ALL_INVENTORY))}"
+        match=rf"Невідомі секції: driver\. Допустимі секції: {', '.join(typing.get_args(ALL_INVENTORY))}"
     ):
         InventoryInput(at=datetime(2026, 10, 23, 8, 0, 0), sections=["hardware", "drivers", "driver"])
 
@@ -325,3 +325,197 @@ def test_inventory_query_not_found(monkeypatch):
     assert snapshot["sections"] == {"hardware": [], "os": [], "drivers": [], "software": [], "startup": [], "services": []}
     assert snapshot["stale"] is False
     assert snapshot["messages"] == ["За запитом нічого не знайдено"]
+
+
+def test_compare_validate_dates():
+    with pytest.raises(ValidationError, match="start має бути раніше за end: моменти порівняння не можуть збігатися"):
+        CompareInput(start=datetime(2026, 10, 23, 14, 55, 0), end=datetime(2026, 10, 23, 14, 50, 0))
+
+
+def test_compare_convert_naive_datetime_to_timezone():
+    start = datetime(2026, 10, 23, 8, 0, 0)
+    end = datetime(2026, 10, 23, 22, 0, 0)
+    sample = CompareInput(start=start, end=end)
+    assert sample.start == start.replace(tzinfo=config.timezone)
+    assert sample.end == end.replace(tzinfo=config.timezone)
+
+
+def test_compare_end_less_now():
+    with pytest.raises(ValidationError, match="Кінець періоду повинен бути раніше за поточний час"):
+        CompareInput(start=datetime(2026, 10, 23, 8, 0, 0), end=datetime.now(config.timezone) + timedelta(hours=1))
+
+
+def test_compare_start_end_equal():
+    with pytest.raises(ValidationError, match="start має бути раніше за end: моменти порівняння не можуть збігатися"):
+        CompareInput(start=datetime(2026, 10, 23, 14, 50, 0), end=datetime(2026, 10, 23, 14, 50, 0))
+
+
+def test_compare_sections():
+    start = datetime(2026, 10, 22, 14, 0, 0)
+    end = datetime(2026, 11, 20, 14, 0, 0)
+    sample = CompareInput(start=start, end=end, sections=["DRIVERS", "drivers"])
+    
+    assert sample.sections == ["drivers"]
+
+
+def test_compare_end_at_default(monkeypatch):
+    temp_now = datetime(2026, 11, 23, 8, 0, 0, tzinfo=config.timezone)
+    monkeypatch.setattr(config, "FIXED_NOW", temp_now)
+    start = datetime(2026, 10, 23, 14, 0, 0)
+    sample = CompareInput(start=start)
+    assert sample.end == temp_now
+
+
+GPU_Nvidia_36 = {"name": "GPU (discrete)", "provider": "NVIDIA", "version": "566.36"}
+GPU_Nvidia_37 = {"name": "GPU (discrete)", "provider": "NVIDIA", "version": "566.37"}
+GPU_Nvidia_36_order = {"version": "566.36", "name": "GPU (discrete)", "provider": "NVIDIA", }
+GPU_Nvidia_empty = {"name": "GPU (discrete)"}
+GPU_Intel = {"name": "GPU (integrated)", "provider": "Intel", "version": "32.0.101.6078"}
+WIFI = {"name": "Wi-Fi", "provider": "Intel", "version": "23.80.0.4"}
+
+EMPTY = {"added": [], "removed": [], "changed": []}
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        pytest.param([GPU_Nvidia_36, GPU_Intel], [GPU_Nvidia_36, GPU_Intel], EMPTY, id="no-changes"),
+        pytest.param([GPU_Nvidia_36], [GPU_Nvidia_36_order], EMPTY, id="no-changes-order"),
+        pytest.param([GPU_Nvidia_36], [GPU_Nvidia_36, WIFI], {**EMPTY, "added": [WIFI]}, id="added"),
+        pytest.param([], [WIFI, GPU_Nvidia_36], {**EMPTY, "added": [WIFI, GPU_Nvidia_36]}, id="added-reversed"),
+        pytest.param([GPU_Nvidia_36, GPU_Intel], [GPU_Intel], {**EMPTY, "removed": [GPU_Nvidia_36]}, id="removed"),
+        pytest.param([WIFI, GPU_Intel], [], {**EMPTY, "removed": [WIFI, GPU_Intel]}, id="removed-reversed"),
+        pytest.param([GPU_Nvidia_36], [GPU_Nvidia_37], {**EMPTY, "changed": [{"before": GPU_Nvidia_36, "after": GPU_Nvidia_37}]}, id="changed"),
+        pytest.param([GPU_Nvidia_36], [GPU_Nvidia_empty], {**EMPTY, "changed": [{"before": GPU_Nvidia_36, "after": GPU_Nvidia_empty}]}, id="changed-values-deleted"),
+        pytest.param([GPU_Nvidia_36, GPU_Intel], [GPU_Intel, GPU_Nvidia_36], EMPTY, id="reordered"),
+    ],
+)
+def test_diff_section(old, new, expected):
+    assert _diff_section(old, new, "name") == expected
+
+
+def test_compare_compare_snapshots_sample1():
+
+    start = datetime(2026, 11, 9, 12, 0, 0)
+    end = datetime(2026, 11, 16, 12, 0, 0)
+    sections = ["drivers", "startup"]
+    result = compare_snapshots.invoke({
+        "start": start,
+        "end": end,
+        "sections": sections
+    })
+    expected = {
+        "start": {
+            "at": "2026-11-09T12:00:00+01:00",
+            "snapshot_at": "2026-11-09T03:00:00+01:00",
+            "age_hours": 9.0,
+            "stale": False
+        },
+        "end": {
+            "at": "2026-11-16T12:00:00+01:00",
+            "snapshot_at": "2026-11-16T03:00:00+01:00",
+            "age_hours": 9.0,
+            "stale": False
+        },
+        "sections": {
+            "drivers": {
+            "added": [],
+            "removed": [],
+            "changed": [
+                {
+                "before": { "device": "GPU (discrete)", "provider": "NVIDIA", "version": "566.36" },
+                "after":  { "device": "GPU (discrete)", "provider": "NVIDIA", "version": "572.16" }
+                }
+            ]
+            },
+            "startup": {
+            "added":   [ { "name": "Steam",  "command": "steam.exe -silent",    "enabled": True } ],
+            "removed": [ { "name": "Notion", "command": "Notion.exe --startup", "enabled": True } ],
+            "changed": []
+            }
+        },
+        "messages": []
+    }
+
+    assert result == expected
+
+
+def test_compare_compare_snapshots_sample2():
+
+    start = datetime(2026, 11, 16, 5, 0, 0)
+    end = datetime(2026, 11, 16, 12, 0, 0)
+    sections = ["drivers"]
+    result = compare_snapshots.invoke({
+        "start": start,
+        "end": end,
+        "sections": sections
+    })
+    expected = {
+        "start": { "at": "2026-11-16T05:00:00+01:00", "snapshot_at": "2026-11-16T03:00:00+01:00", "age_hours": 2.0, "stale": False },
+        "end":   { "at": "2026-11-16T12:00:00+01:00", "snapshot_at": "2026-11-16T03:00:00+01:00", "age_hours": 9.0, "stale": False },
+        "sections": {},
+        "messages": ["Після знімка на момент start нових знімків не було"]
+    }
+
+    assert result == expected
+
+
+@pytest.mark.parametrize(
+    "start, end, expected_start_snapshot_at, expected_end_snapshot_at, expected_messages",
+    [
+        pytest.param(datetime(2026,10,1,12,0,0), datetime(2026,11,1,12,0,0), None, "2026-11-01T03:00:00+01:00", ["На момент start знімків інвентаризації немає"],  id="01.10 -> 01.11"),
+        pytest.param(datetime(2026,10,1,12,0,0), datetime(2026,10,5,12,0,0), None, None, ["На момент end знімків інвентаризації немає"],  id="01.10 -> 05.10"),
+    ],
+)
+def test_compare_compare_snapshots_borders(start, end, expected_start_snapshot_at, expected_end_snapshot_at, expected_messages):
+    result = compare_snapshots.invoke({
+        "start": start,
+        "end": end,
+    })
+    assert result["start"]["snapshot_at"] == expected_start_snapshot_at
+    assert result["end"]["snapshot_at"] == expected_end_snapshot_at
+    assert result["sections"] == {}
+    assert result["messages"] == expected_messages
+
+
+def test_compare_compare_snapshots_stale_only_end(monkeypatch):
+    monkeypatch.setattr(config, "MAX_SNAPSHOT_AGE_HOURS", 12)
+    start = datetime(2026,10,22,12,0,0)
+    end = datetime(2026,10,23,20,0,0)
+    result = compare_snapshots.invoke({
+        "start": start,
+        "end": end,
+    })
+    assert result["start"]["snapshot_at"] == "2026-10-22T03:00:00+02:00"
+    assert result["end"]["snapshot_at"] == "2026-10-23T03:00:00+02:00"
+    assert result["sections"] != {}
+    assert result["messages"] == ["Знімок на момент end застарілий"]
+
+
+def test_compare_compare_snapshots_same_snapshot_stale(monkeypatch):
+    monkeypatch.setattr(config, "MAX_SNAPSHOT_AGE_HOURS", 36)
+    monkeypatch.setattr(config, "FIXED_NOW", datetime(2026,11,25,10,0,0, tzinfo=config.timezone))
+    start = datetime(2026,11,22,20,0,0)
+    end = datetime(2026,11,23,20,0,0)
+    result = compare_snapshots.invoke({
+        "start": start,
+        "end": end,
+    })
+    assert result["start"]["snapshot_at"] == "2026-11-22T03:00:00+01:00"
+    assert result["end"]["snapshot_at"] == "2026-11-22T03:00:00+01:00"
+    assert result["sections"] == {}
+    assert result["messages"] == ["Знімок на момент end застарілий", "Після знімка на момент start нових знімків не було"]
+
+
+def test_compare_compare_snapshots_stale_only_start(monkeypatch):
+    monkeypatch.setattr(config, "MAX_SNAPSHOT_AGE_HOURS", 3)
+    start = datetime(2026,11,21,8,0,0)
+    end = datetime(2026,11,22,5,0,0)
+    result = compare_snapshots.invoke({
+        "start": start,
+        "end": end,
+    })
+    assert result["start"]["snapshot_at"] == "2026-11-21T03:00:00+01:00"
+    assert result["end"]["snapshot_at"] == "2026-11-22T03:00:00+01:00"
+    assert result["sections"] != {}
+    assert result["messages"] == ["Знімок на момент start застарілий"]
+

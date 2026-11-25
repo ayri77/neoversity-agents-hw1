@@ -4,21 +4,6 @@
 Контракти інструментів і формат даних: docs/tools.md.
 """
 
-# ── Інструмент 1: get_inventory ──────────────────────────────────
-# Призначення (коли LLM має його викликати): Отримати інвентарний список ноутбука
-# Схема входу (поле → правило валідації): inventory.py - опис схеми входу
-# Що читає з кейсу: data/sample_case/inventory.json
-# Що повертає: dict - інвентарний список ноутбука
-# Граничні випадки: raise ValueError(f"Файл {file_path} не є валідним JSON")
-
-# ── Інструмент 3: compare_snapshots ──────────────────────────────
-# Призначення: Порівняти інвентарний список ноутбука
-# Схема входу: compare_snapshots.py - опис схеми входу
-# Що читає з кейсу: data/sample_case/inventory.json
-# Що повертає: dict - порівняння інвентарного списку і метрик ресурсів ноутбука
-# Граничні випадки: raise ValueError(f"Файл {file_path} не є валідним JSON")
-
-
 from typing import Any, get_args, Annotated
 
 from pathlib import Path
@@ -52,7 +37,7 @@ def _end_less_now(v:datetime) -> datetime:
 
 LocalDatetime = Annotated[datetime, AfterValidator(_convert_to_config_timezone), AfterValidator(_end_less_now)]
 
-def _normalize_choiсes(v: Any, allowed: tuple[str], choiсes_name: str) -> list[str]:    
+def _normalize_choices(v: Any, allowed: tuple[str], choiсes_name: str) -> list[str]:    
     """ Нормалізація обраних секцій, метрик: перевести в нижній регістр та перевірити на валідність"""
     if isinstance(v, str):
         v = [v]
@@ -86,7 +71,7 @@ class MetricsInput(BaseModel):
     def validate_dates(self) -> "MetricsInput":
         """Перевірка дат на те, щоб початок був раніше за кінець"""
         if self.start > self.end:
-            raise ValueError("Початок періоду повинен бути раніше закінчення")
+            raise ValueError("start не може бути пізніше за end")
         return self
 
 
@@ -94,7 +79,7 @@ class MetricsInput(BaseModel):
     @classmethod
     def normalize_metrics(cls, v:Any) -> list[ALL_METRICS]:
         """ Нормалізація метрик: перевести в нижній регістр та перевірити на валідність"""
-        return _normalize_choiсes(v, get_args(ALL_METRICS),"метрики")
+        return _normalize_choices(v, get_args(ALL_METRICS),"метрики")
 
 
 def _load_metrics(path: Path) -> list[dict]:
@@ -183,7 +168,7 @@ class InventoryInput(BaseModel):
     @classmethod
     def normalize_sections(cls, v:Any) -> list[ALL_INVENTORY]:
         """ Нормалізація секцій: перевести в нижній регістр та перевірити на валідність"""
-        return _normalize_choiсes(v, get_args(ALL_INVENTORY),"секції")
+        return _normalize_choices(v, get_args(ALL_INVENTORY),"секції")
 
     @field_validator("query", mode="after")
     @classmethod
@@ -200,9 +185,28 @@ def _load_inventory(path: Path) -> list[dict]:
         return json.load(f)["snapshots"]
 
 
+def _moment_info(at: datetime, snapshot: dict|None) -> dict:
+    if snapshot is None:
+        snapshot_at = None
+        age_hours = None
+        stale = None
+    else:
+        snapshot_at = snapshot["collected_at"]
+        age_hours = round(((at - datetime.fromisoformat(snapshot["collected_at"])).total_seconds() / 3600), 1)
+        stale = age_hours > config.MAX_SNAPSHOT_AGE_HOURS
+
+    return {
+        "at": at.isoformat(),
+        "snapshot_at": snapshot_at,
+        "age_hours": age_hours,
+        "stale": stale,
+    }
+
+
 @tool(args_schema=InventoryInput)
 def get_inventory(at: datetime, sections: list[str], query: str|None) -> dict:
-    """Опис системи ноутбука на заданий момент: залізо, ОС, драйвери, встановлені
+    """
+    Опис системи ноутбука на заданий момент: залізо, ОС, драйвери, встановлені
     програми, автозапуск і служби.
 
     Використовуй, коли користувач питає, що встановлено, що запускається разом із
@@ -215,34 +219,23 @@ def get_inventory(at: datetime, sections: list[str], query: str|None) -> dict:
 
     messages = []
 
-    snapshot = _snapshot_at(_load_inventory(INVENTORY_PATH), at)
-    if snapshot is None:
-        return {
-            "at": at.isoformat(),
-            "snapshot_at": None,
-            "age_hours": None,
-            "sections": {},
-            "query": query,
-            "stale": None,
-            "messages": ["На цей момент знімків інвентаризації немає"],
-        }
-    
-    age_hours = round(((at - datetime.fromisoformat(snapshot["collected_at"])).total_seconds() / 3600), 1)
-    stale = age_hours > config.MAX_SNAPSHOT_AGE_HOURS
-    if stale:
+    snapshot = _snapshot_at(_load_inventory(INVENTORY_PATH), at)   
+    info = _moment_info(at, snapshot)
+
+    if info["snapshot_at"] is None:
+        messages.append("На цей момент знімків інвентаризації немає")
+
+    if info["stale"]:
         messages.append("Дані інвентаризації застарілі")
 
     result = {
-        "at": at.isoformat(),
-        "snapshot_at": snapshot["collected_at"],
-        "age_hours": age_hours,
+        **info,
         "sections": {},
         "query": query,
-        "stale": stale,
         "messages": messages,
     }    
 
-    if not stale or config.RETURN_STALE_INVENTORY:
+    if info["snapshot_at"] and (not info["stale"] or config.RETURN_STALE_INVENTORY):
         for section in sections or INVENTORY_SECTIONS:
             search_fields = INVENTORY_SECTIONS[section]["search"]
             section_data = [d for d in snapshot["sections"][section] if query is None or _matches(d, search_fields, query)]
@@ -250,5 +243,103 @@ def get_inventory(at: datetime, sections: list[str], query: str|None) -> dict:
 
         if all(not d for d in result["sections"].values()) and query:
             messages.append("За запитом нічого не знайдено")
+
+    return result
+
+
+class CompareInput(BaseModel):
+    """ Параметри для запиту порівняння двух знімков інвентаризацій """
+    start: LocalDatetime = Field(description="Момент часу на який отримати першу інвентаризацію (наприклад 2026-11-21 14:00:00+01:00)")
+    end: LocalDatetime = Field(default_factory=config.now, validate_default=True, description="Момент часу на який отримати другу інвентаризацію для порівняння (наприклад 2026-11-22 14:00:00+01:00). Якщо не передано - поточний момент.")
+    sections: list[ALL_INVENTORY] = Field(default=[], validate_default=True, description="Перелік секцій, які потрібно порівняти (hardware, os, drivers, software, startup, services). Пустий перелік - всі секції")
+
+    @field_validator("sections", mode="before")
+    @classmethod
+    def normalize_sections(cls, v:Any) -> list[ALL_INVENTORY]:
+        """ Нормалізація секцій: перевести в нижній регістр та перевірити на валідність"""
+        return _normalize_choices(v, get_args(ALL_INVENTORY),"секції")
+
+    @model_validator(mode="after")
+    def validate_dates(self) -> "CompareInput":
+        """Перевірка дат на те, щоб початок був раніше за кінець"""
+        if self.start >= self.end:
+            raise ValueError("start має бути раніше за end: моменти порівняння не можуть збігатися")
+        return self
+
+
+def _diff_section(old: list[dict], new: list[dict], key: str) -> dict:
+    """ Порівняння двох секцій інвентаризації """
+
+    result = {"added": [], "removed": [], "changed": []}
+    old_by_key = {r[key]: r for r in old}
+    new_by_key = {r[key]: r for r in new}
+
+    for new_item in new:
+        key_new_value = new_item[key]
+
+        if key_new_value not in old_by_key:
+            result["added"].append(new_item)
+        else:
+            if old_by_key[key_new_value] != new_item:
+                result["changed"].append({"before": old_by_key[key_new_value], "after": new_item})
+
+    for old_item in old:
+        key_old_value = old_item[key]
+        if key_old_value not in new_by_key:
+            result["removed"].append(old_item)
+
+    return result
+
+
+@tool(args_schema=CompareInput)
+def compare_snapshots(start: datetime, end: datetime, sections: list[str]) -> dict:
+    """
+    Порівнює опис системи ноутбука на два моменти: які записи додано, видалено і змінено
+    в залізі, ОС, драйверах, програмах, автозапуску і службах.
+
+    Використовуй, коли користувач питає, що змінилося за період: що встановлено чи видалено,
+    коли оновився драйвер або ОС, що з'явилося в автозапуску. Якщо потрібен повний перелік
+    на один момент, а не зміни, використовуй get_inventory.
+
+    Для кожного моменту береться найсвіжіший знімок, зроблений не пізніше за нього. Повертає
+    по секціях списки added, removed і changed; змінений запис подано парою before/after.
+    Записи без змін не повертаються. Для обох моментів повертає дату знімка, його вік у годинах
+    і позначку, чи він застарілий. Якщо порівняти неможливо або знімок застарілий, причину
+    пояснює поле messages.
+    """
+
+    snapshots = _load_inventory(INVENTORY_PATH)
+    old_snapshot = _snapshot_at(snapshots, start)
+    new_snapshot = _snapshot_at(snapshots, end)
+
+    start_info = _moment_info(start, old_snapshot)
+    end_info   = _moment_info(end, new_snapshot)
+    messages = []
+
+    result = {
+        "start": start_info,
+        "end":   end_info,
+        "sections": {},
+        "messages": messages,
+    }    
+
+    if not end_info["snapshot_at"]:
+        messages.append("На момент end знімків інвентаризації немає")
+    elif not start_info["snapshot_at"]:
+        messages.append("На момент start знімків інвентаризації немає")
+    else:
+        if start_info["stale"]:
+            messages.append("Знімок на момент start застарілий")
+        if end_info["stale"]:
+            messages.append("Знімок на момент end застарілий")
+        if start_info["snapshot_at"] == end_info["snapshot_at"]:
+            messages.append("Після знімка на момент start нових знімків не було")
+        else:
+            for section in sections or INVENTORY_SECTIONS:
+                old_section = old_snapshot["sections"][section]
+                new_section = new_snapshot["sections"][section]
+                key = INVENTORY_SECTIONS[section]["key"]
+
+                result["sections"][section] = _diff_section(old_section, new_section, key)
 
     return result
