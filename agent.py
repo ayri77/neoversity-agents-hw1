@@ -1,19 +1,25 @@
+"""ReAct-агент на LangGraph: модель, вузли, граф і запуск.
+
+Захист (guard) — у safety.py, інструменти — у tools.py. Дизайн графа: docs/agent.md.
+"""
+
 import time
 from functools import partial
 
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.runnables import Runnable
+from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
 
-from langchain_ollama import ChatOllama
-from langchain_openai import ChatOpenAI
-
-from tools import get_inventory, get_resource_metrics, compare_snapshots
-
 import config
+from safety import guard
+from tools import compare_snapshots, get_inventory, get_resource_metrics
 
+
+# ============================== Налаштування агента ==============================
 
 LLM_TOOLS = [get_inventory, get_resource_metrics, compare_snapshots]
 
@@ -22,7 +28,7 @@ SYSTEM_PROMPT = """\
 Відповіді даєш тільки по фактам отриманим з інструментів.
 Даєш поради щодо налаштування на основі отриманих фактів.
 
-Дані: інформацію про стан ноутбука та його продуктивність ти отримуєш ЛИШЕ за допомогою інструментів. 
+Дані: інформацію про стан ноутбука та його продуктивність ти отримуєш ЛИШЕ за допомогою інструментів.
 Не використовуй власних знань про обладнання, навіть якщо ти впевнений.
 
 Як працювати:
@@ -38,10 +44,17 @@ SYSTEM_PROMPT = """\
 
 """
 
+
+# ============================== Стан графа ==============================
+
+
 class AgentState(MessagesState):
     started_at: float
     steps: int
     stop_reason: str|None
+
+
+# ============================== Модель ==============================
 
 
 class ConfigError(Exception):
@@ -73,6 +86,10 @@ def _warmup_llm(llm: BaseChatModel):
     llm.invoke("ok")
 
 
+# ============================== Вузли графа ==============================
+# guard — у safety.py
+
+
 def agent(state: AgentState, llm: Runnable):
 
     request = [SystemMessage(SYSTEM_PROMPT.format(current_date=config.now()))] + state["messages"]
@@ -82,47 +99,12 @@ def agent(state: AgentState, llm: Runnable):
     return {"messages": [reply], "steps": state["steps"] + 1}
 
 
-def _find_repeat(messages: list) -> bool:
-    tool_calls = []
-    for message in messages:
-        if isinstance(message, AIMessage):
-            current_tool_calls = []
-            for tool_call in message.tool_calls:
-                if (tool_call["name"],tool_call["args"]) in tool_calls:
-                    return True
-                current_tool_calls.append((tool_call["name"],tool_call["args"]))
-            tool_calls.extend(current_tool_calls)
-    return False
-
-def _timed_out(started_at: float) -> bool:
-    return time.monotonic() - started_at > config.AGENT_TIMEOUT_S
-
-def _steps_exceeded(steps: int) -> bool:
-    return steps >= config.MAX_STEPS
-
-def guard(state: AgentState) -> dict:
-
-    if not state["messages"][-1].tool_calls:
-        return {}
-    
-    if _find_repeat(state["messages"]):
-        return {"stop_reason": "loop"}
-   
-    if _timed_out(state["started_at"]):
-        return {"stop_reason": "timeout"}
-
-    if _steps_exceeded(state["steps"]):
-        return {"stop_reason": "step_limit"}
-    
-    return {}
-
-
 def route(state: AgentState) -> str:
     if state["stop_reason"]:
         return "respond"
-    if state["messages"][-1].tool_calls: 
+    if state["messages"][-1].tool_calls:
         return "tools"
-    
+
     return "respond"
 
 
@@ -134,22 +116,29 @@ def respond(state: AgentState) -> dict:
     return {"messages": [result]}
 
 
+# ============================== Збірка графа ==============================
+
+
 def build_graph(llm: Runnable):
 
     builder = StateGraph(AgentState)
-    
+
     builder.add_node("agent", partial(agent, llm = llm))
     builder.add_node("guard", guard)
     builder.add_node("respond", respond)
     builder.add_node("tools", ToolNode(LLM_TOOLS))
-    
+
     builder.add_edge(START, "agent")
     builder.add_edge("agent", "guard")
     builder.add_conditional_edges("guard", route, ["tools", "respond"])
     builder.add_edge("tools", "agent")
     builder.add_edge("respond", END)
-    
+
     return builder.compile()
+
+
+# ============================== Запуск ==============================
+
 
 if __name__ == "__main__":
 
@@ -174,4 +163,3 @@ if __name__ == "__main__":
         m.pretty_print()
     print("steps =", out["steps"])
     print("stop_reason =", out["stop_reason"])
-
