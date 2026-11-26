@@ -5,6 +5,7 @@ from datetime import datetime
 
 from pathlib import Path
 
+
 timezone = ZoneInfo("Europe/Berlin")
 
 PROJECT_DIR = Path(__file__).resolve().parent

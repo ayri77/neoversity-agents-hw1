@@ -1,13 +1,42 @@
-from email import message
 import time
+from functools import partial
 
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.language_models import BaseChatModel
+from langchain_core.runnables import Runnable
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
+
+from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 
 from tools import get_inventory, get_resource_metrics, compare_snapshots
 
 import config
+
+
+LLM_TOOLS = [get_inventory, get_resource_metrics, compare_snapshots]
+
+SYSTEM_PROMPT = """\
+Ти — технічний консультант для користувача. Відповідаєш лише за стан обладнання, операціїної системи, програмного забезпечення, драйверів, наталштувань та його продуктивність.
+Відповіді даєш тільки по фактам отриманим з інструментів.
+Даєш поради щодо налаштування на основі отриманих фактів.
+
+Дані: інформацію про стан ноутбука та його продуктивність ти отримуєш ЛИШЕ за допомогою інструментів. 
+Не використовуй власних знань про обладнання, навіть якщо ти впевнений.
+
+Як працювати:
+- спочатку отримуєш необхідну інформацію за допомогою інструментів
+- проаналізуй: чи достатньо тобі інформації; за потреби можеш використовувати інструменти для порівняння та аналізу змін
+- якщо тобі достатньо інформації: напиши відповідь
+- якщо інформації недостатньо — просто скажи, що «інформації недостатньо», не вигадуй
+- якщо потрібні уточнення — запитай у користувача
+
+Відповіді: українською мовою, коротко, з даними, отриманими за допомогою інструментів
+
+Поточна дата та час: {current_date}
+
+"""
 
 class AgentState(MessagesState):
     started_at: float
@@ -15,15 +44,41 @@ class AgentState(MessagesState):
     stop_reason: str|None
 
 
-def agent(state: AgentState):
-    reply = AIMessage(
-        content="",
-        tool_calls= [{
-            "name": "get_inventory", 
-            "args": {"sections": ["startup"]},
-            "id": "get_inv_1"
-        }]
-    )
+class ConfigError(Exception):
+    pass
+
+
+def _make_llm(timeout: int):
+
+    match config.LLM_PROVIDER:
+        case "ollama":
+            llm = ChatOllama(
+                model = config.LLM_MODEL,
+                temperature = config.LLM_TEMPERATURE,
+                client_kwargs = {"timeout": timeout}
+                )
+        case "openai":
+            llm = ChatOpenAI(
+                model = config.LLM_MODEL,
+                temperature = config.LLM_TEMPERATURE,
+                timeout = timeout
+            )
+        case _:
+            raise ConfigError(f"Невідомий LLM_PROVIDER: {config.LLM_PROVIDER}. Очікується ollama або openai")
+
+    return llm
+
+
+def _warmup_llm(llm: BaseChatModel):
+    llm.invoke("ok")
+
+
+def agent(state: AgentState, llm: Runnable):
+
+    request = [SystemMessage(SYSTEM_PROMPT.format(current_date=config.now()))] + state["messages"]
+
+    reply = llm.invoke(request)
+
     return {"messages": [reply], "steps": state["steps"] + 1}
 
 
@@ -79,14 +134,14 @@ def respond(state: AgentState) -> dict:
     return {"messages": [result]}
 
 
-def build_graph():
-    
+def build_graph(llm: Runnable):
+
     builder = StateGraph(AgentState)
     
-    builder.add_node("agent", agent)
+    builder.add_node("agent", partial(agent, llm = llm))
     builder.add_node("guard", guard)
     builder.add_node("respond", respond)
-    builder.add_node("tools", ToolNode([get_inventory, get_resource_metrics, compare_snapshots]))
+    builder.add_node("tools", ToolNode(LLM_TOOLS))
     
     builder.add_edge(START, "agent")
     builder.add_edge("agent", "guard")
@@ -98,7 +153,13 @@ def build_graph():
 
 if __name__ == "__main__":
 
-    graph = build_graph()
+    if config.LLM_PROVIDER == "ollama":
+        llm = _make_llm(config.LLM_COLD_START_TIMEOUT)
+        _warmup_llm(llm)
+    llm = _make_llm(config.LLM_REQUEST_TIMEOUT_S)
+    llm = llm.bind_tools(LLM_TOOLS)
+
+    graph = build_graph(llm)
 
     out = graph.invoke(
         {
