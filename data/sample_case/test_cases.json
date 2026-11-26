@@ -1,0 +1,32 @@
+[
+    {
+        "id": "info_startup_now_stale_true",
+        "description": "Інфо: що в startup на поточний час. Stale=True",
+        "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+        "now": "2026-11-26T12:00:00+01:00",
+        "overrides": {"RETURN_STALE_INVENTORY": true},
+        "expected": {
+        "status": "answered",
+        "tools": ["get_inventory"],
+        "tools_match": "subset",
+        "max_steps": 3,
+        "must_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam", "застар"],
+        "must_not_contain": ["Notion"]
+        }
+    },
+    {
+        "id": "info_startup_now_stale_false",
+        "description": "Інфо: що в startup на поточний час. Stale=False",
+        "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+        "now": "2026-11-26T12:00:00+01:00",
+        "overrides": {"RETURN_STALE_INVENTORY": false},
+        "expected": {
+        "status": "no_data",
+        "tools": ["get_inventory"],
+        "tools_match": "subset",
+        "max_steps": 3,
+        "must_contain": ["застар"],
+        "must_not_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam"]
+        }
+    }
+]

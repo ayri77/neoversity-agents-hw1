@@ -86,6 +86,34 @@ def _warmup_llm(llm: BaseChatModel):
     llm.invoke("ok")
 
 
+def prepare_agent() -> Runnable:
+    """Створити модель, прогріти, зібрати граф → граф """
+    if config.LLM_PROVIDER == "ollama":
+        llm = _make_llm(config.LLM_COLD_START_TIMEOUT)
+        _warmup_llm(llm)
+    llm = _make_llm(config.LLM_REQUEST_TIMEOUT_S)
+    llm = llm.bind_tools(LLM_TOOLS)
+
+    graph = build_graph(llm)
+
+    return graph
+
+
+def run_agent(graph: Runnable, query: str) -> dict:
+    """ один прогін на одне питання → out """    
+
+    out = graph.invoke(
+        {
+            "messages": [HumanMessage(query)],
+            "steps": 0,
+            "started_at": time.monotonic(),
+            "stop_reason": None,
+        }
+    )
+
+    return out
+
+
 # ============================== Вузли графа ==============================
 # guard — у safety.py
 
@@ -141,23 +169,10 @@ def build_graph(llm: Runnable):
 
 
 if __name__ == "__main__":
+    graph = prepare_agent()
 
-    if config.LLM_PROVIDER == "ollama":
-        llm = _make_llm(config.LLM_COLD_START_TIMEOUT)
-        _warmup_llm(llm)
-    llm = _make_llm(config.LLM_REQUEST_TIMEOUT_S)
-    llm = llm.bind_tools(LLM_TOOLS)
-
-    graph = build_graph(llm)
-
-    out = graph.invoke(
-        {
-            "messages": [HumanMessage("що в мене налаштовано в автозапуску на ноутбуці?")],
-            "steps": 0,
-            "started_at": time.monotonic(),
-            "stop_reason": None,
-        }
-    )
+    sample_query = "що в мене налаштовано в автозапуску на ноутбуці?"
+    out = run_agent(graph, sample_query)    
 
     for m in out["messages"]:
         m.pretty_print()

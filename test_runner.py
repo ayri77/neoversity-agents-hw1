@@ -1,0 +1,139 @@
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import Runnable
+from pathlib import Path
+import json
+import time
+from datetime import datetime
+
+import config
+from agent import prepare_agent, run_agent
+
+def _effective_settings() -> dict:
+    settings = {}
+    settings["MAX_SNAPSHOT_AGE_HOURS"] = config.MAX_SNAPSHOT_AGE_HOURS
+    settings["RETURN_STALE_INVENTORY"] = config.RETURN_STALE_INVENTORY
+
+    settings["MAX_STEPS"] = config.MAX_STEPS
+    settings["AGENT_TIMEOUT_S"] = config.AGENT_TIMEOUT_S
+
+    settings["LLM_PROVIDER"] = config.LLM_PROVIDER
+    settings["LLM_MODEL"] = config.LLM_MODEL
+
+    settings["LLM_TEMPERATURE"] = config.LLM_TEMPERATURE
+    settings["LLM_REQUEST_TIMEOUT_S"] = config.LLM_REQUEST_TIMEOUT_S
+    settings["LLM_COLD_START_TIMEOUT"] = config.LLM_COLD_START_TIMEOUT 
+
+    settings["FIXED_NOW"] = config.FIXED_NOW.isoformat()
+
+    return settings   
+
+
+class TestCaseError(Exception):
+    pass
+
+
+def _run_case(graph: Runnable, case: dict) -> dict:
+    """Прогін одного кейсу з його налаштуваннями; config повертається як був — навіть якщо прогін упав."""
+    # overrides = overrides кейсу + now → FIXED_NOW
+    overrides = case["overrides"].copy()
+    overrides["FIXED_NOW"] = datetime.fromisoformat(case["now"])
+
+    settings = _effective_settings()
+    for key, value in overrides.items():        
+        if key not in settings:
+            raise TestCaseError(f"Некоректний ключ {key} в налаштуваннях")
+        if "LLM" in key:
+            raise TestCaseError("Заборонено в тест-кейсах змінювати налаштування LLM-моделі")
+
+
+    saved = {key: getattr(config, key) for key in overrides}
+    try:
+        for key, value in overrides.items():
+            setattr(config, key, value)
+        
+        settings = _effective_settings()
+        start_time = time.perf_counter()
+        out = run_agent(graph, case["query"])
+        run_time = time.perf_counter() - start_time
+        return {
+            "id": case["id"],
+            "query": case["query"],
+            "expected": case["expected"],
+            "result": out,
+            "settings": settings,
+            "run_time": run_time
+        }
+
+    finally:
+        for key, value in saved.items():
+            setattr(config, key, value)
+
+
+def _load_cases(path: Path) -> list[dict]:
+    """ Прочитати файл кейсів для перевірки і повернути список записів. """
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _check_expected(result: dict, expected: dict) -> dict:
+    
+    called_tools = []
+    for message in result["messages"]:
+        if isinstance(message, AIMessage):
+            called_tools.extend([t["name"] for t in message.tool_calls])
+    
+    steps = result["steps"]
+    answer = result["messages"][-1].content
+
+    check_result = {}
+    tools_match = expected.get("tools_match", "subset")
+    if tools_match == "exact":
+        if set(expected["tool_calls"]) != set(called_tools):
+            check_result["tool_calls"] = {"expected": expected["tool_calls"], "real": called_tools}
+    elif tools_match == "subset":
+        if not set(expected["tool_calls"]).issubset(called_tools):
+            check_result["tool_calls"] = {"expected": expected["tool_calls"], "real": called_tools}
+
+    if steps > expected["max_steps"]:
+        check_result["max_steps"] = {"expected": expected["max_steps"], "real": steps}
+
+    must_contain = []
+    for must_item in expected["must_contain"]:
+        if must_item.casefold() not in answer.casefold():
+            must_contain.append(must_item)
+    if must_contain:
+        check_result["must_contain"] = must_contain
+    
+    must_not_contain = []
+    for not_must_item in expected["must_not_contain"]:
+        if not_must_item.casefold() in answer.casefold():
+            must_not_contain.append(not_must_item)
+    if must_not_contain:
+        check_result["must_not_contain"] = must_not_contain
+
+    check_result["success"] = (check_result == {})
+
+    return check_result
+
+
+def save_results():
+    pass
+
+
+def run_cases():
+
+    cases = _load_cases(config.TEST_CASES_PATH)
+    results: list[dict] = []
+
+    graph = prepare_agent()
+    for case in cases:
+        run_result = _run_case(graph, case)
+        run_result["check_result"] = _check_expected(run_result["result"], run_result["expected"])
+        results.append(run_result)
+
+    save_results(results)
+
+
+if __name__ == "__main__":
+    
+    run_cases()
