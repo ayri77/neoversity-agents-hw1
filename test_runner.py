@@ -74,13 +74,19 @@ def _load_cases(path: Path) -> list[dict]:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
+def _collect_called_tools(messages: list) -> list:
+
+    called_tools = []
+    for message in messages:
+        if isinstance(message, AIMessage):
+            called_tools.extend([t["name"] for t in message.tool_calls])
+
+    return called_tools
+
 
 def _check_expected(result: dict, expected: dict) -> dict:
     
-    called_tools = []
-    for message in result["messages"]:
-        if isinstance(message, AIMessage):
-            called_tools.extend([t["name"] for t in message.tool_calls])
+    called_tools = _collect_called_tools(result["messages"])
     
     steps = result["steps"]
     answer = result["messages"][-1].content
@@ -116,11 +122,46 @@ def _check_expected(result: dict, expected: dict) -> dict:
     return check_result
 
 
-def save_results():
-    pass
+def _case_record(run: dict) -> dict:
+    result = run["result"]
+    return {
+        "case_id": run["id"],
+        "query": run["query"],
+        "settings": run["settings"],
+        "expected": run["expected"],
+        "answer": result["messages"][-1].content,
+        "stop_reason": result["stop_reason"],
+        "steps": result["steps"],
+        "tool_calls": _collect_called_tools(result["messages"]),
+        "run_time_s": run["run_time"],
+        "check_result": run["check_result"],
+        "trajectory": f"trajectories/{run['id']}.json",
+        "status": None,
+        "error": None,
+    }
+
+
+def save_results(results: list[dict], run_id: str) -> None:
+    
+    cases = [_case_record(r) for r in results]
+    passed = len([c for c in cases if c["check_result"]["success"]])
+    total = len(cases)
+    run = {
+        "run_id": run_id,
+        "passed": passed,
+        "total": total,
+        "cases": cases,
+    }
+
+    path = config.RUNS_PATH / run_id / "test_results.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(run, f, ensure_ascii=False, indent=2)
 
 
 def run_cases():
+
+    run_id = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
 
     cases = _load_cases(config.TEST_CASES_PATH)
     results: list[dict] = []
@@ -131,7 +172,7 @@ def run_cases():
         run_result["check_result"] = _check_expected(run_result["result"], run_result["expected"])
         results.append(run_result)
 
-    save_results(results)
+    save_results(results, run_id)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@
         "overrides": {"RETURN_STALE_INVENTORY": true},
         "expected": {
         "status": "answered",
-        "tools": ["get_inventory"],
+        "tool_calls": ["get_inventory"],
         "tools_match": "subset",
         "max_steps": 3,
         "must_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam", "застар"],
@@ -22,7 +22,7 @@
         "overrides": {"RETURN_STALE_INVENTORY": false},
         "expected": {
         "status": "no_data",
-        "tools": ["get_inventory"],
+        "tool_calls": ["get_inventory"],
         "tools_match": "subset",
         "max_steps": 3,
         "must_contain": ["застар"],
