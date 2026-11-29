@@ -15,6 +15,7 @@ INVENTORY_PATH = CASE_DIR / "inventory.json"
 TEST_CASES_PATH = CASE_DIR / "test_cases.json"
 RUNS_PATH = PROJECT_DIR / "runs"
 
+
 METRIC_FIELDS = {
     "cpu": ["usage_percent"],
     "ram": ["used_percent", "used_bytes", "total_bytes"],

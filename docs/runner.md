@@ -116,19 +116,22 @@ runs/<run_id>/trajectories/<case_id>.json
 Будується з `out["messages"]`, але це не сирі повідомлення: без службових полів LangChain, з
 номерами кроків і явним типом кожного.
 
-Верхній рівень: `run_id`, `case_id`, `query`, `steps`.
+Верхній рівень: `run_id`, `case_id`, `steps`. Питання користувача — перший крок, тож окремо не
+дублюється.
 
 | `type` | Звідки в `messages` | Поля |
 |---|---|---|
+| `user` | `HumanMessage` | `query` |
 | `model` | кожен `AIMessage`, крім останнього повідомлення | `thought` (= `content`), `calls`: `[{id, tool, args}]`, `usage`. Без викликів `calls` — порожній список |
-| `tool` | `ToolMessage` | `call_id`, `tool`, `output` |
+| `tool` | `ToolMessage` | `call_id`, `tool`, `status`, `output` |
 | `final` | останнє повідомлення | `answer`, `stop_reason` |
 
 ```json
-{"n": 1, "type": "model", "thought": "Потрібен список автозапуску",
+{"n": 1, "type": "user", "query": "що в мене в автозапуску?"},
+{"n": 2, "type": "model", "thought": "Потрібен список автозапуску",
  "calls": [{"id": "call_1", "tool": "get_inventory", "args": {"sections": ["startup"]}}]},
-{"n": 2, "type": "tool", "call_id": "call_1", "tool": "get_inventory", "output": "{...}"},
-{"n": 3, "type": "final", "answer": "В автозапуску: …", "stop_reason": null}
+{"n": 3, "type": "tool", "call_id": "call_1", "tool": "get_inventory", "status": "success", "output": "{...}"},
+{"n": 4, "type": "final", "answer": "В автозапуску: …", "stop_reason": null}
 ```
 
 **Плоский список кроків, а не трійки Thought–Action–Observation.** Одна відповідь моделі може
@@ -136,6 +139,9 @@ runs/<run_id>/trajectories/<case_id>.json
 такому ламається.
 
 **Спостереження прив'язане до виклику через `call_id`**, а не через порядок.
+
+**`status` інструмента** — `success` або `error`. Коли модель передає хибні аргументи, `ToolNode`
+не падає, а повертає моделі текст помилки; видно, чи виправилася вона на наступному кроці.
 
 **Вхід моделі не зберігається:** це вся історія до цього кроку, вона й так видна з попередніх
 кроків.
@@ -145,3 +151,7 @@ ReAct у траєкторії видно лише як Action і Observation; я
 матеріал для README.
 
 **`usage`** — `usage_metadata` з `AIMessage`: токени на вхід і вихід. Звідси — вартість прогону.
+
+**Тести** (`tests/test_logger.py`): порядок типів кроків, усі поля кожного кроку (`history_full`),
+невідоме повідомлення, файл на диску — два кейси в одному прогоні. Мутаційна перевірка: 26 з 27
+спіймано. Вижила одна — `ensure_ascii=True`: дані ті самі, лише файл гірше читати людині.

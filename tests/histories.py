@@ -54,3 +54,25 @@ history_no_call = [
     ToolMessage("{}", tool_call_id="call_1"),
     AIMessage(content="sample content"),
 ]
+
+# Повна історія для траєкторії: текст перед викликом, usage, два виклики в одній відповіді,
+# результати у зворотному порядку, один інструмент повернув помилку.
+history_full = [
+    HumanMessage("що в автозапуску і як навантажений процесор?"),
+    AIMessage(
+        content="Потрібні автозапуск і метрики",
+        tool_calls=[
+            {"name": "get_inventory", "args": {"sections": ["startup"]}, "id": "call_1"},
+            {"name": "get_resource_metrics", "args": {"metric": "cpu"}, "id": "call_2"},
+        ],
+        usage_metadata={"input_tokens": 100, "output_tokens": 20, "total_tokens": 120},
+    ),
+    ToolMessage("хибні аргументи", name="get_resource_metrics", tool_call_id="call_2", status="error"),
+    ToolMessage('{"startup": []}', name="get_inventory", tool_call_id="call_1"),
+    AIMessage(content="В автозапуску порожньо"),
+]
+
+
+def make_run(messages: list, stop_reason: str | None = None) -> dict:
+    """Мінімальний результат _run_case: лише те, що читає save_trajectory."""
+    return {"id": "sample_case", "result": {"messages": messages, "stop_reason": stop_reason}}

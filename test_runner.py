@@ -7,6 +7,7 @@ from datetime import datetime
 
 import config
 from agent import prepare_agent, run_agent
+from logger import save_trajectory
 
 def _effective_settings() -> dict:
     settings = {}
@@ -170,6 +171,7 @@ def run_cases():
     for case in cases:
         run_result = _run_case(graph, case)
         run_result["check_result"] = _check_expected(run_result["result"], run_result["expected"])
+        save_trajectory(run_result, run_id)
         results.append(run_result)
 
     save_results(results, run_id)
