@@ -52,7 +52,7 @@ def _make_llm(timeout: int) -> BaseChatModel:
     match config.LLM_PROVIDER:
         case "ollama":
             llm = ChatOllama(
-                model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE, client_kwargs={"timeout": timeout}
+                model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE, reasoning=config.LLM_REASONING, client_kwargs={"timeout": timeout}
             )
         case "openai":
             llm = ChatOpenAI(model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE, timeout=timeout)

@@ -49,6 +49,7 @@ def _trajectory_steps(messages: list, stop_reason: str | None) -> list[dict]:
                 thought=message.content,
                 calls=_model_calls(message),
                 usage=message.usage_metadata,
+                reasoning=message.additional_kwargs.get("reasoning_content"),
             )
         elif isinstance(message, ToolMessage):
             step.update(type="tool", **_tool_result(message))

@@ -40,6 +40,7 @@ def _effective_settings() -> dict:
 
     settings["LLM_PROVIDER"] = config.LLM_PROVIDER
     settings["LLM_MODEL"] = config.LLM_MODEL
+    settings["LLM_REASONING"] = config.LLM_REASONING
 
     settings["LLM_TEMPERATURE"] = config.LLM_TEMPERATURE
     settings["LLM_REQUEST_TIMEOUT_S"] = config.LLM_REQUEST_TIMEOUT_S

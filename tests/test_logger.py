@@ -41,6 +41,7 @@ def test_save_trajectory_all_steps():
                 {"id": "call_2", "tool": "get_resource_metrics", "args": {"metric": "cpu"}},
             ],
             "usage": {"input_tokens": 100, "output_tokens": 20, "total_tokens": 120},
+            "reasoning": "sample reasoning",
         },
         {
             "n": 3,

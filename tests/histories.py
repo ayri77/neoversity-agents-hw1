@@ -66,6 +66,7 @@ history_full = [
             {"name": "get_resource_metrics", "args": {"metric": "cpu"}, "id": "call_2"},
         ],
         usage_metadata={"input_tokens": 100, "output_tokens": 20, "total_tokens": 120},
+        additional_kwargs={"reasoning_content": "sample reasoning"},
     ),
     ToolMessage("хибні аргументи", name="get_resource_metrics", tool_call_id="call_2", status="error"),
     ToolMessage('{"startup": []}', name="get_inventory", tool_call_id="call_1"),

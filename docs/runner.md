@@ -123,7 +123,7 @@ runs/<run_id>/trajectories/<case_id>.json
 | `type` | Звідки в `messages` | Поля |
 |---|---|---|
 | `user` | `HumanMessage` | `query` |
-| `model` | кожен `AIMessage`, крім останнього повідомлення | `thought` (= `content`), `calls`: `[{id, tool, args}]`, `usage`. Без викликів `calls` — порожній список |
+| `model` | кожен `AIMessage`, крім останнього повідомлення | `thought` (= `content`), `reasoning`, `calls`: `[{id, tool, args}]`, `usage`. Без викликів `calls` — порожній список |
 | `tool` | `ToolMessage` | `call_id`, `tool`, `status`, `output` |
 | `final` | останнє повідомлення | `answer`, `stop_reason` |
 
@@ -151,8 +151,13 @@ runs/<run_id>/trajectories/<case_id>.json
 ReAct у траєкторії видно лише як Action і Observation; які моделі «думають уголос», а які ні —
 матеріал для README.
 
+**`reasoning`** — приховані міркування моделі (`additional_kwargs["reasoning_content"]`), якщо провайдер їх
+віддає: Ollama з `LLM_REASONING = True`. Інакше `null`. Просити думку правилом промпту виявилося гірше:
+на версії 2 модель писала думку й одразу вигадану відповідь без виклику, на версії 3 вигадувала
+результат у самій думці, а потім викликала інструмент.
+
 **`usage`** — `usage_metadata` з `AIMessage`: токени на вхід і вихід. Звідси — вартість прогону.
 
 **Тести** (`tests/test_logger.py`): порядок типів кроків, усі поля кожного кроку (`history_full`),
-невідоме повідомлення, файл на диску — два кейси в одному прогоні. Мутаційна перевірка: 26 з 27
+невідоме повідомлення, файл на диску — два кейси в одному прогоні. Мутаційна перевірка: 29 з 30
 спіймано. Вижила одна — `ensure_ascii=True`: дані ті самі, лише файл гірше читати людині.
