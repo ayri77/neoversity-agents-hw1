@@ -72,7 +72,7 @@ def test_agent_ok(monkeypatch):
 
     assert isinstance(llm.request[0], SystemMessage)
     system_prompt = llm.request[0].content
-    assert system_prompt == f"test prompt. current time: {config.now()}"
+    assert system_prompt == f"test prompt. current time: {config.now().strftime("%Y-%m-%d %H:%M")}"
     assert llm.request[1:] == history_no_call
     assert out["messages"] == [fake_answer]
     assert out["steps"] == 4

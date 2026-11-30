@@ -106,7 +106,7 @@ def agent(state: AgentState, llm: Runnable) -> dict:
     """Виклик моделі: системний промпт + уся історія; steps збільшується на 1."""
     system_prompt = SYSTEM_PROMPTS[config.PROMPT_VERSION]
 
-    request = [SystemMessage(system_prompt.format(current_date=config.now()))] + state["messages"]
+    request = [SystemMessage(system_prompt.format(current_date=config.now().strftime("%Y-%m-%d %H:%M")))] + state["messages"]
 
     reply = llm.invoke(request)
 
