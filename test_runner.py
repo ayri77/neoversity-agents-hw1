@@ -12,7 +12,7 @@ from langchain_core.messages import AIMessage
 from langchain_core.runnables import Runnable
 
 import config
-from agent import PROMPT_VERSION, prepare_agent, run_agent
+from agent import prepare_agent, run_agent
 from logger import save_trajectory
 
 
@@ -167,7 +167,7 @@ def save_results(results: list[dict], run_id: str) -> None:
     total = len(cases)
     run = {
         "run_id": run_id,
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": config.PROMPT_VERSION,
         "passed": passed,
         "total": total,
         "cases": cases,

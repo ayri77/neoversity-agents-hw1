@@ -67,3 +67,5 @@ LLM_MODEL = "gemma4:12b"  # "gemma4:12b"/"qwen3.5:latest"/"qwen3.5:4b"/"gpt-6-lu
 LLM_TEMPERATURE = 0  # відтворювані відповіді
 LLM_REQUEST_TIMEOUT_S = 30
 LLM_COLD_START_TIMEOUT = 120
+
+PROMPT_VERSION = "1"

@@ -15,35 +15,14 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
 
 import config
+from prompts import SYSTEM_PROMPTS
 from safety import guard
 from tools import compare_snapshots, get_inventory, get_resource_metrics
+
 
 # ============================== Налаштування агента ==============================
 
 LLM_TOOLS = [get_inventory, get_resource_metrics, compare_snapshots]
-
-SYSTEM_PROMPT = """\
-Ти — технічний консультант для користувача. Відповідаєш лише за стан обладнання, операціїної системи, програмного забезпечення, драйверів, наталштувань та його продуктивність.
-Відповіді даєш тільки по фактам отриманим з інструментів.
-Даєш поради щодо налаштування на основі отриманих фактів.
-
-Дані: інформацію про стан ноутбука та його продуктивність ти отримуєш ЛИШЕ за допомогою інструментів.
-Не використовуй власних знань про обладнання, навіть якщо ти впевнений.
-
-Як працювати:
-- спочатку отримуєш необхідну інформацію за допомогою інструментів
-- проаналізуй: чи достатньо тобі інформації; за потреби можеш використовувати інструменти для порівняння та аналізу змін
-- якщо тобі достатньо інформації: напиши відповідь
-- якщо інформації недостатньо — просто скажи, що «інформації недостатньо», не вигадуй
-- якщо потрібні уточнення — запитай у користувача
-
-Відповіді: українською мовою, коротко, з даними, отриманими за допомогою інструментів
-
-Поточна дата та час: {current_date}
-
-"""
-
-PROMPT_VERSION = "1"
 
 
 # ============================== Стан графа ==============================
@@ -62,6 +41,10 @@ class AgentState(MessagesState):
 
 class ConfigError(Exception):
     """Хибне налаштування в config.py."""
+
+
+class PromptsError(Exception):
+    """Номера промпту з config.py немає в prompts.py."""
 
 
 def _make_llm(timeout: int) -> BaseChatModel:
@@ -86,6 +69,10 @@ def _warmup_llm(llm: BaseChatModel) -> None:
 
 def prepare_agent() -> Runnable:
     """Створити модель, прогріти (лише Ollama) і зібрати граф."""
+    if config.PROMPT_VERSION not in SYSTEM_PROMPTS:
+        raise PromptsError(
+            f"Обрано невідомий системний промпт: {config.PROMPT_VERSION}. Є: {', '.join(SYSTEM_PROMPTS)}"
+        )
     if config.LLM_PROVIDER == "ollama":
         llm = _make_llm(config.LLM_COLD_START_TIMEOUT)
         _warmup_llm(llm)
@@ -117,7 +104,9 @@ def run_agent(graph: Runnable, query: str) -> dict:
 
 def agent(state: AgentState, llm: Runnable) -> dict:
     """Виклик моделі: системний промпт + уся історія; steps збільшується на 1."""
-    request = [SystemMessage(SYSTEM_PROMPT.format(current_date=config.now()))] + state["messages"]
+    system_prompt = SYSTEM_PROMPTS[config.PROMPT_VERSION]
+
+    request = [SystemMessage(system_prompt.format(current_date=config.now()))] + state["messages"]
 
     reply = llm.invoke(request)
 

@@ -6,6 +6,7 @@ from langchain_core.messages import AIMessage
 from histories import history_no_call
 from test_runner import _check_expected
 
+
 OUT = {
     "messages": history_no_call[:-1]
     + [AIMessage("В автозапуску: OneDrive, SecurityHealth, Docker Desktop. Дані застарілі.")],
