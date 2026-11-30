@@ -63,9 +63,10 @@ AGENT_TIMEOUT_S = 180
 
 LLM_PROVIDER = "ollama"  # "ollama"/"openai"
 LLM_MODEL = "gemma4:12b"  # "gemma4:12b"/"qwen3.5:latest"/"qwen3.5:4b"/"gpt-6-luna"
+LLM_REASONING = True
 
 LLM_TEMPERATURE = 0  # відтворювані відповіді
 LLM_REQUEST_TIMEOUT_S = 30
 LLM_COLD_START_TIMEOUT = 120
 
-PROMPT_VERSION = "3"
+PROMPT_VERSION = "4"
