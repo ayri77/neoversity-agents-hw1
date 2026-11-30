@@ -21,6 +21,7 @@ from tools import (
     compare_snapshots,
     get_inventory,
     get_resource_metrics,
+    _last_metrics_at,
 )
 
 
@@ -83,6 +84,22 @@ class TestSummarize:
         assert _summarize([1, 2, 3]) == {"min": 1, "max": 3, "avg": 2.0}
 
 
+class TestLastMetricsAt:
+    
+    @pytest.mark.parametrize(
+        "metrics, moment, expected",
+        [
+            ([{"timestamp": "2026-11-21T15:00:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), datetime.fromisoformat("2026-11-21T15:00:00+01:00").isoformat()),
+            ([{"timestamp": "2026-11-21T17:00:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), None),
+            ([{"timestamp": "2026-11-21T16:00:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), datetime.fromisoformat("2026-11-21T16:00:00+01:00").isoformat()),
+            ([], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), None),
+            ([{"timestamp": "2026-10-25T02:30:00+02:00"}, {"timestamp": "2026-10-25T02:10:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), datetime.fromisoformat("2026-10-25T02:10:00+01:00").isoformat()),
+        ]        
+    )
+    def test_last_sample_at(self, metrics: list, moment: datetime, expected: str | None):
+        assert _last_metrics_at(metrics, moment) == expected
+
+
 class TestGetResourceMetrics:
     def test_metrics_get_resource(self):
         metrics = get_resource_metrics.invoke(
@@ -111,6 +128,7 @@ class TestGetResourceMetrics:
                 "total_bytes": {"min": 1_000_204_886_016, "max": 1_000_204_886_016, "avg": 1_000_204_886_016},
             },
             "messages": [],
+            "last_sample_at": "2026-11-21T15:00:00+01:00",
         }
 
         assert metrics == expected_metrics
@@ -129,6 +147,7 @@ class TestGetResourceMetrics:
             "end": "2026-10-21T15:00:00+02:00",
             "metrics_count": 0,
             "messages": ["За цей період даних немає"],
+            "last_sample_at": "2026-11-21T15:00:00+01:00",
         }
 
         assert metrics == expected_metrics

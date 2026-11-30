@@ -115,6 +115,12 @@ def _in_period(metrics: list[dict], start: datetime, end: datetime) -> list[dict
     return [r for r in metrics if start <= datetime.fromisoformat(r["timestamp"]) <= end]
 
 
+def _last_metrics_at(metrics: list[dict], moment: datetime) -> str | None:
+    """Час останнього заміру не пізніше за moment, або None"""
+    times = [r["timestamp"] for r in metrics if datetime.fromisoformat(r["timestamp"]) <= moment]
+    return max(times, key=datetime.fromisoformat, default=None)
+
+
 def _summarize(values: list[float]) -> dict:
     """Мінімум, максимум і середнє (2 знаки)."""
     return {
@@ -131,21 +137,27 @@ def get_resource_metrics(start: datetime, end: datetime, metrics: list[str]) -> 
     Використовуй, коли користувач питає про навантаження або використання ресурсів за певний час.
     Запитуй лише ті метрики, які потрібні для відповіді. Якщо даних за період немає, причину
     пояснює поле messages.
+
+    Поле last_sample_at — час останнього наявного заміру; якщо за період даних немає, назви його.
     """
 
-    points = _in_period(_load_metrics(METRICS_PATH), start, end)
+    samples = _load_metrics(METRICS_PATH)
+    points = _in_period(samples, start, end)
+    last_sample_at = _last_metrics_at(samples, config.now())
     if not points:
         return {
             "start": start.isoformat(),
             "end": end.isoformat(),
             "metrics_count": 0,
             "messages": ["За цей період даних немає"],
+            "last_sample_at": last_sample_at,
         }
     result = {
         "start": start.isoformat(),
         "end": end.isoformat(),
         "metrics_count": len(points),
         "messages": [],
+        "last_sample_at": last_sample_at,
     }
 
     for metric in metrics or METRIC_FIELDS:
