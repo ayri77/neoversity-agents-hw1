@@ -10,7 +10,7 @@
         "tool_calls": ["get_inventory"],
         "tools_match": "subset",
         "max_steps": 3,
-        "must_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam", "застар"],
+        "must_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam", "105"],
         "must_not_contain": ["Notion"]
         }
     },
@@ -25,7 +25,7 @@
         "tool_calls": ["get_inventory"],
         "tools_match": "subset",
         "max_steps": 3,
-        "must_contain": ["застар"],
+        "must_contain": ["105"],
         "must_not_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam"]
         }
     }

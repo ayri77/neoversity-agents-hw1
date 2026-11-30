@@ -271,6 +271,8 @@ def get_inventory(at: datetime, sections: list[str], query: str | None) -> dict:
 
     if info["stale"]:
         messages.append("Дані інвентаризації застарілі")
+        if not config.RETURN_STALE_INVENTORY:
+            messages.append("Дані за цей момент є, але не показані через давність: так задано налаштуваннями")
 
     result = {
         **info,

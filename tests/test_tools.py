@@ -356,7 +356,7 @@ class TestGetInventory:
 
         assert snapshot["sections"] == {}
         assert snapshot["stale"] is True
-        assert snapshot["messages"] == ["Дані інвентаризації застарілі"]
+        assert snapshot["messages"] == ["Дані інвентаризації застарілі", "Дані за цей момент є, але не показані через давність: так задано налаштуваннями"]
 
     def test_inventory_stale_at_threshold(self, monkeypatch):
 
