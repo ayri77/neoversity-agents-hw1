@@ -4,23 +4,32 @@
 Контракти інструментів і формат даних: docs/tools.md.
 """
 
-from typing import Any, get_args, Annotated
-
-from pathlib import Path
-
 import json
+from datetime import datetime
+from pathlib import Path
+from typing import Annotated, Any, get_args
 
 from langchain_core.tools import tool
-from pydantic import BaseModel, Field, field_validator, model_validator, AfterValidator
-from datetime import datetime
+from pydantic import AfterValidator, BaseModel, Field, field_validator, model_validator
 
-from config import ALL_INVENTORY, INVENTORY_PATH, INVENTORY_SECTIONS, timezone, ALL_METRICS, METRIC_FIELDS, METRICS_PATH
 import config
+from config import (
+    ALL_INVENTORY,
+    ALL_METRICS,
+    INVENTORY_PATH,
+    INVENTORY_SECTIONS,
+    METRIC_FIELDS,
+    METRICS_PATH,
+    timezone,
+)
 
 
-def _convert_to_config_timezone(v:datetime) -> datetime:
+# ============================== Спільні перевірки параметрів ==============================
+
+
+def _convert_to_config_timezone(v: datetime) -> datetime:
     """Перевірка дат, конвертація в config.timezone"""
-    
+
     if v.tzinfo is None:
         # додаємо timezone config.timezone
         v = v.replace(tzinfo=timezone)
@@ -29,43 +38,57 @@ def _convert_to_config_timezone(v:datetime) -> datetime:
         v = v.astimezone(timezone)
     return v
 
-def _end_less_now(v:datetime) -> datetime:
+
+def _end_less_now(v: datetime) -> datetime:
     """Перевірка дати на те, щоб вона була раніше за поточний час"""
     if v > config.now():
         raise ValueError("Кінець періоду повинен бути раніше за поточний час")
     return v
 
-LocalDatetime = Annotated[datetime, AfterValidator(_convert_to_config_timezone), AfterValidator(_end_less_now)]
 
-def _normalize_choices(v: Any, allowed: tuple[str], choices_name: str) -> list[str]:    
-    """ Нормалізація обраних секцій, метрик: перевести в нижній регістр та перевірити на валідність"""
+LocalDatetime = Annotated[
+    datetime, AfterValidator(_convert_to_config_timezone), AfterValidator(_end_less_now)
+]
+
+
+def _normalize_choices(v: Any, allowed: tuple[str], choices_name: str) -> list[str]:
+    """Нормалізація обраних секцій, метрик: перевести в нижній регістр та перевірити на валідність"""
     if isinstance(v, str):
         v = [v]
     if not isinstance(v, list):
         raise ValueError(f"{choices_name.capitalize()} повинні бути списком з рядків")
     if not all(isinstance(item, str) for item in v):
         raise ValueError(f"{choices_name.capitalize()} повинні бути списком з рядків")
-    
+
     v = [item.lower().strip() for item in v]
     bad = [item for item in v if item not in allowed]
-    if bad:   
+    if bad:
         # якщо є невідомі, то повертаємо помилку
         raise ValueError(
-            f"Невідомі {choices_name}: {', '.join(bad)}. "
-            f"Допустимі {choices_name}: {', '.join(allowed)}"
-        )            
+            f"Невідомі {choices_name}: {', '.join(bad)}. Допустимі {choices_name}: {', '.join(allowed)}"
+        )
 
     # повертаємо список без дублів
     return list(dict.fromkeys(v))
 
 
-# ── Pydantic-схема для параметрів tool ───────────────────────────
-class MetricsInput(BaseModel):
-    """ Параметри для запиту метрик """
-    start: LocalDatetime = Field(description="Початок періоду отримання метрик (наприклад 2026-11-21 14:00:00+01:00)")
-    end: LocalDatetime = Field(description="Кінець періоду отримання метрик (наприклад 2026-11-21 15:00:00+01:00)")
-    metrics: list[ALL_METRICS] = Field(default=[], validate_default=True, description="Перелік метрик, які потрібно отримати (cpu, ram, disk). Пустий перелік - всі метрики")
+# ============================== get_resource_metrics ==============================
 
+
+class MetricsInput(BaseModel):
+    """Параметри для запиту метрик"""
+
+    start: LocalDatetime = Field(
+        description="Початок періоду отримання метрик (наприклад 2026-11-21 14:00:00+01:00)"
+    )
+    end: LocalDatetime = Field(
+        description="Кінець періоду отримання метрик (наприклад 2026-11-21 15:00:00+01:00)"
+    )
+    metrics: list[ALL_METRICS] = Field(
+        default=[],
+        validate_default=True,
+        description="Перелік метрик, які потрібно отримати (cpu, ram, disk). Пустий перелік - всі метрики",
+    )
 
     @model_validator(mode="after")
     def validate_dates(self) -> "MetricsInput":
@@ -74,54 +97,37 @@ class MetricsInput(BaseModel):
             raise ValueError("start не може бути пізніше за end")
         return self
 
-
     @field_validator("metrics", mode="before")
     @classmethod
-    def normalize_metrics(cls, v:Any) -> list[ALL_METRICS]:
-        """ Нормалізація метрик: перевести в нижній регістр та перевірити на валідність"""
-        return _normalize_choices(v, get_args(ALL_METRICS),"метрики")
+    def normalize_metrics(cls, v: Any) -> list[ALL_METRICS]:
+        """Нормалізація метрик: перевести в нижній регістр та перевірити на валідність"""
+        return _normalize_choices(v, get_args(ALL_METRICS), "метрики")
 
 
 def _load_metrics(path: Path) -> list[dict]:
-    """ Прочитати файл метрик і повернути список записів. """
+    """Прочитати файл метрик і повернути список записів."""
     with open(path, encoding="utf-8") as f:
         return json.load(f)["samples"]
 
 
 def _in_period(metrics: list[dict], start: datetime, end: datetime) -> list[dict]:
-     """Залишити записи, час яких у межах [start, end]."""
-     return [r for r in metrics if start <= datetime.fromisoformat(r["timestamp"]) <= end]
+    """Залишити записи, час яких у межах [start, end]."""
+    return [r for r in metrics if start <= datetime.fromisoformat(r["timestamp"]) <= end]
 
 
 def _summarize(values: list[float]) -> dict:
+    """Мінімум, максимум і середнє (2 знаки)."""
     return {
         "min": min(values),
         "max": max(values),
-        "avg": round(sum(values)/len(values),2),
+        "avg": round(sum(values) / len(values), 2),
     }
-
-
-def _snapshot_at(snapshots: list[dict], moment: datetime) -> dict|None:
-    """Найближчий знімок не пізніше за moment, або None"""
-    valid = [v for v in snapshots if datetime.fromisoformat(v["collected_at"]) <= moment]
-    last = max(valid, key=lambda v: datetime.fromisoformat(v["collected_at"]), default=None)
-    return last
-
-
-def _matches(record: dict, fields: list[str], query: str) -> bool:
-    
-    for field in fields:
-        value = record.get(field)
-        if isinstance(value, str):
-            if query.casefold() in value.casefold():
-                return True
-    return False
 
 
 @tool(args_schema=MetricsInput)
 def get_resource_metrics(start: datetime, end: datetime, metrics: list[str]) -> dict:
     """Отримати метрики ресурсів ноутбука за заданий період часу включно
-    
+
     Використовуй цей інструмент для отримання метрик ресурсів ноутбука за заданий період часу включно.
 
     Args:
@@ -131,7 +137,7 @@ def get_resource_metrics(start: datetime, end: datetime, metrics: list[str]) -> 
 
     Returns:
     dict - метрики ресурсів ноутбука за заданий період часу включно
-    
+
     """
 
     points = _in_period(_load_metrics(METRICS_PATH), start, end)
@@ -148,44 +154,77 @@ def get_resource_metrics(start: datetime, end: datetime, metrics: list[str]) -> 
         "metrics_count": len(points),
         "messages": [],
     }
-    
+
     for metric in metrics or METRIC_FIELDS:
         result[metric] = {
-            field: _summarize([p[metric][field] for p in points])
-            for field in METRIC_FIELDS[metric]
+            field: _summarize([p[metric][field] for p in points]) for field in METRIC_FIELDS[metric]
         }
 
     return result
 
 
+# ============================== get_inventory ==============================
+
+
 class InventoryInput(BaseModel):
-    """ Параметри для запиту інвентаризації """
-    at: LocalDatetime = Field(default_factory=config.now, validate_default=True, description="Момент часу на який отримати інвентаризацію (наприклад 2026-11-21 14:00:00+01:00). Якщо не передано - поточний момент.")
-    sections: list[ALL_INVENTORY] = Field(default=[], validate_default=True, description="Перелік секцій, які потрібно отримати (hardware, os, drivers, software, startup, services). Пустий перелік - всі секції")
-    query: str|None = Field(default=None, validate_default=True, description="Текст для пошуку. Шукається без урахування регістру в назвах, типах, моделях, виробниках, постачальниках, видавцях, командах запуску, редакціях ОС. Повертається запис цілком. Приклад 'nvidia'. Не передавай, якщо потрібні всі дані.")
+    """Параметри для запиту інвентаризації"""
+
+    at: LocalDatetime = Field(
+        default_factory=config.now,
+        validate_default=True,
+        description="Момент часу на який отримати інвентаризацію (наприклад 2026-11-21 14:00:00+01:00). Якщо не передано - поточний момент.",
+    )
+    sections: list[ALL_INVENTORY] = Field(
+        default=[],
+        validate_default=True,
+        description="Перелік секцій, які потрібно отримати (hardware, os, drivers, software, startup, services). Пустий перелік - всі секції",
+    )
+    query: str | None = Field(
+        default=None,
+        validate_default=True,
+        description="Текст для пошуку. Шукається без урахування регістру в назвах, типах, моделях, виробниках, постачальниках, видавцях, командах запуску, редакціях ОС. Повертається запис цілком. Приклад 'nvidia'. Не передавай, якщо потрібні всі дані.",
+    )
 
     @field_validator("sections", mode="before")
     @classmethod
-    def normalize_sections(cls, v:Any) -> list[ALL_INVENTORY]:
-        """ Нормалізація секцій: перевести в нижній регістр та перевірити на валідність"""
-        return _normalize_choices(v, get_args(ALL_INVENTORY),"секції")
+    def normalize_sections(cls, v: Any) -> list[ALL_INVENTORY]:
+        """Нормалізація секцій: перевести в нижній регістр та перевірити на валідність"""
+        return _normalize_choices(v, get_args(ALL_INVENTORY), "секції")
 
     @field_validator("query", mode="after")
     @classmethod
-    def normalize_query(cls, v:str|None) -> str|None:
-        """ Нормалізація query: Пуста стрічка перетворюється в None, зробити strip"""
+    def normalize_query(cls, v: str | None) -> str | None:
+        """Нормалізація query: Пуста стрічка перетворюється в None, зробити strip"""
         if v is not None:
             v = v.strip()
         return None if v == "" else v
 
 
 def _load_inventory(path: Path) -> list[dict]:
-    """ Прочитати файл інвентаризації і повернути список записів. """
+    """Прочитати файл інвентаризації і повернути список записів."""
     with open(path, encoding="utf-8") as f:
         return json.load(f)["snapshots"]
 
 
-def _moment_info(at: datetime, snapshot: dict|None) -> dict:
+def _snapshot_at(snapshots: list[dict], moment: datetime) -> dict | None:
+    """Найближчий знімок не пізніше за moment, або None"""
+    valid = [v for v in snapshots if datetime.fromisoformat(v["collected_at"]) <= moment]
+    last = max(valid, key=lambda v: datetime.fromisoformat(v["collected_at"]), default=None)
+    return last
+
+
+def _matches(record: dict, fields: list[str], query: str) -> bool:
+    """Чи містить хоч одне текстове поле запису query (без урахування регістру)."""
+    for field in fields:
+        value = record.get(field)
+        if isinstance(value, str):
+            if query.casefold() in value.casefold():
+                return True
+    return False
+
+
+def _moment_info(at: datetime, snapshot: dict | None) -> dict:
+    """Дата, вік і застарілість знімка на момент at; без знімка — None."""
     if snapshot is None:
         snapshot_at = None
         age_hours = None
@@ -204,7 +243,7 @@ def _moment_info(at: datetime, snapshot: dict|None) -> dict:
 
 
 @tool(args_schema=InventoryInput)
-def get_inventory(at: datetime, sections: list[str], query: str|None) -> dict:
+def get_inventory(at: datetime, sections: list[str], query: str | None) -> dict:
     """
     Опис системи ноутбука на заданий момент: залізо, ОС, драйвери, встановлені
     програми, автозапуск і служби.
@@ -219,7 +258,7 @@ def get_inventory(at: datetime, sections: list[str], query: str|None) -> dict:
 
     messages = []
 
-    snapshot = _snapshot_at(_load_inventory(INVENTORY_PATH), at)   
+    snapshot = _snapshot_at(_load_inventory(INVENTORY_PATH), at)
     info = _moment_info(at, snapshot)
 
     if info["snapshot_at"] is None:
@@ -233,12 +272,14 @@ def get_inventory(at: datetime, sections: list[str], query: str|None) -> dict:
         "sections": {},
         "query": query,
         "messages": messages,
-    }    
+    }
 
     if info["snapshot_at"] and (not info["stale"] or config.RETURN_STALE_INVENTORY):
         for section in sections or INVENTORY_SECTIONS:
             search_fields = INVENTORY_SECTIONS[section]["search"]
-            section_data = [d for d in snapshot["sections"][section] if query is None or _matches(d, search_fields, query)]
+            section_data = [
+                d for d in snapshot["sections"][section] if query is None or _matches(d, search_fields, query)
+            ]
             result["sections"][section] = section_data
 
         if all(not d for d in result["sections"].values()) and query:
@@ -247,17 +288,31 @@ def get_inventory(at: datetime, sections: list[str], query: str|None) -> dict:
     return result
 
 
+# ============================== compare_snapshots ==============================
+
+
 class CompareInput(BaseModel):
-    """ Параметри для запиту порівняння двух знімков інвентаризацій """
-    start: LocalDatetime = Field(description="Момент часу на який отримати першу інвентаризацію (наприклад 2026-11-21 14:00:00+01:00)")
-    end: LocalDatetime = Field(default_factory=config.now, validate_default=True, description="Момент часу на який отримати другу інвентаризацію для порівняння (наприклад 2026-11-22 14:00:00+01:00). Якщо не передано - поточний момент.")
-    sections: list[ALL_INVENTORY] = Field(default=[], validate_default=True, description="Перелік секцій, які потрібно порівняти (hardware, os, drivers, software, startup, services). Пустий перелік - всі секції")
+    """Параметри для запиту порівняння двух знімков інвентаризацій"""
+
+    start: LocalDatetime = Field(
+        description="Момент часу на який отримати першу інвентаризацію (наприклад 2026-11-21 14:00:00+01:00)"
+    )
+    end: LocalDatetime = Field(
+        default_factory=config.now,
+        validate_default=True,
+        description="Момент часу на який отримати другу інвентаризацію для порівняння (наприклад 2026-11-22 14:00:00+01:00). Якщо не передано - поточний момент.",
+    )
+    sections: list[ALL_INVENTORY] = Field(
+        default=[],
+        validate_default=True,
+        description="Перелік секцій, які потрібно порівняти (hardware, os, drivers, software, startup, services). Пустий перелік - всі секції",
+    )
 
     @field_validator("sections", mode="before")
     @classmethod
-    def normalize_sections(cls, v:Any) -> list[ALL_INVENTORY]:
-        """ Нормалізація секцій: перевести в нижній регістр та перевірити на валідність"""
-        return _normalize_choices(v, get_args(ALL_INVENTORY),"секції")
+    def normalize_sections(cls, v: Any) -> list[ALL_INVENTORY]:
+        """Нормалізація секцій: перевести в нижній регістр та перевірити на валідність"""
+        return _normalize_choices(v, get_args(ALL_INVENTORY), "секції")
 
     @model_validator(mode="after")
     def validate_dates(self) -> "CompareInput":
@@ -268,8 +323,7 @@ class CompareInput(BaseModel):
 
 
 def _diff_section(old: list[dict], new: list[dict], key: str) -> dict:
-    """ Порівняння двох секцій інвентаризації """
-
+    """Порівняння двох секцій інвентаризації: додані, видалені та змінені записи."""
     result = {"added": [], "removed": [], "changed": []}
     old_by_key = {r[key]: r for r in old}
     new_by_key = {r[key]: r for r in new}
@@ -313,15 +367,15 @@ def compare_snapshots(start: datetime, end: datetime, sections: list[str]) -> di
     new_snapshot = _snapshot_at(snapshots, end)
 
     start_info = _moment_info(start, old_snapshot)
-    end_info   = _moment_info(end, new_snapshot)
+    end_info = _moment_info(end, new_snapshot)
     messages = []
 
     result = {
         "start": start_info,
-        "end":   end_info,
+        "end": end_info,
         "sections": {},
         "messages": messages,
-    }    
+    }
 
     if not end_info["snapshot_at"]:
         messages.append("На момент end знімків інвентаризації немає")

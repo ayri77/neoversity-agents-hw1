@@ -1,10 +1,10 @@
-import json
+"""Контракт даних: кожен знімок має всі секції, поля пошуку й унікальні ключі."""
+
 from config import INVENTORY_PATH, INVENTORY_SECTIONS
 from tools import _load_inventory
 
 
 def test_inventory_sections():
-    
     snapshots = _load_inventory(INVENTORY_PATH)
 
     problems = []

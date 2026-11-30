@@ -87,6 +87,7 @@ runs/<run_id>/trajectories/<case_id>.json
 | Поле | Звідки |
 |---|---|
 | `run_id` | прогін |
+| `prompt_version` | `PROMPT_VERSION` з `agent.py`; зростає з кожною зміною `SYSTEM_PROMPT` |
 | `passed`, `total` | підсумок прогону: скільки кейсів із `success` |
 | `cases` | список записів, по одному на кейс ↓ |
 

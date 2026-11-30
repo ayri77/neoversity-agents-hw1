@@ -1,10 +1,12 @@
-from zoneinfo import ZoneInfo
-from typing import Literal
+"""Налаштування проєкту: шляхи, формат даних, час, межі агента, модель."""
 
 from datetime import datetime
-
 from pathlib import Path
+from typing import Literal
+from zoneinfo import ZoneInfo
 
+
+# ============================== Шляхи й часовий пояс ==============================
 
 timezone = ZoneInfo("Europe/Berlin")
 
@@ -16,6 +18,8 @@ TEST_CASES_PATH = CASE_DIR / "test_cases.json"
 RUNS_PATH = PROJECT_DIR / "runs"
 
 
+# ============================== Формат даних ==============================
+
 METRIC_FIELDS = {
     "cpu": ["usage_percent"],
     "ram": ["used_percent", "used_bytes", "total_bytes"],
@@ -24,8 +28,8 @@ METRIC_FIELDS = {
 ALL_METRICS = Literal[tuple(METRIC_FIELDS)]
 
 INVENTORY_SECTIONS = {
-    "hardware": {"key":"name", "search": ["name", "type", "manufacturer", "model"]},
-    "os": {"key": "name", "search": ["name","edition"]},
+    "hardware": {"key": "name", "search": ["name", "type", "manufacturer", "model"]},
+    "os": {"key": "name", "search": ["name", "edition"]},
     "drivers": {"key": "device", "search": ["device", "provider"]},
     "software": {"key": "name", "search": ["name", "publisher"]},
     "startup": {"key": "name", "search": ["name", "command"]},
@@ -34,12 +38,19 @@ INVENTORY_SECTIONS = {
 
 ALL_INVENTORY = Literal[tuple(INVENTORY_SECTIONS)]
 
+
+# ============================== Час ==============================
+
+# Заморожений «поточний» час для відтворюваних прогонів; None — справжній час.
 FIXED_NOW: datetime | None = datetime(2026, 11, 22, 12, 0, tzinfo=timezone)
-# FIXED_NOW = None 
+
 
 def now() -> datetime:
     """Єдине джерело «зараз» для всього проєкту."""
     return FIXED_NOW or datetime.now(timezone)
+
+
+# ============================== Межі агента ==============================
 
 MAX_SNAPSHOT_AGE_HOURS = 24 * 3
 RETURN_STALE_INVENTORY = True
@@ -47,9 +58,12 @@ RETURN_STALE_INVENTORY = True
 MAX_STEPS = 10
 AGENT_TIMEOUT_S = 180
 
-LLM_PROVIDER = "ollama" # "ollama"/"openai"
-LLM_MODEL = "gemma4:12b" # "gemma4:12b"/"qwen3.5:latest"/"qwen3.5:4b"/"gpt-6-luna"
 
-LLM_TEMPERATURE = 0 # determenistic answer
+# ============================== Модель ==============================
+
+LLM_PROVIDER = "ollama"  # "ollama"/"openai"
+LLM_MODEL = "gemma4:12b"  # "gemma4:12b"/"qwen3.5:latest"/"qwen3.5:4b"/"gpt-6-luna"
+
+LLM_TEMPERATURE = 0  # відтворювані відповіді
 LLM_REQUEST_TIMEOUT_S = 30
 LLM_COLD_START_TIMEOUT = 120

@@ -18,7 +18,6 @@ import config
 from safety import guard
 from tools import compare_snapshots, get_inventory, get_resource_metrics
 
-
 # ============================== Налаштування агента ==============================
 
 LLM_TOOLS = [get_inventory, get_resource_metrics, compare_snapshots]
@@ -44,50 +43,49 @@ SYSTEM_PROMPT = """\
 
 """
 
+PROMPT_VERSION = "1"
+
 
 # ============================== Стан графа ==============================
 
 
 class AgentState(MessagesState):
+    """Стан графа: історія повідомлень (з MessagesState) і дані для захисту."""
+
     started_at: float
     steps: int
-    stop_reason: str|None
+    stop_reason: str | None
 
 
 # ============================== Модель ==============================
 
 
 class ConfigError(Exception):
-    pass
+    """Хибне налаштування в config.py."""
 
 
-def _make_llm(timeout: int):
-
+def _make_llm(timeout: int) -> BaseChatModel:
+    """Модель за налаштуваннями config; timeout — межа одного запиту в секундах."""
     match config.LLM_PROVIDER:
         case "ollama":
             llm = ChatOllama(
-                model = config.LLM_MODEL,
-                temperature = config.LLM_TEMPERATURE,
-                client_kwargs = {"timeout": timeout}
-                )
-        case "openai":
-            llm = ChatOpenAI(
-                model = config.LLM_MODEL,
-                temperature = config.LLM_TEMPERATURE,
-                timeout = timeout
+                model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE, client_kwargs={"timeout": timeout}
             )
+        case "openai":
+            llm = ChatOpenAI(model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE, timeout=timeout)
         case _:
             raise ConfigError(f"Невідомий LLM_PROVIDER: {config.LLM_PROVIDER}. Очікується ollama або openai")
 
     return llm
 
 
-def _warmup_llm(llm: BaseChatModel):
+def _warmup_llm(llm: BaseChatModel) -> None:
+    """Завантажити модель у пам'ять окремим запитом, поза часом прогону."""
     llm.invoke("ok")
 
 
 def prepare_agent() -> Runnable:
-    """Створити модель, прогріти, зібрати граф → граф """
+    """Створити модель, прогріти (лише Ollama) і зібрати граф."""
     if config.LLM_PROVIDER == "ollama":
         llm = _make_llm(config.LLM_COLD_START_TIMEOUT)
         _warmup_llm(llm)
@@ -100,8 +98,7 @@ def prepare_agent() -> Runnable:
 
 
 def run_agent(graph: Runnable, query: str) -> dict:
-    """ один прогін на одне питання → out """    
-
+    """Один прогін на одне питання; повертає кінцевий стан графа."""
     out = graph.invoke(
         {
             "messages": [HumanMessage(query)],
@@ -118,8 +115,8 @@ def run_agent(graph: Runnable, query: str) -> dict:
 # guard — у safety.py
 
 
-def agent(state: AgentState, llm: Runnable):
-
+def agent(state: AgentState, llm: Runnable) -> dict:
+    """Виклик моделі: системний промпт + уся історія; steps збільшується на 1."""
     request = [SystemMessage(SYSTEM_PROMPT.format(current_date=config.now()))] + state["messages"]
 
     reply = llm.invoke(request)
@@ -128,6 +125,7 @@ def agent(state: AgentState, llm: Runnable):
 
 
 def route(state: AgentState) -> str:
+    """Куди йти після guard: зупинка захистом має перевагу над викликом інструмента."""
     if state["stop_reason"]:
         return "respond"
     if state["messages"][-1].tool_calls:
@@ -137,6 +135,7 @@ def route(state: AgentState) -> str:
 
 
 def respond(state: AgentState) -> dict:
+    """Фінальна відповідь; усі шляхи графа закінчуються тут."""
     if state["stop_reason"]:
         result = AIMessage(content=f"Агент зупинився з причини {state['stop_reason']}")
     else:
@@ -147,11 +146,11 @@ def respond(state: AgentState) -> dict:
 # ============================== Збірка графа ==============================
 
 
-def build_graph(llm: Runnable):
-
+def build_graph(llm: Runnable) -> Runnable:
+    """Зібрати граф: agent → guard → tools або respond."""
     builder = StateGraph(AgentState)
 
-    builder.add_node("agent", partial(agent, llm = llm))
+    builder.add_node("agent", partial(agent, llm=llm))
     builder.add_node("guard", guard)
     builder.add_node("respond", respond)
     builder.add_node("tools", ToolNode(LLM_TOOLS))
@@ -172,7 +171,7 @@ if __name__ == "__main__":
     graph = prepare_agent()
 
     sample_query = "що в мене налаштовано в автозапуску на ноутбуці?"
-    out = run_agent(graph, sample_query)    
+    out = run_agent(graph, sample_query)
 
     for m in out["messages"]:
         m.pretty_print()

@@ -1,15 +1,36 @@
-from langchain_core.messages import AIMessage
-from langchain_core.runnables import Runnable
-from pathlib import Path
+"""Прогін тест-кейсів: запуск агента, перевірки, запис результатів і траєкторій.
+
+Формат кейсів і файлів описано в docs/runner.md.
+"""
+
 import json
 import time
 from datetime import datetime
+from pathlib import Path
+
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import Runnable
 
 import config
-from agent import prepare_agent, run_agent
+from agent import PROMPT_VERSION, prepare_agent, run_agent
 from logger import save_trajectory
 
+
+# ============================== Кейси ==============================
+
+
+class TestCaseError(Exception):
+    """Кейс складено з помилкою: невідоме або заборонене налаштування."""
+
+
+def _load_cases(path: Path) -> list[dict]:
+    """Прочитати файл кейсів для перевірки і повернути список записів."""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def _effective_settings() -> dict:
+    """Поточні налаштування, від яких залежить результат кейсу."""
     settings = {}
     settings["MAX_SNAPSHOT_AGE_HOURS"] = config.MAX_SNAPSHOT_AGE_HOURS
     settings["RETURN_STALE_INVENTORY"] = config.RETURN_STALE_INVENTORY
@@ -22,15 +43,11 @@ def _effective_settings() -> dict:
 
     settings["LLM_TEMPERATURE"] = config.LLM_TEMPERATURE
     settings["LLM_REQUEST_TIMEOUT_S"] = config.LLM_REQUEST_TIMEOUT_S
-    settings["LLM_COLD_START_TIMEOUT"] = config.LLM_COLD_START_TIMEOUT 
+    settings["LLM_COLD_START_TIMEOUT"] = config.LLM_COLD_START_TIMEOUT
 
-    settings["FIXED_NOW"] = config.FIXED_NOW.isoformat()
+    settings["FIXED_NOW"] = config.FIXED_NOW.isoformat() if config.FIXED_NOW else None
 
-    return settings   
-
-
-class TestCaseError(Exception):
-    pass
+    return settings
 
 
 def _run_case(graph: Runnable, case: dict) -> dict:
@@ -40,18 +57,17 @@ def _run_case(graph: Runnable, case: dict) -> dict:
     overrides["FIXED_NOW"] = datetime.fromisoformat(case["now"])
 
     settings = _effective_settings()
-    for key, value in overrides.items():        
+    for key, value in overrides.items():
         if key not in settings:
             raise TestCaseError(f"Некоректний ключ {key} в налаштуваннях")
         if "LLM" in key:
             raise TestCaseError("Заборонено в тест-кейсах змінювати налаштування LLM-моделі")
 
-
     saved = {key: getattr(config, key) for key in overrides}
     try:
         for key, value in overrides.items():
             setattr(config, key, value)
-        
+
         settings = _effective_settings()
         start_time = time.perf_counter()
         out = run_agent(graph, case["query"])
@@ -62,7 +78,7 @@ def _run_case(graph: Runnable, case: dict) -> dict:
             "expected": case["expected"],
             "result": out,
             "settings": settings,
-            "run_time": run_time
+            "run_time": run_time,
         }
 
     finally:
@@ -70,13 +86,11 @@ def _run_case(graph: Runnable, case: dict) -> dict:
             setattr(config, key, value)
 
 
-def _load_cases(path: Path) -> list[dict]:
-    """ Прочитати файл кейсів для перевірки і повернути список записів. """
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+# ============================== Перевірки ==============================
 
-def _collect_called_tools(messages: list) -> list:
 
+def _collect_called_tools(messages: list) -> list[str]:
+    """Назви всіх викликаних інструментів у порядку викликів."""
     called_tools = []
     for message in messages:
         if isinstance(message, AIMessage):
@@ -86,9 +100,9 @@ def _collect_called_tools(messages: list) -> list:
 
 
 def _check_expected(result: dict, expected: dict) -> dict:
-    
+    """Порівняти результат з expected: лише перевірки, що не пройшли, плюс success."""
     called_tools = _collect_called_tools(result["messages"])
-    
+
     steps = result["steps"]
     answer = result["messages"][-1].content
 
@@ -110,7 +124,7 @@ def _check_expected(result: dict, expected: dict) -> dict:
             must_contain.append(must_item)
     if must_contain:
         check_result["must_contain"] = must_contain
-    
+
     must_not_contain = []
     for not_must_item in expected["must_not_contain"]:
         if not_must_item.casefold() in answer.casefold():
@@ -118,12 +132,16 @@ def _check_expected(result: dict, expected: dict) -> dict:
     if must_not_contain:
         check_result["must_not_contain"] = must_not_contain
 
-    check_result["success"] = (check_result == {})
+    check_result["success"] = check_result == {}
 
     return check_result
 
 
+# ============================== Запис результатів ==============================
+
+
 def _case_record(run: dict) -> dict:
+    """Запис одного кейсу для test_results.json."""
     result = run["result"]
     return {
         "case_id": run["id"],
@@ -143,12 +161,13 @@ def _case_record(run: dict) -> dict:
 
 
 def save_results(results: list[dict], run_id: str) -> None:
-    
+    """Записати підсумок прогону в runs/<run_id>/test_results.json."""
     cases = [_case_record(r) for r in results]
     passed = len([c for c in cases if c["check_result"]["success"]])
     total = len(cases)
     run = {
         "run_id": run_id,
+        "prompt_version": PROMPT_VERSION,
         "passed": passed,
         "total": total,
         "cases": cases,
@@ -160,8 +179,11 @@ def save_results(results: list[dict], run_id: str) -> None:
         json.dump(run, f, ensure_ascii=False, indent=2)
 
 
-def run_cases():
+# ============================== Запуск ==============================
 
+
+def run_cases() -> None:
+    """Прогнати всі кейси на поточній моделі та зберегти результати й траєкторії."""
     run_id = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
 
     cases = _load_cases(config.TEST_CASES_PATH)
@@ -178,5 +200,4 @@ def run_cases():
 
 
 if __name__ == "__main__":
-    
     run_cases()
