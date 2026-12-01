@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
-from langchain_core.messages import AIMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 import config
 import histories
@@ -78,6 +78,20 @@ def test_save_trajectory_all_steps():
             "duration_ms": 300,
         },
     ]
+
+
+def test_save_trajectory_content_blocks():
+    # деякі провайдери повертають content списком блоків; у траєкторію йде лише текст
+    blocks = [
+        {"type": "reasoning", "encrypted_content": "xxx"},
+        {"type": "text", "text": "Відповідь"},
+    ]
+    history = [HumanMessage("запитання"), AIMessage(content=blocks), AIMessage(content=blocks)]
+
+    steps = _trajectory_steps(history, None, histories.make_events(history))
+
+    assert steps[1]["thought"] == "Відповідь"
+    assert steps[2]["answer"] == "Відповідь"
 
 
 def test_save_trajectory_unknown_step():

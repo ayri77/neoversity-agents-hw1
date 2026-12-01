@@ -48,13 +48,13 @@ def _trajectory_steps(messages: list, stop_reason: str | None, events: list) -> 
     for n, (message, mark) in enumerate(zip(messages, [{}] + marks, strict=True), start=1):
         step = {"n": n, **mark}
         if n == len(messages):
-            step.update(type="final", answer=message.content, stop_reason=stop_reason)
+            step.update(type="final", answer=message.text, stop_reason=stop_reason)
         elif isinstance(message, HumanMessage):
             step.update(type="user", query=message.content)
         elif isinstance(message, AIMessage):
             step.update(
                 type="model",
-                thought=message.content,
+                thought=message.text,
                 calls=_model_calls(message),
                 usage=message.usage_metadata,
                 reasoning=message.additional_kwargs.get("reasoning_content"),

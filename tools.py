@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Annotated, Any, get_args
 
 from langchain_core.tools import tool
-from pydantic import AfterValidator, BaseModel, Field, ValidationInfo, field_validator
+from pydantic import AfterValidator, BaseModel, Field, ValidationInfo, WithJsonSchema, field_validator
 
 import config
 from config import (
@@ -47,7 +47,10 @@ def _end_less_now(v: datetime) -> datetime:
 
 
 LocalDatetime = Annotated[
-    datetime, AfterValidator(_convert_to_config_timezone), AfterValidator(_end_less_now)
+    datetime,
+    AfterValidator(_convert_to_config_timezone),
+    AfterValidator(_end_less_now),
+    WithJsonSchema({"type": "string"}),
 ]
 
 

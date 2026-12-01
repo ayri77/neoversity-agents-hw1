@@ -731,3 +731,21 @@ class TestToolErrors:
         tool_answer = run_tool_node(tool, args)
         assert error_text in tool_answer.content
         assert tool_answer.status == "error"
+
+
+# ============================== Схема очима моделі ==============================
+
+
+@pytest.mark.parametrize(
+    "schema, field",
+    [
+        (MetricsInput, "start"),
+        (MetricsInput, "end"),
+        (InventoryInput, "at"),
+        (CompareInput, "start"),
+        (CompareInput, "end"),
+    ],
+)
+def test_datetime_schema_without_format(schema: type, field: str):
+    # format: date-time вимагає зсуву (RFC 3339) і суперечить опису «не вказуй часовий зсув»
+    assert "format" not in schema.model_json_schema()["properties"][field]
