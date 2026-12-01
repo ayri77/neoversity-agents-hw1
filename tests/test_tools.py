@@ -4,6 +4,9 @@ import typing
 from datetime import datetime, timedelta
 
 import pytest
+from langchain_core.messages import AIMessage, ToolMessage
+from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.prebuilt import ToolNode
 from pydantic import ValidationError
 
 import config
@@ -14,6 +17,7 @@ from tools import (
     InventoryInput,
     MetricsInput,
     _diff_section,
+    _last_metrics_at,
     _load_inventory,
     _matches,
     _snapshot_at,
@@ -21,7 +25,6 @@ from tools import (
     compare_snapshots,
     get_inventory,
     get_resource_metrics,
-    _last_metrics_at,
 )
 
 
@@ -32,6 +35,10 @@ class TestMetricsInput:
     def test_metrics_validate_dates(self):
         with pytest.raises(ValidationError, match="start не може бути пізніше за end"):
             MetricsInput(start=datetime(2026, 10, 23, 14, 55, 0), end=datetime(2026, 10, 23, 14, 50, 0))
+
+    def test_metrics_validate_equal_dates(self):
+        sample = MetricsInput(start=datetime(2026, 10, 23, 14, 55, 0), end=datetime(2026, 10, 23, 14, 55, 0))
+        assert sample.start == sample.end
 
     def test_metrics_convert_naive_datetime_to_timezone(self):
         start = datetime(2026, 10, 23, 8, 0, 0)
@@ -85,16 +92,31 @@ class TestSummarize:
 
 
 class TestLastMetricsAt:
-    
     @pytest.mark.parametrize(
         "metrics, moment, expected",
         [
-            ([{"timestamp": "2026-11-21T15:00:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), datetime.fromisoformat("2026-11-21T15:00:00+01:00").isoformat()),
-            ([{"timestamp": "2026-11-21T17:00:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), None),
-            ([{"timestamp": "2026-11-21T16:00:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), datetime.fromisoformat("2026-11-21T16:00:00+01:00").isoformat()),
+            (
+                [{"timestamp": "2026-11-21T15:00:00+01:00"}],
+                datetime.fromisoformat("2026-11-21T16:00:00+01:00"),
+                datetime.fromisoformat("2026-11-21T15:00:00+01:00").isoformat(),
+            ),
+            (
+                [{"timestamp": "2026-11-21T17:00:00+01:00"}],
+                datetime.fromisoformat("2026-11-21T16:00:00+01:00"),
+                None,
+            ),
+            (
+                [{"timestamp": "2026-11-21T16:00:00+01:00"}],
+                datetime.fromisoformat("2026-11-21T16:00:00+01:00"),
+                datetime.fromisoformat("2026-11-21T16:00:00+01:00").isoformat(),
+            ),
             ([], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), None),
-            ([{"timestamp": "2026-10-25T02:30:00+02:00"}, {"timestamp": "2026-10-25T02:10:00+01:00"}], datetime.fromisoformat("2026-11-21T16:00:00+01:00"), datetime.fromisoformat("2026-10-25T02:10:00+01:00").isoformat()),
-        ]        
+            (
+                [{"timestamp": "2026-10-25T02:30:00+02:00"}, {"timestamp": "2026-10-25T02:10:00+01:00"}],
+                datetime.fromisoformat("2026-11-21T16:00:00+01:00"),
+                datetime.fromisoformat("2026-10-25T02:10:00+01:00").isoformat(),
+            ),
+        ],
     )
     def test_last_sample_at(self, metrics: list, moment: datetime, expected: str | None):
         assert _last_metrics_at(metrics, moment) == expected
@@ -356,7 +378,10 @@ class TestGetInventory:
 
         assert snapshot["sections"] == {}
         assert snapshot["stale"] is True
-        assert snapshot["messages"] == ["Дані інвентаризації застарілі", "Дані за цей момент є, але не показані через давність: так задано налаштуваннями"]
+        assert snapshot["messages"] == [
+            "Дані інвентаризації застарілі",
+            "Дані за цей момент є, але не показані через давність: так задано налаштуваннями",
+        ]
 
     def test_inventory_stale_at_threshold(self, monkeypatch):
 
@@ -668,3 +693,41 @@ class TestCompareSnapshots:
         assert result["end"]["snapshot_at"] == "2026-11-22T03:00:00+01:00"
         assert result["sections"] != {}
         assert result["messages"] == ["Знімок на момент start застарілий"]
+
+
+# ============================== Помилки очима моделі ==============================
+
+
+def run_tool_node(tool, args: dict) -> ToolMessage:
+    """Виклик інструмента через ToolNode: повертає повідомлення, яке побачить модель."""
+    builder = StateGraph(MessagesState)
+    builder.add_node("tools", ToolNode([tool]))
+    builder.add_edge(START, "tools")
+    builder.add_edge("tools", END)
+    call = {"name": tool.name, "args": args, "id": "1"}
+    out = builder.compile().invoke({"messages": [AIMessage(content="", tool_calls=[call])]})
+    return out["messages"][-1]
+
+
+class TestToolErrors:
+    @pytest.mark.parametrize(
+        "tool, args, error_text",
+        [
+            (
+                get_resource_metrics,
+                {"start": "2026-10-23T15:00", "end": "2026-10-23T14:00"},
+                "start не може бути пізніше за end",
+            ),
+            (
+                compare_snapshots,
+                {"start": "2026-10-23T15:00", "end": "2026-10-23T15:00"},
+                "start має бути раніше за end",
+            ),
+            (get_resource_metrics, {"start": "abc", "end": "2026-10-23T15:00"}, "start:"),
+            (compare_snapshots, {"start": "abc"}, "start:"),
+        ],
+    )
+    def test_tool_error_handling(self, tool: typing.Callable, args: dict, error_text: str):
+        tool_answer = run_tool_node(tool, args)
+        assert error_text in tool_answer.content
+        assert tool_answer.status == "error"

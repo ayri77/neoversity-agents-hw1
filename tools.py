@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Annotated, Any, get_args
 
 from langchain_core.tools import tool
-from pydantic import AfterValidator, BaseModel, Field, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, Field, ValidationInfo, field_validator
 
 import config
 from config import (
@@ -90,12 +90,14 @@ class MetricsInput(BaseModel):
         description="Перелік метрик, які потрібно отримати (cpu, ram, disk). Пустий перелік - всі метрики",
     )
 
-    @model_validator(mode="after")
-    def validate_dates(self) -> "MetricsInput":
+    @field_validator("end")
+    @classmethod
+    def validate_dates(cls, v: datetime, info: ValidationInfo) -> datetime:
         """Перевірка дат на те, щоб початок був раніше за кінець"""
-        if self.start > self.end:
+        start = info.data.get("start")
+        if start is not None and start > v:
             raise ValueError("start не може бути пізніше за end")
-        return self
+        return v
 
     @field_validator("metrics", mode="before")
     @classmethod
@@ -321,12 +323,14 @@ class CompareInput(BaseModel):
         """Нормалізація секцій: перевести в нижній регістр та перевірити на валідність"""
         return _normalize_choices(v, get_args(ALL_INVENTORY), "секції")
 
-    @model_validator(mode="after")
-    def validate_dates(self) -> "CompareInput":
+    @field_validator("end")
+    @classmethod
+    def validate_dates(cls, v: datetime, info: ValidationInfo) -> datetime:
         """Перевірка дат на те, щоб початок був раніше за кінець"""
-        if self.start >= self.end:
+        start = info.data.get("start")
+        if start is not None and start >= v:
             raise ValueError("start має бути раніше за end: моменти порівняння не можуть збігатися")
-        return self
+        return v
 
 
 def _diff_section(old: list[dict], new: list[dict], key: str) -> dict:
