@@ -6,6 +6,9 @@ from langchain_core.messages import AIMessage, ToolMessage
 from pydantic import BaseModel, Field
 
 
+ANSWER_STATUSES = Literal["answered", "no_data", "unsupported", "needs_clarification"]
+
+
 def collect_sources(messages: list) -> list[dict]:
     """Успішні виклики інструментів у порядку викликів: tool, args і result дослівно.
 
@@ -32,7 +35,7 @@ def collect_sources(messages: list) -> list[dict]:
 class ModelAnswer(BaseModel):
     """Відповідь користувачеві"""
 
-    status: Literal["answered", "no_data", "unsupported", "needs_clarification"] = Field(
+    status: ANSWER_STATUSES = Field(
         description="Стан відповіді. answered - відповідь надано, "
         "no_data - дані за потрібний період не знайдено, "
         "unsupported - такого показника немає в інструментів, "
