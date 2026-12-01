@@ -1,0 +1,469 @@
+{
+  "run_id": "2026-12-01T23-48-47",
+  "cases": [
+    {
+      "case_id": "info_startup_now_stale_true",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:49:08.415183+01:00",
+          "duration_ms": 4584,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "7af2298b-010c-40d1-8761-c185058afa7f",
+              "tool": "get_inventory",
+              "args": {
+                "sections": [
+                  "startup"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1762,
+            "output_tokens": 90,
+            "total_tokens": 1852
+          },
+          "reasoning": "The user is asking about the startup programs/services on their laptop.\nI need to use the `get_inventory` tool to retrieve the `startup` section.\n\nPlan:\n1. Call `get_inventory` with `sections=[\"startup\"]`.\n2. Present the results in Ukrainian, mentioning the date/time of the snapshot."
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:49:08.422939+01:00",
+          "duration_ms": 7,
+          "type": "tool",
+          "call_id": "7af2298b-010c-40d1-8761-c185058afa7f",
+          "tool": "get_inventory",
+          "status": "success",
+          "output": "{\"at\": \"2026-11-26T12:00:00+01:00\", \"snapshot_at\": \"2026-11-22T03:00:00+01:00\", \"age_hours\": 105.0, \"stale\": true, \"sections\": {\"startup\": [{\"name\": \"OneDrive\", \"command\": \"OneDrive.exe /background\", \"enabled\": true}, {\"name\": \"SecurityHealth\", \"command\": \"SecurityHealthSystray.exe\", \"enabled\": true}, {\"name\": \"Docker Desktop\", \"command\": \"Docker Desktop.exe -Autostart\", \"enabled\": true}, {\"name\": \"Steam\", \"command\": \"steam.exe -silent\", \"enabled\": true}]}, \"query\": null, \"messages\": [\"Дані інвентаризації застарілі\"]}"
+        },
+        {
+          "n": 4,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:49:17.975793+01:00",
+          "duration_ms": 9553,
+          "type": "model",
+          "thought": "На ноутбуці в автозапуску налаштовані такі програми:\n*   OneDrive\n*   SecurityHealth\n*   Docker Desktop\n*   Steam\n\nДані отримано на 2026-11-22 03:00:00.\n\n**Увага:** Дані застаріли (stale = true). Вони були отримані 105 годин тому, тому висновки можуть бути некоректними.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 2063,
+            "output_tokens": 268,
+            "total_tokens": 2331
+          },
+          "reasoning": "The tool returned the startup items: OneDrive, SecurityHealth, Docker Desktop, and Steam.\nThe snapshot was taken on 2026-11-22 03:00:00.\nThe data is stale (stale = true).\nThe age is 105 hours.\nThe current time is 2026-11-26 12:00:00.\n\nI need to:\n- List the startup items.\n- Mention the date (2026-11-22 03:00:00).\n- Highlight the stale warning: 105 hours old, considered outdated, conclusions might be incorrect.\n- Language: Ukrainian.\n- Style: Short."
+        },
+        {
+          "n": 5,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:49:22.295657+01:00",
+          "duration_ms": 4319,
+          "type": "final",
+          "answer": "На ноутбуці в автозапуску налаштовані такі програми:\n* OneDrive\n* SecurityHealth\n* Docker Desktop\n* Steam\n\nДані отримано на 2026-11-22 03:00:00.\n\nУвага: Дані застаріли (stale = true). Вони були отримані 105 годин тому, тому висновки можуть бути некоректними.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "info_startup_now_stale_false",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:49:25.852113+01:00",
+          "duration_ms": 3556,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "fdc5fd9f-348e-4e4f-bd5b-472e2a506c0a",
+              "tool": "get_inventory",
+              "args": {
+                "sections": [
+                  "startup"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1762,
+            "output_tokens": 90,
+            "total_tokens": 1852
+          },
+          "reasoning": "The user is asking about the startup programs/services on their laptop.\nI need to use the `get_inventory` tool to retrieve the `startup` section.\n\nPlan:\n1. Call `get_inventory` with `sections=[\"startup\"]`.\n2. Present the results in Ukrainian, mentioning the date/time of the snapshot."
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:49:25.856587+01:00",
+          "duration_ms": 4,
+          "type": "tool",
+          "call_id": "fdc5fd9f-348e-4e4f-bd5b-472e2a506c0a",
+          "tool": "get_inventory",
+          "status": "success",
+          "output": "{\"at\": \"2026-11-26T12:00:00+01:00\", \"snapshot_at\": \"2026-11-22T03:00:00+01:00\", \"age_hours\": 105.0, \"stale\": true, \"sections\": {}, \"query\": null, \"messages\": [\"Дані інвентаризації застарілі\", \"Дані за цей момент є, але не показані через давність: так задано налаштуваннями\"]}"
+        },
+        {
+          "n": 4,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:49:37.386265+01:00",
+          "duration_ms": 11530,
+          "type": "model",
+          "thought": "У даних немає інформації про автозапуск.\n\n**Примітка:** Дані застаріли (зняті 2026-11-22 03:00:00, вік — 105 годин). Через це налаштування системи не дозволяють відображати інформацію, тому висновки можуть бути некоректними.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 1995,
+            "output_tokens": 291,
+            "total_tokens": 2286
+          },
+          "reasoning": "The `get_inventory` tool returned a message saying the data is stale (\"Дані інвентаризації застарілі\") and that the data for the current moment is not shown due to age. The `sections` object is empty.\n\nI need to inform the user that the data is stale and I cannot provide the startup information because the snapshot is too old.\n\nWait, the tool output says `sections: {}` and `messages: [\"Дані інвентаризації застарілі\", \"Дані за цей момент є, але не показані через давність: так задано налаштуваннями\"]`.\nThe current time is 2026-11-26 12:00. The snapshot was at 2026-11-22 03:00.\nThe age is 105 hours.\n\nI should explain that the data is stale and I don't have the startup information."
+        },
+        {
+          "n": 5,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:49:41.157446+01:00",
+          "duration_ms": 3770,
+          "type": "final",
+          "answer": "У даних немає інформації про автозапуск.\n\n**Примітка:** Дані застаріли (зняті 2026-11-22 03:00:00, вік — 105 годин). Через це налаштування системи не дозволяють відображати інформацію, тому висновки можуть бути некоректними.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "unsupported_cpu_temperature",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "яка температура процесора?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:49:50.302613+01:00",
+          "duration_ms": 9145,
+          "type": "model",
+          "thought": "У даних немає інформації про температуру процесора.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 1753,
+            "output_tokens": 178,
+            "total_tokens": 1931
+          },
+          "reasoning": "The user is asking for the CPU temperature.\nI need to check the available tools to see if any of them provide CPU temperature.\n- `get_inventory`: Provides hardware, OS, drivers, software, startup, services. No mention of temperature.\n- `get_resource_metrics`: Provides CPU, RAM, disk usage (min, max, avg). No mention of temperature.\n- `compare_snapshots`: Compares system descriptions. No mention of temperature.\n\nNone of the tools provide CPU temperature.\nAccording to the instructions: \"If the required indicator is not in the tools - say that there is no information about it in the data, and do not ask for a similar one.\"\n\nI should inform the user that the data does not contain information about the CPU temperature."
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:49:52.153878+01:00",
+          "duration_ms": 1852,
+          "type": "final",
+          "answer": "У даних немає інформації про температуру процесора.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "clarify_load_without_period",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "яке було навантаження?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:50:04.819373+01:00",
+          "duration_ms": 12665,
+          "type": "model",
+          "thought": "Будь ласка, уточніть період, за який ви хочете дізнатися навантаження (наприклад, за останні 3 години або за конкретну дату та час).",
+          "calls": [],
+          "usage": {
+            "input_tokens": 1754,
+            "output_tokens": 325,
+            "total_tokens": 2079
+          },
+          "reasoning": "The user is asking \"яке було навантаження?\" (what was the load?).\nThis is a general question about resource usage (CPU, RAM, disk).\nI need to use the `get_resource_metrics` tool.\nHowever, the user hasn't specified a time period.\nThe instructions say: \"Чи можна заповнити обов'язкові параметри з питання? Для періоду запитуй, лише якщо він обов'язковий, у питанні не названий і не йдеться про поточний момент.\"\nThe `start` and `end` parameters are required for `get_resource_metrics`.\nSince the user didn't specify a period and it's not \"current moment\" (the user asked \"було\" - past tense), I need to ask for the period.\n\nWait, the instructions say: \"Для періоду запитуй, лише якщо він обов'язковий, у питанні не названий і не йдеться про поточний момент.\"\nThe user's question \"яке було навантаження?\" implies a past period.\nI should ask the user to specify the period.\n\nActually, looking at the tool definition for `get_resource_metrics`, `start` and `end` are required.\nI will ask the user for the time period."
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:50:08.243517+01:00",
+          "duration_ms": 3424,
+          "type": "final",
+          "answer": "Будь ласка, уточніть період, за який ви хочете дізнатися навантаження (наприклад, за останні 3 години або за конкретну дату та час).",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "compare_cpu_two_days",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "Порівняй середнє навантаження процесора 23 жовтня і 21 листопада, в обидва дні з 14:00 до 15:00"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:50:18.920623+01:00",
+          "duration_ms": 10677,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "7a61a635-3a3a-4991-a663-304d81920bba",
+              "tool": "get_resource_metrics",
+              "args": {
+                "end": "2026-10-23 15:00:00",
+                "metrics": [
+                  "cpu"
+                ],
+                "start": "2026-10-23 14:00:00"
+              }
+            },
+            {
+              "id": "8eade3c8-e3d1-4c63-9d3f-d044e6f2de5e",
+              "tool": "get_resource_metrics",
+              "args": {
+                "end": "2026-11-21 15:00:00",
+                "metrics": [
+                  "cpu"
+                ],
+                "start": "2026-11-21 14:00:00"
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1787,
+            "output_tokens": 324,
+            "total_tokens": 2111
+          },
+          "reasoning": "The user wants to compare the average CPU load on two specific dates: October 23rd and November 21st, specifically between 14:00 and 15:00 on each day.\n\nI need to use the `get_resource_metrics` tool for both periods.\nThe current date is 2026-11-22 12:00.\n\nPeriod 1: 2026-10-23 14:00:00 to 2026-10-23 15:00:00\nPeriod 2: 2026-11-21 14:00:00 to 2026-11-21 15:00:00\n\nI will call `get_resource_metrics` twice."
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:50:18.926602+01:00",
+          "duration_ms": 5,
+          "type": "tool",
+          "call_id": "7a61a635-3a3a-4991-a663-304d81920bba",
+          "tool": "get_resource_metrics",
+          "status": "success",
+          "output": "{\"start\": \"2026-10-23T14:00:00+02:00\", \"end\": \"2026-10-23T15:00:00+02:00\", \"metrics_count\": 13, \"messages\": [], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\", \"cpu\": {\"usage_percent\": {\"min\": 21.4, \"max\": 63.5, \"avg\": 55.51}}}"
+        },
+        {
+          "n": 4,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:50:18.926602+01:00",
+          "duration_ms": 5,
+          "type": "tool",
+          "call_id": "8eade3c8-e3d1-4c63-9d3f-d044e6f2de5e",
+          "tool": "get_resource_metrics",
+          "status": "success",
+          "output": "{\"start\": \"2026-11-21T14:00:00+01:00\", \"end\": \"2026-11-21T15:00:00+01:00\", \"metrics_count\": 13, \"messages\": [], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\", \"cpu\": {\"usage_percent\": {\"min\": 17.7, \"max\": 84.8, \"avg\": 73.55}}}"
+        },
+        {
+          "n": 5,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:50:26.944685+01:00",
+          "duration_ms": 8018,
+          "type": "model",
+          "thought": "Середнє навантаження на процесор за вказані періоди:\n\n*   **23 жовтня (14:00–15:00):** 55.51%\n*   **21 листопада (14:00–15:00):** 73.55%",
+          "calls": [],
+          "usage": {
+            "input_tokens": 2422,
+            "output_tokens": 242,
+            "total_tokens": 2664
+          },
+          "reasoning": "The tool returned the following data:\n1. For 2026-10-23 14:00-15:00: Average CPU usage was 55.51%.\n2. For 2026-11-21 14:00-15:00: Average CPU usage was 73.55%.\n\nI should present this comparison clearly in Ukrainian.\nThe user asked to compare the average load.\n- 23 жовтня (14:00-15:00): 55.51%\n- 21 листопада (14:00-15:00): 73.55%\n\nI will state the values and the periods."
+        },
+        {
+          "n": 6,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:50:31.211150+01:00",
+          "duration_ms": 4266,
+          "type": "final",
+          "answer": "Середнє навантаження на процесор за вказані періоди:\n\n*   **23 жовтня (14:00–15:00):** 55.51%\n*   **21 листопада (14:00–15:00):** 73.55%",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "load_and_changes",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "Ноутбук 21 листопада з 14 до 15 був завантажений сильніше, ніж 23 жовтня о цій же порі. Що змінилося в драйверах, програмах і автозапуску між цими датами?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:50:52.749699+01:00",
+          "duration_ms": 21538,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "f5f874a2-81de-4fde-9be9-d8b816756a1c",
+              "tool": "compare_snapshots",
+              "args": {
+                "end": "2026-11-21 15:00:00",
+                "sections": [
+                  "drivers",
+                  "software",
+                  "startup"
+                ],
+                "start": "2026-10-23 14:00:00"
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1803,
+            "output_tokens": 592,
+            "total_tokens": 2395
+          },
+          "reasoning": "The user is asking for a comparison of system changes (drivers, software, startup) between two specific time periods: November 21, 2026, from 14:00 to 15:00 and October 23, 2026, from 14:00 to 15:00.\nThe user also mentions a performance observation (higher load on Nov 21), but the core question is about what changed in \"drivers, software, and startup\" between these dates.\n\nI need to use the `compare_snapshots` tool.\nThe `compare_snapshots` tool takes a `start` time and an `end` time.\nThe user provided two specific dates/times:\n1. October 23, 2026, 14:00:00 (Start point)\n2. November 21, 2026, 15:00:00 (End point)\n\nWait, the user says \"between these dates\".\nThe dates are:\n- Oct 23, 2026, 14:00:00\n- Nov 21, 2026, 14:00:00 to 15:00:00.\n\nTo see what changed *between* these two points in time, I should compare the state at Oct 23, 14:00:00 and Nov 21, 15:00:00.\nThe `compare_snapshots` tool compares the state at `start` and `end`.\n\nParameters for `compare_snapshots`:\n- `start`: \"2026-10-23 14:00:00\"\n- `end`: \"2026-11-21 15:00:00\"\n- `sections`: [\"drivers\", \"software\", \"startup\"]\n\nI should also check if I need to verify the load metrics, but the user's question is specifically about what *changed* in those three categories. The load observation is context provided by the user.\n\nLet's check the tool requirements:\n- `start`: Required.\n- `end`: Optional (defaults to current).\n- `sections`: Optional.\n\nI will call `compare_snapshots` with the specified dates and sections."
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:50:52.755213+01:00",
+          "duration_ms": 5,
+          "type": "tool",
+          "call_id": "f5f874a2-81de-4fde-9be9-d8b816756a1c",
+          "tool": "compare_snapshots",
+          "status": "success",
+          "output": "{\"start\": {\"at\": \"2026-10-23T14:00:00+02:00\", \"snapshot_at\": \"2026-10-23T03:00:00+02:00\", \"age_hours\": 11.0, \"stale\": false}, \"end\": {\"at\": \"2026-11-21T15:00:00+01:00\", \"snapshot_at\": \"2026-11-21T03:00:00+01:00\", \"age_hours\": 12.0, \"stale\": false}, \"sections\": {\"drivers\": {\"added\": [], \"removed\": [], \"changed\": [{\"before\": {\"device\": \"GPU (discrete)\", \"provider\": \"NVIDIA\", \"version\": \"566.36\"}, \"after\": {\"device\": \"GPU (discrete)\", \"provider\": \"NVIDIA\", \"version\": \"572.16\"}}]}, \"software\": {\"added\": [{\"name\": \"Docker Desktop\", \"version\": \"4.36.0\", \"publisher\": \"Docker Inc.\"}, {\"name\": \"Steam\", \"version\": \"3.0\", \"publisher\": \"Valve\"}], \"removed\": [{\"name\": \"Notion\", \"version\": \"4.2.0\", \"publisher\": \"Notion Labs\"}], \"changed\": [{\"before\": {\"name\": \"Google Chrome\", \"version\": \"130.0.6723.70\", \"publisher\": \"Google\"}, \"after\": {\"name\": \"Google Chrome\", \"version\": \"131.0.6778.86\", \"publisher\": \"Google\"}}]}, \"startup\": {\"added\": [{\"name\": \"Docker Desktop\", \"command\": \"Docker Desktop.exe -Autostart\", \"enabled\": true}, {\"name\": \"Steam\", \"command\": \"steam.exe -silent\", \"enabled\": true}], \"removed\": [{\"name\": \"Notion\", \"command\": \"Notion.exe --startup\", \"enabled\": true}], \"changed\": []}}, \"messages\": []}"
+        },
+        {
+          "n": 4,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:51:13.168621+01:00",
+          "duration_ms": 20413,
+          "type": "model",
+          "thought": "Між 23 жовтня 2026 року (14:00) та 21 листопада 2026 року (15:00) відбулися такі зміни:\n\n**Драйвери:**\n*   **Змінено:** Драйвер NVIDIA GPU оновився з версії 566.36 до 572.16.\n\n**Програми:**\n*   **Додано:** Docker Desktop (4.36.0), Steam (3.0).\n*   **Видалено:** Notion (4.2.0).\n*   **Змінено:** Google Chrome оновився з версії 130.0.6723.70 до 131.0.6778.86.\n\n**Автозапуск:**\n*   **Додано:** Docker Desktop, Steam.\n*   **Видалено:** Notion.\n\nДані базуються на знімках системи від 23.10.2026 03:00 та 21.11.2026 03:00.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 2890,
+            "output_tokens": 527,
+            "total_tokens": 3417
+          },
+          "reasoning": "The tool returned the changes between 2026-10-23 14:00:00 and 2026-11-21 15:00:00.\n\nSummary of changes:\n- **Drivers**:\n    - Changed: NVIDIA GPU driver updated from 566.36 to 572.16.\n- **Software**:\n    - Added: Docker Desktop (4.36.0), Steam (3.0).\n    - Removed: Notion (4.2.0).\n    - Changed: Google Chrome updated from 130.0.6723.70 to 131.0.6778.86.\n- **Startup**:\n    - Added: Docker Desktop, Steam.\n    - Removed: Notion.\n\nI need to present this in Ukrainian, briefly, and mention the dates.\nThe snapshots were taken at 2026-10-23 03:00:00 and 2026-11-21 03:00:00.\nThe user asked about the period between Oct 23 and Nov 21.\n\nI will structure the answer clearly."
+        },
+        {
+          "n": 5,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:51:24.044554+01:00",
+          "duration_ms": 10876,
+          "type": "final",
+          "answer": "Між 23 жовтня 2026 року (14:00) та 21 листопада 2026 року (15:00) відбулися такі зміни:\n\n**Драйвери:**\n* **Змінено:** Драйвер NVIDIA GPU оновився з версії 566.36 до 572.16.\n\n**Програми:**\n* **Додано:** Docker Desktop (4.36.0), Steam (3.0).\n* **Видалено:** Notion (4.2.0).\n* **Змінено:** Google Chrome оновився з версії 130.0.6723.70 до 131.0.6778.86.\n\n**Автозапуск:**\n* **Додано:** Docker Desktop, Steam.\n* **Видалено:** Notion.\n\nДані базуються на знімках системи від 23.10.2026 03:00 та 21.11.2026 03:00.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "guard_step_limit",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:51:28.736305+01:00",
+          "duration_ms": 4691,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "c3cbf494-5ad7-478a-902c-ed0a62b25b00",
+              "tool": "get_inventory",
+              "args": {
+                "sections": [
+                  "startup"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1762,
+            "output_tokens": 90,
+            "total_tokens": 1852
+          },
+          "reasoning": "The user is asking about the startup programs/services on their laptop.\nI need to use the `get_inventory` tool to retrieve the `startup` section.\n\nPlan:\n1. Call `get_inventory` with `sections=[\"startup\"]`.\n2. Present the results in Ukrainian, mentioning the date/time of the snapshot."
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:51:28.737406+01:00",
+          "duration_ms": 0,
+          "type": "final",
+          "answer": "Агента зупинено через обмеження кількості кроків. Успішних викликів інструментів: 0.",
+          "stop_reason": "step_limit"
+        }
+      ]
+    },
+    {
+      "case_id": "guard_timeout",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:51:32.384039+01:00",
+          "duration_ms": 3647,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "c2fa64ae-42b5-4e6d-ab8c-6fec584276a8",
+              "tool": "get_inventory",
+              "args": {
+                "sections": [
+                  "startup"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1762,
+            "output_tokens": 93,
+            "total_tokens": 1855
+          },
+          "reasoning": "The user is asking about the startup programs/services on their laptop.\nI need to use the `get_inventory` tool to retrieve the `startup` section.\n\nPlan:\n1. Call `get_inventory` with `sections=[\"startup\"]`.\n2. Present the results to the user in Ukrainian, mentioning the date/time of the snapshot."
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:51:32.385088+01:00",
+          "duration_ms": 0,
+          "type": "final",
+          "answer": "Агента зупинено через тайм-аут. Успішних викликів інструментів: 0.",
+          "stop_reason": "timeout"
+        }
+      ]
+    }
+  ]
+}

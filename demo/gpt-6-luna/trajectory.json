@@ -1,0 +1,561 @@
+{
+  "run_id": "2026-12-01T23-52-04",
+  "cases": [
+    {
+      "case_id": "info_startup_now_stale_true",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:06.640714+01:00",
+          "duration_ms": 2068,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_85325406bbcc437582f9170e1155a8ca",
+              "tool": "get_inventory",
+              "args": {
+                "at": "2026-11-26 12:00:00",
+                "sections": [
+                  "startup"
+                ],
+                "query": null
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1694,
+            "output_tokens": 38,
+            "total_tokens": 1732,
+            "input_token_details": {
+              "cache_creation": 1691,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 0
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:52:06.644672+01:00",
+          "duration_ms": 4,
+          "type": "tool",
+          "call_id": "call_85325406bbcc437582f9170e1155a8ca",
+          "tool": "get_inventory",
+          "status": "success",
+          "output": "{\"at\": \"2026-11-26T12:00:00+01:00\", \"snapshot_at\": \"2026-11-22T03:00:00+01:00\", \"age_hours\": 105.0, \"stale\": true, \"sections\": {\"startup\": [{\"name\": \"OneDrive\", \"command\": \"OneDrive.exe /background\", \"enabled\": true}, {\"name\": \"SecurityHealth\", \"command\": \"SecurityHealthSystray.exe\", \"enabled\": true}, {\"name\": \"Docker Desktop\", \"command\": \"Docker Desktop.exe -Autostart\", \"enabled\": true}, {\"name\": \"Steam\", \"command\": \"steam.exe -silent\", \"enabled\": true}]}, \"query\": null, \"messages\": [\"Дані інвентаризації застарілі\"]}"
+        },
+        {
+          "n": 4,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:08.767442+01:00",
+          "duration_ms": 2122,
+          "type": "model",
+          "thought": "За даними знімка від **22 листопада 2026, 03:00**, в автозапуску ввімкнені:\n\n- OneDrive — `OneDrive.exe /background`\n- SecurityHealth — `SecurityHealthSystray.exe`\n- Docker Desktop — `Docker Desktop.exe -Autostart`\n- Steam — `steam.exe -silent`\n\n**Попередження:** знімку 105 годин; за налаштуваннями він вважається застарілим, тому перелік може бути неактуальним.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 1918,
+            "output_tokens": 121,
+            "total_tokens": 2039,
+            "input_token_details": {
+              "cache_creation": 224,
+              "cache_read": 1691
+            },
+            "output_token_details": {
+              "reasoning": 0
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 5,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:12.452883+01:00",
+          "duration_ms": 3686,
+          "type": "final",
+          "answer": "За даними знімка від **22 листопада 2026, 03:00**, в автозапуску ввімкнені:\n\n- OneDrive — `OneDrive.exe /background`\n- SecurityHealth — `SecurityHealthSystray.exe`\n- Docker Desktop — `Docker Desktop.exe -Autostart`\n- Steam — `steam.exe -silent`\n\n**Попередження:** знімку 105 годин; за налаштуваннями він вважається застарілим, тому перелік може бути неактуальним.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "info_startup_now_stale_false",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:13.791446+01:00",
+          "duration_ms": 1338,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_5dafc855e20e430c8caa44173e8f1d75",
+              "tool": "get_inventory",
+              "args": {
+                "at": "2026-11-26 12:00:00",
+                "sections": [
+                  "startup"
+                ],
+                "query": null
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1694,
+            "output_tokens": 38,
+            "total_tokens": 1732,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 1691
+            },
+            "output_token_details": {
+              "reasoning": 0
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:52:13.795090+01:00",
+          "duration_ms": 2,
+          "type": "tool",
+          "call_id": "call_5dafc855e20e430c8caa44173e8f1d75",
+          "tool": "get_inventory",
+          "status": "success",
+          "output": "{\"at\": \"2026-11-26T12:00:00+01:00\", \"snapshot_at\": \"2026-11-22T03:00:00+01:00\", \"age_hours\": 105.0, \"stale\": true, \"sections\": {}, \"query\": null, \"messages\": [\"Дані інвентаризації застарілі\", \"Дані за цей момент є, але не показані через давність: так задано налаштуваннями\"]}"
+        },
+        {
+          "n": 4,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:16.344629+01:00",
+          "duration_ms": 2550,
+          "type": "model",
+          "thought": "Не можу показати, що саме налаштовано в автозапуску: записи не відображені через давність даних.\n\n**Попередження:** знімок зроблено 22 листопада о 03:00 — на момент запиту, 26 листопада о 12:00, йому було 105 годин. За налаштуваннями дані вважаються неактуальними, тому висновки можуть бути некоректними.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 1851,
+            "output_tokens": 164,
+            "total_tokens": 2015,
+            "input_token_details": {
+              "cache_creation": 157,
+              "cache_read": 1691
+            },
+            "output_token_details": {
+              "reasoning": 56
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 5,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:18.212735+01:00",
+          "duration_ms": 1868,
+          "type": "final",
+          "answer": "Не можу показати, що саме налаштовано в автозапуску: записи не відображені через давність даних.\n\n**Попередження:** знімок зроблено 22 листопада о 03:00 — на момент запиту, 26 листопада о 12:00, йому було 105 годин. За налаштуваннями дані вважаються неактуальними, тому висновки можуть бути некоректними.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "unsupported_cpu_temperature",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "яка температура процесора?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:19.944928+01:00",
+          "duration_ms": 1732,
+          "type": "model",
+          "thought": "У доступних даних немає температури процесора на поточний момент — є лише статистика використання ресурсів, зокрема процесора.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 1683,
+            "output_tokens": 96,
+            "total_tokens": 1779,
+            "input_token_details": {
+              "cache_creation": 1680,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 58
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:22.043291+01:00",
+          "duration_ms": 2098,
+          "type": "final",
+          "answer": "У доступних даних немає температури процесора на поточний момент — є лише статистика використання ресурсів, зокрема процесора.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "clarify_load_without_period",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "яке було навантаження?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:23.932541+01:00",
+          "duration_ms": 1889,
+          "type": "model",
+          "thought": "За який період перевірити навантаження? Доступна статистика процесора, пам’яті та диска.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 1685,
+            "output_tokens": 114,
+            "total_tokens": 1799,
+            "input_token_details": {
+              "cache_creation": 12,
+              "cache_read": 1670
+            },
+            "output_token_details": {
+              "reasoning": 79
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:25.748548+01:00",
+          "duration_ms": 1815,
+          "type": "final",
+          "answer": "За який період перевірити навантаження? Доступна статистика процесора, пам’яті та диска.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "compare_cpu_two_days",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "Порівняй середнє навантаження процесора 23 жовтня і 21 листопада, в обидва дні з 14:00 до 15:00"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:27.477671+01:00",
+          "duration_ms": 1729,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_3e707d63032f4cf488ee5594ba3d7f04",
+              "tool": "get_resource_metrics",
+              "args": {
+                "start": "2026-10-23 14:00:00",
+                "end": "2026-10-23 15:00:00",
+                "metrics": [
+                  "cpu"
+                ]
+              }
+            },
+            {
+              "id": "call_a3cec80416474d3dac78df2be21b2ffd",
+              "tool": "get_resource_metrics",
+              "args": {
+                "start": "2026-11-21 14:00:00",
+                "end": "2026-11-21 15:00:00",
+                "metrics": [
+                  "cpu"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1719,
+            "output_tokens": 145,
+            "total_tokens": 1864,
+            "input_token_details": {
+              "cache_creation": 46,
+              "cache_read": 1670
+            },
+            "output_token_details": {
+              "reasoning": 31
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:52:27.480307+01:00",
+          "duration_ms": 3,
+          "type": "tool",
+          "call_id": "call_3e707d63032f4cf488ee5594ba3d7f04",
+          "tool": "get_resource_metrics",
+          "status": "success",
+          "output": "{\"start\": \"2026-10-23T14:00:00+02:00\", \"end\": \"2026-10-23T15:00:00+02:00\", \"metrics_count\": 13, \"messages\": [], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\", \"cpu\": {\"usage_percent\": {\"min\": 21.4, \"max\": 63.5, \"avg\": 55.51}}}"
+        },
+        {
+          "n": 4,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:52:27.480307+01:00",
+          "duration_ms": 3,
+          "type": "tool",
+          "call_id": "call_a3cec80416474d3dac78df2be21b2ffd",
+          "tool": "get_resource_metrics",
+          "status": "success",
+          "output": "{\"start\": \"2026-11-21T14:00:00+01:00\", \"end\": \"2026-11-21T15:00:00+01:00\", \"metrics_count\": 13, \"messages\": [], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\", \"cpu\": {\"usage_percent\": {\"min\": 17.7, \"max\": 84.8, \"avg\": 73.55}}}"
+        },
+        {
+          "n": 5,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:29.764285+01:00",
+          "duration_ms": 2284,
+          "type": "model",
+          "thought": "Середнє навантаження процесора з 14:00 до 15:00:\n\n- **23 жовтня 2026:** 55,51%\n- **21 листопада 2026:** 73,55%\n\n**21 листопада навантаження було вище на 18,04 відсоткового пункта.** Доступні дані за обидва зазначені періоди.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 2102,
+            "output_tokens": 152,
+            "total_tokens": 2254,
+            "input_token_details": {
+              "cache_creation": 383,
+              "cache_read": 1716
+            },
+            "output_token_details": {
+              "reasoning": 54
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 6,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:31.740337+01:00",
+          "duration_ms": 1976,
+          "type": "final",
+          "answer": "Середнє навантаження процесора з 14:00 до 15:00:\n\n- **23 жовтня 2026:** 55,51%\n- **21 листопада 2026:** 73,55%\n\n**21 листопада навантаження було вище на 18,04 відсоткового пункта.** Доступні дані за обидва зазначені періоди.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "load_and_changes",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "Ноутбук 21 листопада з 14 до 15 був завантажений сильніше, ніж 23 жовтня о цій же порі. Що змінилося в драйверах, програмах і автозапуску між цими датами?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:33.493003+01:00",
+          "duration_ms": 1752,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_f5a6b4af27bf47619134fca3283a5b9c",
+              "tool": "compare_snapshots",
+              "args": {
+                "start": "2026-10-23 15:00:00",
+                "end": "2026-11-21 15:00:00",
+                "sections": [
+                  "drivers",
+                  "software",
+                  "startup"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1739,
+            "output_tokens": 171,
+            "total_tokens": 1910,
+            "input_token_details": {
+              "cache_creation": 66,
+              "cache_read": 1670
+            },
+            "output_token_details": {
+              "reasoning": 115
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:52:33.495079+01:00",
+          "duration_ms": 2,
+          "type": "tool",
+          "call_id": "call_f5a6b4af27bf47619134fca3283a5b9c",
+          "tool": "compare_snapshots",
+          "status": "success",
+          "output": "{\"start\": {\"at\": \"2026-10-23T15:00:00+02:00\", \"snapshot_at\": \"2026-10-23T03:00:00+02:00\", \"age_hours\": 12.0, \"stale\": false}, \"end\": {\"at\": \"2026-11-21T15:00:00+01:00\", \"snapshot_at\": \"2026-11-21T03:00:00+01:00\", \"age_hours\": 12.0, \"stale\": false}, \"sections\": {\"drivers\": {\"added\": [], \"removed\": [], \"changed\": [{\"before\": {\"device\": \"GPU (discrete)\", \"provider\": \"NVIDIA\", \"version\": \"566.36\"}, \"after\": {\"device\": \"GPU (discrete)\", \"provider\": \"NVIDIA\", \"version\": \"572.16\"}}]}, \"software\": {\"added\": [{\"name\": \"Docker Desktop\", \"version\": \"4.36.0\", \"publisher\": \"Docker Inc.\"}, {\"name\": \"Steam\", \"version\": \"3.0\", \"publisher\": \"Valve\"}], \"removed\": [{\"name\": \"Notion\", \"version\": \"4.2.0\", \"publisher\": \"Notion Labs\"}], \"changed\": [{\"before\": {\"name\": \"Google Chrome\", \"version\": \"130.0.6723.70\", \"publisher\": \"Google\"}, \"after\": {\"name\": \"Google Chrome\", \"version\": \"131.0.6778.86\", \"publisher\": \"Google\"}}]}, \"startup\": {\"added\": [{\"name\": \"Docker Desktop\", \"command\": \"Docker Desktop.exe -Autostart\", \"enabled\": true}, {\"name\": \"Steam\", \"command\": \"steam.exe -silent\", \"enabled\": true}], \"removed\": [{\"name\": \"Notion\", \"command\": \"Notion.exe --startup\", \"enabled\": true}], \"changed\": []}}, \"messages\": []}"
+        },
+        {
+          "n": 4,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:37.582307+01:00",
+          "duration_ms": 4087,
+          "type": "model",
+          "thought": "За період **23 жовтня — 21 листопада 2026 року** в інвентаризації виявлено:\n\n- **Драйвери:** драйвер дискретної NVIDIA GPU оновився з **566.36** до **572.16**.\n- **Програми:** додано **Docker Desktop 4.36.0** і **Steam 3.0**, видалено **Notion 4.2.0**, оновлено **Google Chrome** з **130.0.6723.70** до **131.0.6778.86**.\n- **Автозапуск:** додано Docker Desktop і Steam; прибрано Notion.\n\n**Уточнення щодо часу:** порівняння базується на знімках від **03:00** обох дат, а не на даних за 14:00–15:00. На момент запитаного порівняння кожному знімку було 12 годин; вони не позначені як застарілі. Ці зміни самі по собі не показують, що саме спричинило більше навантаження.",
+          "calls": [],
+          "usage": {
+            "input_tokens": 2344,
+            "output_tokens": 394,
+            "total_tokens": 2738,
+            "input_token_details": {
+              "cache_creation": 605,
+              "cache_read": 1736
+            },
+            "output_token_details": {
+              "reasoning": 136
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 5,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:40.425937+01:00",
+          "duration_ms": 2843,
+          "type": "final",
+          "answer": "За період **23 жовтня — 21 листопада 2026 року** в інвентаризації виявлено:\n\n- **Драйвери:** драйвер дискретної NVIDIA GPU оновився з **566.36** до **572.16**.\n- **Програми:** додано **Docker Desktop 4.36.0** і **Steam 3.0**, видалено **Notion 4.2.0**, оновлено **Google Chrome** з **130.0.6723.70** до **131.0.6778.86**.\n- **Автозапуск:** додано Docker Desktop і Steam; прибрано Notion.\n\n**Уточнення щодо часу:** порівняння базується на знімках від **03:00** обох дат, а не на даних за 14:00–15:00. На момент запитаного порівняння кожному знімку було 12 годин; вони не позначені як застарілі. Ці зміни самі по собі не показують, що саме спричинило більше навантаження.",
+          "stop_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "guard_step_limit",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:41.542690+01:00",
+          "duration_ms": 1117,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_ca5161c46c82472ab274f8a7161f22fa",
+              "tool": "get_inventory",
+              "args": {
+                "at": "2026-11-22 12:00:00",
+                "sections": [
+                  "startup"
+                ],
+                "query": null
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1694,
+            "output_tokens": 38,
+            "total_tokens": 1732,
+            "input_token_details": {
+              "cache_creation": 21,
+              "cache_read": 1670
+            },
+            "output_token_details": {
+              "reasoning": 0
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:41.542690+01:00",
+          "duration_ms": 0,
+          "type": "final",
+          "answer": "Агента зупинено через обмеження кількості кроків. Успішних викликів інструментів: 0.",
+          "stop_reason": "step_limit"
+        }
+      ]
+    },
+    {
+      "case_id": "guard_timeout",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "що в мене налаштовано в автозапуску на ноутбуці?"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:52:42.679402+01:00",
+          "duration_ms": 1136,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_545d56b53f7b47f2b4e52d8abc38d105",
+              "tool": "get_inventory",
+              "args": {
+                "at": "2026-11-22 12:00:00",
+                "sections": [
+                  "startup"
+                ],
+                "query": null
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1694,
+            "output_tokens": 38,
+            "total_tokens": 1732,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 1691
+            },
+            "output_token_details": {
+              "reasoning": 0
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:52:42.680895+01:00",
+          "duration_ms": 0,
+          "type": "final",
+          "answer": "Агента зупинено через тайм-аут. Успішних викликів інструментів: 0.",
+          "stop_reason": "timeout"
+        }
+      ]
+    }
+  ]
+}

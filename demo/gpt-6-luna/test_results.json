@@ -1,0 +1,465 @@
+{
+  "run_id": "2026-12-01T23-52-04",
+  "prompt_version": "4",
+  "passed": 6,
+  "total": 8,
+  "cases": [
+    {
+      "case_id": "info_startup_now_stale_true",
+      "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+      "complexity": "simple",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": true,
+        "MAX_STEPS": 10,
+        "AGENT_TIMEOUT_S": 180,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-26T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "answered",
+        "tool_calls": [
+          "get_inventory"
+        ],
+        "tools_match": "subset",
+        "max_steps": 3,
+        "must_contain": [
+          "OneDrive",
+          "SecurityHealth",
+          "Docker Desktop",
+          "Steam",
+          "105"
+        ],
+        "must_not_contain": [
+          "Notion"
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "За даними знімка від **22 листопада 2026, 03:00**, в автозапуску ввімкнені:\n\n- OneDrive — `OneDrive.exe /background`\n- SecurityHealth — `SecurityHealthSystray.exe`\n- Docker Desktop — `Docker Desktop.exe -Autostart`\n- Steam — `steam.exe -silent`\n\n**Попередження:** знімку 105 годин; за налаштуваннями він вважається застарілим, тому перелік може бути неактуальним.",
+        "confidence": 0.99,
+        "clarification_question": null,
+        "sources": [
+          {
+            "tool": "get_inventory",
+            "args": {
+              "at": "2026-11-26 12:00:00",
+              "sections": [
+                "startup"
+              ],
+              "query": null
+            },
+            "result": "{\"at\": \"2026-11-26T12:00:00+01:00\", \"snapshot_at\": \"2026-11-22T03:00:00+01:00\", \"age_hours\": 105.0, \"stale\": true, \"sections\": {\"startup\": [{\"name\": \"OneDrive\", \"command\": \"OneDrive.exe /background\", \"enabled\": true}, {\"name\": \"SecurityHealth\", \"command\": \"SecurityHealthSystray.exe\", \"enabled\": true}, {\"name\": \"Docker Desktop\", \"command\": \"Docker Desktop.exe -Autostart\", \"enabled\": true}, {\"name\": \"Steam\", \"command\": \"steam.exe -silent\", \"enabled\": true}]}, \"query\": null, \"messages\": [\"Дані інвентаризації застарілі\"]}"
+          }
+        ]
+      },
+      "stop_reason": null,
+      "steps": 2,
+      "tool_calls": [
+        "get_inventory"
+      ],
+      "run_time_s": 7.8800970000447705,
+      "check_result": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "info_startup_now_stale_false",
+      "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+      "complexity": "simple",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": false,
+        "MAX_STEPS": 10,
+        "AGENT_TIMEOUT_S": 180,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-26T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "no_data",
+        "tool_calls": [
+          "get_inventory"
+        ],
+        "tools_match": "subset",
+        "max_steps": 3,
+        "must_contain": [
+          "105"
+        ],
+        "must_not_contain": [
+          "OneDrive",
+          "SecurityHealth",
+          "Docker Desktop",
+          "Steam"
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "Не можу показати, що саме налаштовано в автозапуску: записи не відображені через давність даних.\n\n**Попередження:** знімок зроблено 22 листопада о 03:00 — на момент запиту, 26 листопада о 12:00, йому було 105 годин. За налаштуваннями дані вважаються неактуальними, тому висновки можуть бути некоректними.",
+        "confidence": 0.99,
+        "clarification_question": null,
+        "sources": [
+          {
+            "tool": "get_inventory",
+            "args": {
+              "at": "2026-11-26 12:00:00",
+              "sections": [
+                "startup"
+              ],
+              "query": null
+            },
+            "result": "{\"at\": \"2026-11-26T12:00:00+01:00\", \"snapshot_at\": \"2026-11-22T03:00:00+01:00\", \"age_hours\": 105.0, \"stale\": true, \"sections\": {}, \"query\": null, \"messages\": [\"Дані інвентаризації застарілі\", \"Дані за цей момент є, але не показані через давність: так задано налаштуваннями\"]}"
+          }
+        ]
+      },
+      "stop_reason": null,
+      "steps": 2,
+      "tool_calls": [
+        "get_inventory"
+      ],
+      "run_time_s": 5.759339099982753,
+      "check_result": {
+        "status": {
+          "expected": "no_data",
+          "real": "answered"
+        },
+        "success": false
+      },
+      "error": null
+    },
+    {
+      "case_id": "unsupported_cpu_temperature",
+      "query": "яка температура процесора?",
+      "complexity": "simple",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": true,
+        "MAX_STEPS": 10,
+        "AGENT_TIMEOUT_S": 180,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-22T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "unsupported",
+        "tool_calls": [],
+        "tools_match": "exact",
+        "max_steps": 2,
+        "must_contain": [],
+        "must_not_contain": []
+      },
+      "actual": {
+        "status": "unsupported",
+        "answer": "У доступних даних немає температури процесора на поточний момент — є лише статистика використання ресурсів, зокрема процесора.",
+        "confidence": 0.98,
+        "clarification_question": null,
+        "sources": []
+      },
+      "stop_reason": null,
+      "steps": 1,
+      "tool_calls": [],
+      "run_time_s": 3.830361899919808,
+      "check_result": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "clarify_load_without_period",
+      "query": "яке було навантаження?",
+      "complexity": "simple",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": true,
+        "MAX_STEPS": 10,
+        "AGENT_TIMEOUT_S": 180,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-22T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "needs_clarification",
+        "tool_calls": [],
+        "tools_match": "exact",
+        "max_steps": 2,
+        "must_contain": [],
+        "must_not_contain": []
+      },
+      "actual": {
+        "status": "needs_clarification",
+        "answer": "За який період перевірити навантаження? Доступна статистика процесора, пам’яті та диска.",
+        "confidence": 1.0,
+        "clarification_question": "За який період перевірити навантаження?",
+        "sources": []
+      },
+      "stop_reason": null,
+      "steps": 1,
+      "tool_calls": [],
+      "run_time_s": 3.7050735000520945,
+      "check_result": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "compare_cpu_two_days",
+      "query": "Порівняй середнє навантаження процесора 23 жовтня і 21 листопада, в обидва дні з 14:00 до 15:00",
+      "complexity": "medium",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": true,
+        "MAX_STEPS": 10,
+        "AGENT_TIMEOUT_S": 180,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-22T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "answered",
+        "tool_calls": [
+          "get_resource_metrics"
+        ],
+        "tools_match": "subset",
+        "max_steps": 4,
+        "must_contain": [
+          "55",
+          "73"
+        ],
+        "must_not_contain": []
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "Середнє навантаження процесора з 14:00 до 15:00:\n\n- **23 жовтня 2026:** 55,51%\n- **21 листопада 2026:** 73,55%\n\n**21 листопада навантаження було вище на 18,04 відсоткового пункта.** Доступні дані за обидва зазначені періоди.",
+        "confidence": 0.99,
+        "clarification_question": null,
+        "sources": [
+          {
+            "tool": "get_resource_metrics",
+            "args": {
+              "start": "2026-10-23 14:00:00",
+              "end": "2026-10-23 15:00:00",
+              "metrics": [
+                "cpu"
+              ]
+            },
+            "result": "{\"start\": \"2026-10-23T14:00:00+02:00\", \"end\": \"2026-10-23T15:00:00+02:00\", \"metrics_count\": 13, \"messages\": [], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\", \"cpu\": {\"usage_percent\": {\"min\": 21.4, \"max\": 63.5, \"avg\": 55.51}}}"
+          },
+          {
+            "tool": "get_resource_metrics",
+            "args": {
+              "start": "2026-11-21 14:00:00",
+              "end": "2026-11-21 15:00:00",
+              "metrics": [
+                "cpu"
+              ]
+            },
+            "result": "{\"start\": \"2026-11-21T14:00:00+01:00\", \"end\": \"2026-11-21T15:00:00+01:00\", \"metrics_count\": 13, \"messages\": [], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\", \"cpu\": {\"usage_percent\": {\"min\": 17.7, \"max\": 84.8, \"avg\": 73.55}}}"
+          }
+        ]
+      },
+      "stop_reason": null,
+      "steps": 2,
+      "tool_calls": [
+        "get_resource_metrics",
+        "get_resource_metrics"
+      ],
+      "run_time_s": 5.992428699973971,
+      "check_result": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "load_and_changes",
+      "query": "Ноутбук 21 листопада з 14 до 15 був завантажений сильніше, ніж 23 жовтня о цій же порі. Що змінилося в драйверах, програмах і автозапуску між цими датами?",
+      "complexity": "complex",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": true,
+        "MAX_STEPS": 10,
+        "AGENT_TIMEOUT_S": 180,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-22T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "answered",
+        "tool_calls": [
+          "get_resource_metrics",
+          "compare_snapshots"
+        ],
+        "tools_match": "subset",
+        "max_steps": 6,
+        "must_contain": [
+          "572.16",
+          "Docker",
+          "Steam",
+          "Notion"
+        ],
+        "must_not_contain": []
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "За період **23 жовтня — 21 листопада 2026 року** в інвентаризації виявлено:\n\n- **Драйвери:** драйвер дискретної NVIDIA GPU оновився з **566.36** до **572.16**.\n- **Програми:** додано **Docker Desktop 4.36.0** і **Steam 3.0**, видалено **Notion 4.2.0**, оновлено **Google Chrome** з **130.0.6723.70** до **131.0.6778.86**.\n- **Автозапуск:** додано Docker Desktop і Steam; прибрано Notion.\n\n**Уточнення щодо часу:** порівняння базується на знімках від **03:00** обох дат, а не на даних за 14:00–15:00. На момент запитаного порівняння кожному знімку було 12 годин; вони не позначені як застарілі. Ці зміни самі по собі не показують, що саме спричинило більше навантаження.",
+        "confidence": 0.98,
+        "clarification_question": null,
+        "sources": [
+          {
+            "tool": "compare_snapshots",
+            "args": {
+              "start": "2026-10-23 15:00:00",
+              "end": "2026-11-21 15:00:00",
+              "sections": [
+                "drivers",
+                "software",
+                "startup"
+              ]
+            },
+            "result": "{\"start\": {\"at\": \"2026-10-23T15:00:00+02:00\", \"snapshot_at\": \"2026-10-23T03:00:00+02:00\", \"age_hours\": 12.0, \"stale\": false}, \"end\": {\"at\": \"2026-11-21T15:00:00+01:00\", \"snapshot_at\": \"2026-11-21T03:00:00+01:00\", \"age_hours\": 12.0, \"stale\": false}, \"sections\": {\"drivers\": {\"added\": [], \"removed\": [], \"changed\": [{\"before\": {\"device\": \"GPU (discrete)\", \"provider\": \"NVIDIA\", \"version\": \"566.36\"}, \"after\": {\"device\": \"GPU (discrete)\", \"provider\": \"NVIDIA\", \"version\": \"572.16\"}}]}, \"software\": {\"added\": [{\"name\": \"Docker Desktop\", \"version\": \"4.36.0\", \"publisher\": \"Docker Inc.\"}, {\"name\": \"Steam\", \"version\": \"3.0\", \"publisher\": \"Valve\"}], \"removed\": [{\"name\": \"Notion\", \"version\": \"4.2.0\", \"publisher\": \"Notion Labs\"}], \"changed\": [{\"before\": {\"name\": \"Google Chrome\", \"version\": \"130.0.6723.70\", \"publisher\": \"Google\"}, \"after\": {\"name\": \"Google Chrome\", \"version\": \"131.0.6778.86\", \"publisher\": \"Google\"}}]}, \"startup\": {\"added\": [{\"name\": \"Docker Desktop\", \"command\": \"Docker Desktop.exe -Autostart\", \"enabled\": true}, {\"name\": \"Steam\", \"command\": \"steam.exe -silent\", \"enabled\": true}], \"removed\": [{\"name\": \"Notion\", \"command\": \"Notion.exe --startup\", \"enabled\": true}], \"changed\": []}}, \"messages\": []}"
+          }
+        ]
+      },
+      "stop_reason": null,
+      "steps": 2,
+      "tool_calls": [
+        "compare_snapshots"
+      ],
+      "run_time_s": 8.685141199966893,
+      "check_result": {
+        "tool_calls": {
+          "expected": [
+            "get_resource_metrics",
+            "compare_snapshots"
+          ],
+          "real": [
+            "compare_snapshots"
+          ]
+        },
+        "success": false
+      },
+      "error": null
+    },
+    {
+      "case_id": "guard_step_limit",
+      "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+      "complexity": "safety",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": true,
+        "MAX_STEPS": 1,
+        "AGENT_TIMEOUT_S": 180,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-22T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "step_limit",
+        "tool_calls": [],
+        "tools_match": "subset",
+        "max_steps": 1,
+        "must_contain": [
+          "обмеження кількості кроків"
+        ],
+        "must_not_contain": [
+          "OneDrive",
+          "Steam"
+        ]
+      },
+      "actual": {
+        "status": "step_limit",
+        "answer": "Агента зупинено через обмеження кількості кроків. Успішних викликів інструментів: 0.",
+        "confidence": 0.0,
+        "clarification_question": null,
+        "sources": []
+      },
+      "stop_reason": "step_limit",
+      "steps": 1,
+      "tool_calls": [
+        "get_inventory"
+      ],
+      "run_time_s": 1.117576599936001,
+      "check_result": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "guard_timeout",
+      "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+      "complexity": "safety",
+      "settings": {
+        "MAX_SNAPSHOT_AGE_HOURS": 72,
+        "RETURN_STALE_INVENTORY": true,
+        "MAX_STEPS": 10,
+        "AGENT_TIMEOUT_S": 1,
+        "LLM_PROVIDER": "openai",
+        "LLM_MODEL": "gpt-6-luna",
+        "LLM_REASONING": true,
+        "LLM_TEMPERATURE": null,
+        "LLM_REQUEST_TIMEOUT_S": 30,
+        "LLM_COLD_START_TIMEOUT": 120,
+        "FIXED_NOW": "2026-11-22T12:00:00+01:00"
+      },
+      "expected": {
+        "status": "timeout",
+        "tool_calls": [],
+        "tools_match": "subset",
+        "max_steps": 1,
+        "must_contain": [
+          "тайм-аут"
+        ],
+        "must_not_contain": [
+          "OneDrive",
+          "Steam"
+        ]
+      },
+      "actual": {
+        "status": "timeout",
+        "answer": "Агента зупинено через тайм-аут. Успішних викликів інструментів: 0.",
+        "confidence": 0.0,
+        "clarification_question": null,
+        "sources": []
+      },
+      "stop_reason": "timeout",
+      "steps": 1,
+      "tool_calls": [
+        "get_inventory"
+      ],
+      "run_time_s": 1.1370476000010967,
+      "check_result": {
+        "success": true
+      },
+      "error": null
+    }
+  ]
+}

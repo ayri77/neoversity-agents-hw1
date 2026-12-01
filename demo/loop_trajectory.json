@@ -1,0 +1,137 @@
+{
+  "run_id": "2026-12-01T23-38-29",
+  "note": "gpt-6-luna, до правки схеми дат; у thought лишено тільки текст",
+  "cases": [
+    {
+      "case_id": "compare_cpu_two_days",
+      "steps": [
+        {
+          "n": 1,
+          "type": "user",
+          "query": "Порівняй середнє навантаження процесора 23 жовтня і 21 листопада, в обидва дні з 14:00 до 15:00"
+        },
+        {
+          "n": 2,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:39:08.969570+01:00",
+          "duration_ms": 1888,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_cc74bbfe70d64843b91453f385183b3f",
+              "tool": "get_resource_metrics",
+              "args": {
+                "start": "2026-10-23T14:00:00.000Z",
+                "end": "2026-10-23T15:00:00.000Z",
+                "metrics": [
+                  "cpu"
+                ]
+              }
+            },
+            {
+              "id": "call_1af81b487d1b4dceabf5fb79691fc0d7",
+              "tool": "get_resource_metrics",
+              "args": {
+                "start": "2026-11-21T14:00:00.000Z",
+                "end": "2026-11-21T15:00:00.000Z",
+                "metrics": [
+                  "cpu"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 1754,
+            "output_tokens": 164,
+            "total_tokens": 1918,
+            "input_token_details": {
+              "cache_creation": 46,
+              "cache_read": 1705
+            },
+            "output_token_details": {
+              "reasoning": 38
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 3,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:39:08.973275+01:00",
+          "duration_ms": 3,
+          "type": "tool",
+          "call_id": "call_cc74bbfe70d64843b91453f385183b3f",
+          "tool": "get_resource_metrics",
+          "status": "success",
+          "output": "{\"start\": \"2026-10-23T16:00:00+02:00\", \"end\": \"2026-10-23T17:00:00+02:00\", \"metrics_count\": 0, \"messages\": [\"За цей період даних немає\"], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\"}"
+        },
+        {
+          "n": 4,
+          "node": "tools",
+          "timestamp": "2026-12-01T23:39:08.973275+01:00",
+          "duration_ms": 3,
+          "type": "tool",
+          "call_id": "call_1af81b487d1b4dceabf5fb79691fc0d7",
+          "tool": "get_resource_metrics",
+          "status": "success",
+          "output": "{\"start\": \"2026-11-21T15:00:00+01:00\", \"end\": \"2026-11-21T16:00:00+01:00\", \"metrics_count\": 1, \"messages\": [], \"last_sample_at\": \"2026-11-21T15:00:00+01:00\", \"cpu\": {\"usage_percent\": {\"min\": 83.7, \"max\": 83.7, \"avg\": 83.7}}}"
+        },
+        {
+          "n": 5,
+          "node": "agent",
+          "timestamp": "2026-12-01T23:39:11.514023+01:00",
+          "duration_ms": 2539,
+          "type": "model",
+          "thought": "",
+          "calls": [
+            {
+              "id": "call_Nof8RaNcxxjNP2UzHyubseeG",
+              "tool": "get_resource_metrics",
+              "args": {
+                "start": "2026-10-23T14:00:00.000Z",
+                "end": "2026-10-23T15:00:00.000Z",
+                "metrics": [
+                  "cpu"
+                ]
+              }
+            },
+            {
+              "id": "call_gcO0J2NgK696L86rg9ugjFHh",
+              "tool": "get_resource_metrics",
+              "args": {
+                "start": "2026-11-21T14:00:00.000Z",
+                "end": "2026-11-21T15:00:00.000Z",
+                "metrics": [
+                  "cpu"
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 2134,
+            "output_tokens": 215,
+            "total_tokens": 2349,
+            "input_token_details": {
+              "cache_creation": 380,
+              "cache_read": 1751
+            },
+            "output_token_details": {
+              "reasoning": 89
+            }
+          },
+          "reasoning": null
+        },
+        {
+          "n": 6,
+          "node": "respond",
+          "timestamp": "2026-12-01T23:39:11.515211+01:00",
+          "duration_ms": 0,
+          "type": "final",
+          "answer": "Агента зупинено через зациклення. Успішних викликів інструментів: 2.",
+          "stop_reason": "loop"
+        }
+      ]
+    }
+  ]
+}
