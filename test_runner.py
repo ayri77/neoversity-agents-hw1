@@ -76,6 +76,7 @@ def _run_case(graph: Runnable, case: dict) -> dict:
         return {
             "id": case["id"],
             "query": case["query"],
+            "complexity": case["complexity"],
             "expected": case["expected"],
             "result": out,
             "settings": settings,
@@ -150,6 +151,7 @@ def _case_record(run: dict) -> dict:
     return {
         "case_id": run["id"],
         "query": run["query"],
+        "complexity": run["complexity"],
         "settings": run["settings"],
         "expected": run["expected"],
         "actual": result["response"],
@@ -180,6 +182,7 @@ def save_results(results: list[dict], run_id: str) -> None:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(run, f, ensure_ascii=False, indent=2)
 
+    print(f"Прогін {run_id}: {passed}/{total}")
 
 # ============================== Запуск ==============================
 
@@ -203,3 +206,4 @@ def run_cases() -> None:
 
 if __name__ == "__main__":
     run_cases()
+    

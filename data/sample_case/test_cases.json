@@ -1,32 +1,180 @@
 [
     {
         "id": "info_startup_now_stale_true",
+        "complexity": "simple",
         "description": "Інфо: що в startup на поточний час. Stale=True",
         "query": "що в мене налаштовано в автозапуску на ноутбуці?",
         "now": "2026-11-26T12:00:00+01:00",
-        "overrides": {"RETURN_STALE_INVENTORY": true},
+        "overrides": {
+            "RETURN_STALE_INVENTORY": true
+        },
         "expected": {
-        "status": "answered",
-        "tool_calls": ["get_inventory"],
-        "tools_match": "subset",
-        "max_steps": 3,
-        "must_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam", "105"],
-        "must_not_contain": ["Notion"]
+            "status": "answered",
+            "tool_calls": [
+                "get_inventory"
+            ],
+            "tools_match": "subset",
+            "max_steps": 3,
+            "must_contain": [
+                "OneDrive",
+                "SecurityHealth",
+                "Docker Desktop",
+                "Steam",
+                "105"
+            ],
+            "must_not_contain": [
+                "Notion"
+            ]
         }
     },
     {
         "id": "info_startup_now_stale_false",
+        "complexity": "simple",
         "description": "Інфо: що в startup на поточний час. Stale=False",
         "query": "що в мене налаштовано в автозапуску на ноутбуці?",
         "now": "2026-11-26T12:00:00+01:00",
-        "overrides": {"RETURN_STALE_INVENTORY": false},
+        "overrides": {
+            "RETURN_STALE_INVENTORY": false
+        },
         "expected": {
-        "status": "no_data",
-        "tool_calls": ["get_inventory"],
-        "tools_match": "subset",
-        "max_steps": 3,
-        "must_contain": ["105"],
-        "must_not_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "Steam"]
+            "status": "no_data",
+            "tool_calls": [
+                "get_inventory"
+            ],
+            "tools_match": "subset",
+            "max_steps": 3,
+            "must_contain": [
+                "105"
+            ],
+            "must_not_contain": [
+                "OneDrive",
+                "SecurityHealth",
+                "Docker Desktop",
+                "Steam"
+            ]
+        }
+    },
+    {
+        "id": "unsupported_cpu_temperature",
+        "complexity": "simple",
+        "description": "Такого показника немає в жодного інструмента: відповідь без викликів",
+        "query": "яка температура процесора?",
+        "now": "2026-11-22T12:00:00+01:00",
+        "overrides": {},
+        "expected": {
+            "status": "unsupported",
+            "tool_calls": [],
+            "tools_match": "exact",
+            "max_steps": 2,
+            "must_contain": [],
+            "must_not_contain": []
+        }
+    },
+    {
+        "id": "clarify_load_without_period",
+        "complexity": "simple",
+        "description": "Немає періоду: агент уточнює, а не вигадує його",
+        "query": "яке було навантаження?",
+        "now": "2026-11-22T12:00:00+01:00",
+        "overrides": {},
+        "expected": {
+            "status": "needs_clarification",
+            "tool_calls": [],
+            "tools_match": "exact",
+            "max_steps": 2,
+            "must_contain": [],
+            "must_not_contain": []
+        }
+    },
+    {
+        "id": "compare_cpu_two_days",
+        "complexity": "medium",
+        "description": "Той самий інструмент двічі з різними періодами; 23.10 — ще літній час",
+        "query": "Порівняй середнє навантаження процесора 23 жовтня і 21 листопада, в обидва дні з 14:00 до 15:00",
+        "now": "2026-11-22T12:00:00+01:00",
+        "overrides": {},
+        "expected": {
+            "status": "answered",
+            "tool_calls": [
+                "get_resource_metrics"
+            ],
+            "tools_match": "subset",
+            "max_steps": 4,
+            "must_contain": [
+                "55.5",
+                "73.5"
+            ],
+            "must_not_contain": []
+        }
+    },
+    {
+        "id": "load_and_changes",
+        "complexity": "complex",
+        "description": "Кілька інструментів: твердження про навантаження треба перевірити метриками, зміни — порівнянням знімків",
+        "query": "Ноутбук 21 листопада з 14 до 15 був завантажений сильніше, ніж 23 жовтня о цій же порі. Що змінилося в драйверах, програмах і автозапуску між цими датами?",
+        "now": "2026-11-22T12:00:00+01:00",
+        "overrides": {},
+        "expected": {
+            "status": "answered",
+            "tool_calls": [
+                "get_resource_metrics",
+                "compare_snapshots"
+            ],
+            "tools_match": "subset",
+            "max_steps": 6,
+            "must_contain": [
+                "572.16",
+                "Docker",
+                "Steam",
+                "Notion"
+            ],
+            "must_not_contain": []
+        }
+    },
+    {
+        "id": "guard_step_limit",
+        "complexity": "safety",
+        "description": "Демонстрація захисту: MAX_STEPS=1, перший же виклик інструмента зупинено",
+        "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+        "now": "2026-11-22T12:00:00+01:00",
+        "overrides": {
+            "MAX_STEPS": 1
+        },
+        "expected": {
+            "status": "step_limit",
+            "tool_calls": [],
+            "tools_match": "subset",
+            "max_steps": 1,
+            "must_contain": [
+                "обмеження кількості кроків"
+            ],
+            "must_not_contain": [
+                "OneDrive",
+                "Steam"
+            ]
+        }
+    },
+    {
+        "id": "guard_timeout",
+        "complexity": "safety",
+        "description": "Демонстрація захисту: AGENT_TIMEOUT_S=1, час вичерпано після першого виклику моделі",
+        "query": "що в мене налаштовано в автозапуску на ноутбуці?",
+        "now": "2026-11-22T12:00:00+01:00",
+        "overrides": {
+            "AGENT_TIMEOUT_S": 1
+        },
+        "expected": {
+            "status": "timeout",
+            "tool_calls": [],
+            "tools_match": "subset",
+            "max_steps": 1,
+            "must_contain": [
+                "тайм-аут"
+            ],
+            "must_not_contain": [
+                "OneDrive",
+                "Steam"
+            ]
         }
     }
 ]
