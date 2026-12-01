@@ -1,12 +1,13 @@
-"""Фінальна відповідь агента: джерела з історії повідомлень і схема відповіді моделі."""
+"""Фінальна відповідь агента: джерела з історії, схема відповіді моделі та запит до неї."""
 
 from typing import Literal
 
-from langchain_core.messages import AIMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from pydantic import BaseModel, Field
 
 
 ANSWER_STATUSES = Literal["answered", "no_data", "unsupported", "needs_clarification"]
+ANSWER_INSTRUCTION = "Оформи свою останню відповідь: заповни поля, текст відповіді не скорочуй. Поля:"
 
 
 def collect_sources(messages: list) -> list[dict]:
@@ -46,3 +47,17 @@ class ModelAnswer(BaseModel):
     clarification_question: str | None = Field(
         default=None, description="Уточнювальне запитання, лише якщо status = needs_clarification"
     )
+
+
+def answer_request(messages: list) -> list:
+    """Запит на структуровану відповідь: історія + прохання з описами полів ModelAnswer.
+
+    Повертає новий список, щоб прохання не потрапило в історію графа. Описи полів — у тексті,
+    бо без них gemma через Ollama плутала статуси (проба: 4 з 6 без описів, 6 з 6 з описами).
+    """
+    properties = ModelAnswer.model_json_schema()["properties"]
+
+    lines = [f"- {name}: {field['description']}" for name, field in properties.items()]
+    text = ANSWER_INSTRUCTION + "\n" + "\n".join(lines)
+
+    return messages + [HumanMessage(text)]

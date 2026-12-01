@@ -1,10 +1,11 @@
-"""Тести відповіді: джерела з історії та схема відповіді моделі."""
+"""Тести відповіді: джерела з історії, схема відповіді моделі та запит до неї."""
 
 import pytest
+from langchain_core.messages import HumanMessage
 from pydantic import ValidationError
 
 from histories import history_full, history_no_repeat, history_sources
-from response import ModelAnswer, collect_sources
+from response import ANSWER_INSTRUCTION, ModelAnswer, answer_request, collect_sources
 
 
 # ============================== Джерела ==============================
@@ -79,3 +80,20 @@ class TestModelAnswer:
         data = {k: v for k, v in TEST_CASE.items() if k != field}
         with pytest.raises(ValidationError):
             ModelAnswer(**data)
+
+
+# ============================== Запит до моделі ==============================
+
+
+def test_model_request():
+    original_length = len(history_sources)
+    result = answer_request(history_sources)
+
+    assert result[:-1] == history_sources
+    assert isinstance(result[-1], HumanMessage)
+    assert ANSWER_INSTRUCTION in result[-1].content
+    assert all(
+        f"\n- {name}: {field['description']}" in result[-1].content
+        for name, field in ModelAnswer.model_json_schema()["properties"].items()
+    )
+    assert original_length == len(result[:-1])
