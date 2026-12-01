@@ -68,18 +68,21 @@ def _trajectory_steps(messages: list, stop_reason: str | None, events: list) -> 
     return steps
 
 
-def save_trajectory(run: dict, run_id: str) -> None:
-    """Записати траєкторію кейсу в runs/<run_id>/trajectories/<case_id>.json."""
-    trajectory = _trajectory_steps(
-        run["result"]["messages"], run["result"]["stop_reason"], run["result"]["events"]
-    )
-    record = {
-        "run_id": run_id,
+def _case_trajectory(run: dict) -> dict:
+    """Траєкторія одного кейсу для trajectory.json."""
+    result = run["result"]
+    return {
         "case_id": run["id"],
-        "steps": trajectory,
+        "steps": _trajectory_steps(result["messages"], result["stop_reason"], result["events"]),
     }
 
-    path = config.RUNS_PATH / run_id / "trajectories" / (record["case_id"] + ".json")
+
+def save_trajectories(runs: list[dict], run_id: str) -> None:
+    """Записати траєкторії всіх кейсів прогону в runs/<run_id>/trajectory.json."""
+    cases = [_case_trajectory(run) for run in runs]
+    record = {"run_id": run_id, "cases": cases}
+
+    path = config.RUNS_PATH / run_id / "trajectory.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(record, f, ensure_ascii=False, indent=2)

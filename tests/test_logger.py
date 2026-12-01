@@ -8,7 +8,7 @@ from langchain_core.messages import AIMessage, SystemMessage
 
 import config
 import histories
-from logger import _trajectory_steps, save_trajectory
+from logger import _trajectory_steps, save_trajectories
 
 
 @pytest.mark.parametrize(
@@ -100,17 +100,13 @@ def test_save_trajectory_file(monkeypatch, tmp_path: Path):
     run_id = "test-run"
 
     run_data = histories.make_run(history, stop_reason)
-
-    save_trajectory(run_data, run_id)
     other_run = {**run_data, "id": "other_case"}
-    save_trajectory(other_run, run_id)
+    save_trajectories([run_data, other_run], run_id)
 
-    path = tmp_path / run_id / "trajectories" / (run_data["id"] + ".json")
+    path = tmp_path / run_id / "trajectory.json"
     trajectory = json.loads(path.read_text(encoding="utf-8"))
 
-    assert len(list((tmp_path / run_id / "trajectories").glob("*.json"))) == 2
-
     assert trajectory["run_id"] == run_id
-    assert trajectory["case_id"] == run_data["id"]
-    assert len(trajectory["steps"]) == len(history)
-    assert trajectory["steps"][-1]["stop_reason"] == stop_reason
+    assert [c["case_id"] for c in trajectory["cases"]] == ["sample_case", "other_case"]
+    assert len(trajectory["cases"][0]["steps"]) == len(history)
+    assert trajectory["cases"][-1]["steps"][-1]["stop_reason"] == stop_reason

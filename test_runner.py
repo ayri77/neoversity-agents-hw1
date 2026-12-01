@@ -13,7 +13,7 @@ from langchain_core.runnables import Runnable
 
 import config
 from agent import prepare_agent, run_agent
-from logger import save_trajectory
+from logger import save_trajectories
 
 
 # ============================== Кейси ==============================
@@ -158,7 +158,6 @@ def _case_record(run: dict) -> dict:
         "tool_calls": _collect_called_tools(result["messages"]),
         "run_time_s": run["run_time"],
         "check_result": run["check_result"],
-        "trajectory": f"trajectories/{run['id']}.json",
         "error": result["error"],
     }
 
@@ -196,9 +195,9 @@ def run_cases() -> None:
     for case in cases:
         run_result = _run_case(graph, case)
         run_result["check_result"] = _check_expected(run_result["result"], run_result["expected"])
-        save_trajectory(run_result, run_id)
         results.append(run_result)
 
+    save_trajectories(results, run_id)
     save_results(results, run_id)
 
 
