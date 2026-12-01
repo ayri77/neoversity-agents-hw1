@@ -4,6 +4,7 @@
 """
 
 import time
+from datetime import datetime
 from functools import partial
 
 from langchain_core.language_models import BaseChatModel
@@ -92,18 +93,40 @@ def prepare_agent() -> Runnable:
 
 
 def run_agent(graph: Runnable, query: str) -> dict:
-    """Один прогін на одне питання; повертає кінцевий стан графа."""
-    out = graph.invoke(
-        {
-            "messages": [HumanMessage(query)],
-            "steps": 0,
-            "started_at": time.monotonic(),
-            "stop_reason": None,
-            "response": None,
-        }
-    )
+    """Один прогін на одне питання; повертає кінцевий стан графа і events — вузли з часом виконання."""
+    initial_state = {
+        "messages": [HumanMessage(query)],
+        "steps": 0,
+        "started_at": time.monotonic(),
+        "stop_reason": None,
+        "response": None,
+    }
+    events = []
+    state = None
+    started = time.perf_counter()  # відлік кроку; started_at у стані — відлік усього прогону
 
-    return out
+    # stream доповідає після кожного вузла: updates — хто і що змінив (є назва вузла),
+    # values — увесь стан цілком; потрібен лише останній, його повернув би invoke
+    for mode, data in graph.stream(initial_state, stream_mode=["updates", "values"]):
+        if mode == "updates":
+            # рівно одна пара «вузол: оновлення»; якщо раптом дві — краще впасти, ніж записати хибний час
+            [(node, update)] = data.items()
+            # update is None, коли вузол нічого не змінив (guard без зупинки)
+            messages = update.get("messages", []) if update is not None else []
+            duration = time.perf_counter() - started
+            events.append(
+                {
+                    "node": node,
+                    "timestamp": datetime.now(config.timezone).isoformat(),  # справжній час, не config.now()
+                    "duration_ms": round(duration * 1000),
+                    "messages": messages,
+                }
+            )
+            started = time.perf_counter()
+        else:
+            state = data
+
+    return state | {"events": events}
 
 
 # ============================== Вузли графа ==============================

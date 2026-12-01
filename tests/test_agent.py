@@ -1,5 +1,8 @@
 """Тести вузлів route, respond, agent і графа загалом без моделі: підроблені історії та відповіді."""
 
+import time
+from datetime import datetime
+
 import pytest
 from langchain_core.messages import AIMessage, SystemMessage
 
@@ -23,6 +26,14 @@ class FakeModel:
     def invoke(self, request: list) -> AIMessage | ModelAnswer:
         self.request = request
         return self.replies.pop(0)
+
+
+class SlowModel(FakeModel):
+    """Підроблена модель, що відповідає через 50 мс: для перевірки часу кроків."""
+
+    def invoke(self, request):
+        time.sleep(0.05)
+        return super().invoke(request)
 
 
 # ============================== route ==============================
@@ -136,6 +147,9 @@ def test_graph_ok():
     assert out["steps"] == 2
     assert len(out["response"]["sources"]) == 1
     assert out["response"]["sources"][0]["tool"] == "get_inventory"
+    assert [e["node"] for e in out["events"]] == ["agent", "guard", "tools", "agent", "guard", "respond"]
+    assert out["messages"][1:] == [m for e in out["events"] for m in e["messages"]]
+    assert all(e["duration_ms"] >= 0 for e in out["events"])
 
 
 def test_graph_loop():
@@ -153,3 +167,18 @@ def test_graph_loop():
     assert out["steps"] == 2
     assert len(out["response"]["sources"]) == 1
     assert answer_llm.request is None
+    assert [e["node"] for e in out["events"]] == ["agent", "guard", "tools", "agent", "guard", "respond"]
+
+
+def test_graph_duration():
+    llm = SlowModel(AIMessage("в автозапуску Steam"))
+    answer_llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
+    graph = build_graph(llm, answer_llm)
+
+    before = datetime.now(config.timezone)
+    out = run_agent(graph, "що в автозапуску?")
+    after = datetime.now(config.timezone)
+
+    assert out["events"][0]["duration_ms"] >= 40
+    assert out["events"][1]["duration_ms"] < 40
+    assert all(before <= datetime.fromisoformat(e["timestamp"]) <= after for e in out["events"])
