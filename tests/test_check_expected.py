@@ -11,12 +11,14 @@ OUT = {
     "messages": history_no_call[:-1]
     + [AIMessage("В автозапуску: OneDrive, SecurityHealth, Docker Desktop. Дані застарілі.")],
     "steps": 2,
+    "response": {"status": "answered"},
 }
 BASE_EXPECTED = {
     "tool_calls": ["get_inventory"],
     "max_steps": 5,
     "must_contain": ["OneDrive", "SecurityHealth", "Docker Desktop", "застар"],
     "must_not_contain": ["Notion"],
+    "status": "answered",
 }
 
 
@@ -53,6 +55,11 @@ BASE_EXPECTED = {
             id="max-steps-false",
         ),
         pytest.param({"max_steps": 2}, {"success": True}, id="max-steps-true"),
+        pytest.param(
+            {"status": "no_data"},
+            {"status": {"expected": "no_data", "real": "answered"}, "success": False},
+            id="status-false",
+        ),
     ],
 )
 def test_check_expected(changes, check_result):

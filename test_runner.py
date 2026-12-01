@@ -119,6 +119,9 @@ def _check_expected(result: dict, expected: dict) -> dict:
     if steps > expected["max_steps"]:
         check_result["max_steps"] = {"expected": expected["max_steps"], "real": steps}
 
+    if result["response"]["status"] != expected["status"]:
+        check_result["status"] = {"expected": expected["status"], "real": result["response"]["status"]}
+
     must_contain = []
     for must_item in expected["must_contain"]:
         if must_item.casefold() not in answer.casefold():
@@ -149,14 +152,13 @@ def _case_record(run: dict) -> dict:
         "query": run["query"],
         "settings": run["settings"],
         "expected": run["expected"],
-        "answer": result["messages"][-1].content,
+        "actual": result["response"],
         "stop_reason": result["stop_reason"],
         "steps": result["steps"],
         "tool_calls": _collect_called_tools(result["messages"]),
         "run_time_s": run["run_time"],
         "check_result": run["check_result"],
         "trajectory": f"trajectories/{run['id']}.json",
-        "status": None,
         "error": None,
     }
 
