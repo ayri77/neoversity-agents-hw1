@@ -1,12 +1,28 @@
-"""Тести вузлів agent, route і respond без моделі: підроблені історії та відповідь моделі."""
+"""Тести вузлів route, respond, agent і графа загалом без моделі: підроблені історії та відповіді."""
 
 import pytest
 from langchain_core.messages import AIMessage, SystemMessage
 
 import config
-from agent import AgentState, PromptsError, agent, prepare_agent, respond, route
-from histories import history_no_call, history_no_repeat, history_repeat
+from agent import AgentState, PromptsError, agent, build_graph, prepare_agent, respond, route, run_agent
+from histories import _ai_call, history_no_call, history_no_repeat, history_repeat, history_sources
 from prompts import SYSTEM_PROMPTS
+from response import STOP_REASONS, ModelAnswer, answer_request, collect_sources
+
+
+# ============================== Підроблена модель ==============================
+
+
+class FakeModel:
+    """Підроблена модель: запам'ятовує останній запит і повертає готові відповіді по черзі."""
+
+    def __init__(self, *replies: AIMessage | ModelAnswer) -> None:
+        self.replies = list(replies)
+        self.request = None
+
+    def invoke(self, request: list) -> AIMessage | ModelAnswer:
+        self.request = request
+        return self.replies.pop(0)
 
 
 # ============================== route ==============================
@@ -31,33 +47,50 @@ class TestRoute:
 
 class TestRespond:
     @pytest.mark.parametrize(
-        "stop_reason, messages, expected",
+        "stop_reason",
         [
-            ("loop", history_no_repeat, "loop"),
-            (None, history_no_call, "sample content"),
+            ("loop"),
+            ("timeout"),
+            ("step_limit"),
         ],
     )
-    def test_respond(self, stop_reason, messages, expected):
-        state = AgentState(messages=messages, stop_reason=stop_reason)
-        answer = respond(state)
+    def test_respond_stopped(self, stop_reason):
+        llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
+        state = AgentState(messages=history_repeat, stop_reason=stop_reason)
+        out = respond(state, llm)
 
-        assert isinstance(answer["messages"][0], AIMessage)
-        assert expected in answer["messages"][0].content
+        sources = collect_sources(history_repeat)
+
+        assert llm.request is None
+        assert out["response"]["status"] == stop_reason
+        assert out["response"]["confidence"] == 0.0
+        assert out["response"]["clarification_question"] is None
+        assert out["response"]["sources"] == sources
+        assert f": {len(sources)}." in out["messages"][0].content
+        assert STOP_REASONS[stop_reason] in out["messages"][0].content
+        assert out["messages"][0].content == out["response"]["answer"]
+        assert len(out["messages"]) == 1
+        assert isinstance(out["messages"][0], AIMessage)
+
+    def test_respond_answer(self):
+        llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
+        state = AgentState(messages=history_sources, stop_reason=None)
+        out = respond(state, llm)
+        assert llm.request == answer_request(history_sources)
+        assert out["response"]["sources"] == collect_sources(history_sources)
+        assert len(out["messages"]) == 1
+        assert isinstance(out["messages"][0], AIMessage)
+        assert out["messages"][0].content == "A"
+        assert out["response"] == {
+            "status": "answered",
+            "answer": "A",
+            "confidence": 0.9,
+            "clarification_question": None,
+            "sources": collect_sources(history_sources),
+        }
 
 
 # ============================== agent ==============================
-
-
-class FakeModel:
-    """Підроблена модель: запам'ятовує запит і повертає готову відповідь."""
-
-    def __init__(self, reply: AIMessage) -> None:
-        self.reply = reply
-        self.request = None
-
-    def invoke(self, request: list) -> AIMessage:
-        self.request = request
-        return self.reply
 
 
 def test_agent_ok(monkeypatch):
@@ -72,7 +105,7 @@ def test_agent_ok(monkeypatch):
 
     assert isinstance(llm.request[0], SystemMessage)
     system_prompt = llm.request[0].content
-    assert system_prompt == f"test prompt. current time: {config.now().strftime("%Y-%m-%d %H:%M")}"
+    assert system_prompt == f"test prompt. current time: {config.now().strftime('%Y-%m-%d %H:%M')}"
     assert llm.request[1:] == history_no_call
     assert out["messages"] == [fake_answer]
     assert out["steps"] == 4
@@ -84,3 +117,39 @@ def test_agent_error(monkeypatch):
 
     with pytest.raises(PromptsError):
         prepare_agent()
+
+
+# ============================== граф ==============================
+
+
+def test_graph_ok():
+
+    call = _ai_call("get_inventory", {"sections": ["startup"]}, "call_1")
+    llm = FakeModel(call, AIMessage("в автозапуску Steam"))
+
+    answer_llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
+
+    graph = build_graph(llm, answer_llm)
+    out = run_agent(graph, "що в автозапуску?")
+
+    assert out["response"]["status"] == "answered"
+    assert out["steps"] == 2
+    assert len(out["response"]["sources"]) == 1
+    assert out["response"]["sources"][0]["tool"] == "get_inventory"
+
+
+def test_graph_loop():
+
+    call_1 = _ai_call("get_inventory", {"sections": ["startup"]}, "call_1")
+    call_2 = _ai_call("get_inventory", {"sections": ["startup"]}, "call_2")
+    llm = FakeModel(call_1, call_2)
+
+    answer_llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
+
+    graph = build_graph(llm, answer_llm)
+    out = run_agent(graph, "що в автозапуску?")
+
+    assert out["response"]["status"] == "loop"
+    assert out["steps"] == 2
+    assert len(out["response"]["sources"]) == 1
+    assert answer_llm.request is None

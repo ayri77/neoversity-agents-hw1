@@ -8,6 +8,11 @@ from pydantic import BaseModel, Field
 
 ANSWER_STATUSES = Literal["answered", "no_data", "unsupported", "needs_clarification"]
 ANSWER_INSTRUCTION = "Оформи свою останню відповідь: заповни поля, текст відповіді не скорочуй. Поля:"
+STOP_REASONS = {
+    "loop": "Агента зупинено через зациклення.",
+    "timeout": "Агента зупинено через тайм-аут.",
+    "step_limit": "Агента зупинено через обмеження кількості кроків.",
+}
 
 
 def collect_sources(messages: list) -> list[dict]:
