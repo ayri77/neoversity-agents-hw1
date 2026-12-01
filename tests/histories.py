@@ -73,6 +73,24 @@ history_full = [
     AIMessage(content="В автозапуску порожньо"),
 ]
 
+# Історія для джерел: виклики у двох відповідях моделі, результати першої — у зворотному порядку,
+# останній виклик успішний, але порожній.
+history_sources = [
+    HumanMessage("що в автозапуску, як навантажений процесор і що змінилося?"),
+    AIMessage(
+        content="",
+        tool_calls=[
+            {"name": "get_inventory", "args": {"sections": ["startup"]}, "id": "call_1"},
+            {"name": "get_resource_metrics", "args": {"metrics": ["cpu"]}, "id": "call_2"},
+        ],
+    ),
+    ToolMessage('{"cpu": 42}', name="get_resource_metrics", tool_call_id="call_2"),
+    ToolMessage('{"startup": ["Steam"]}', name="get_inventory", tool_call_id="call_1"),
+    _ai_call("compare_snapshots", {"sections": ["os"]}, "call_3"),
+    ToolMessage('{"sections": {}}', name="compare_snapshots", tool_call_id="call_3"),
+    AIMessage(content="sample content"),
+]
+
 
 def make_run(messages: list, stop_reason: str | None = None) -> dict:
     """Мінімальний результат _run_case: лише те, що читає save_trajectory."""
