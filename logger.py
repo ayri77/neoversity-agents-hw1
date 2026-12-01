@@ -34,11 +34,19 @@ def _model_calls(message: AIMessage) -> list[dict]:
     return calls
 
 
-def _trajectory_steps(messages: list, stop_reason: str | None) -> list[dict]:
+def _trajectory_steps(messages: list, stop_reason: str | None, events: list) -> list[dict]:
     """Пронумеровані кроки траєкторії; останнє повідомлення завжди стає final."""
+    # мітка часу на кожне повідомлення: у tools їх стільки ж, скільки результатів, у guard — жодної
+    marks = [
+        {"node": event["node"], "timestamp": event["timestamp"], "duration_ms": event["duration_ms"]}
+        for event in events
+        for _ in event["messages"]
+    ]
     steps = []
-    for n, message in enumerate(messages, start=1):
-        step = {"n": n}
+    # [{}] — запитання користувача, його жоден вузол не створював; strict=True: якщо події розійшлися
+    # з повідомленнями, краще впасти, ніж приписати час не тому кроку
+    for n, (message, mark) in enumerate(zip(messages, [{}] + marks, strict=True), start=1):
+        step = {"n": n, **mark}
         if n == len(messages):
             step.update(type="final", answer=message.content, stop_reason=stop_reason)
         elif isinstance(message, HumanMessage):
@@ -62,7 +70,9 @@ def _trajectory_steps(messages: list, stop_reason: str | None) -> list[dict]:
 
 def save_trajectory(run: dict, run_id: str) -> None:
     """Записати траєкторію кейсу в runs/<run_id>/trajectories/<case_id>.json."""
-    trajectory = _trajectory_steps(run["result"]["messages"], run["result"]["stop_reason"])
+    trajectory = _trajectory_steps(
+        run["result"]["messages"], run["result"]["stop_reason"], run["result"]["events"]
+    )
     record = {
         "run_id": run_id,
         "case_id": run["id"],

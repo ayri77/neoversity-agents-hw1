@@ -24,12 +24,12 @@ from logger import _trajectory_steps, save_trajectory
     ],
 )
 def test_save_trajectory_type_steps(history: list, stop_reason: str, expected_steps):
-    steps = _trajectory_steps(history, stop_reason)
+    steps = _trajectory_steps(history, stop_reason, histories.make_events(history))
     assert [step["type"] for step in steps] == expected_steps
 
 
 def test_save_trajectory_all_steps():
-    steps = _trajectory_steps(histories.history_full, None)
+    steps = _trajectory_steps(histories.history_full, None, histories.events_full)
     assert steps == [
         {"n": 1, "type": "user", "query": "що в автозапуску і як навантажений процесор?"},
         {
@@ -42,6 +42,9 @@ def test_save_trajectory_all_steps():
             ],
             "usage": {"input_tokens": 100, "output_tokens": 20, "total_tokens": 120},
             "reasoning": "sample reasoning",
+            "node": "agent",
+            "timestamp": "t1",
+            "duration_ms": 100,
         },
         {
             "n": 3,
@@ -50,6 +53,9 @@ def test_save_trajectory_all_steps():
             "tool": "get_resource_metrics",
             "status": "error",
             "output": "хибні аргументи",
+            "node": "tools",
+            "timestamp": "t3",
+            "duration_ms": 20,
         },
         {
             "n": 4,
@@ -58,8 +64,19 @@ def test_save_trajectory_all_steps():
             "tool": "get_inventory",
             "status": "success",
             "output": '{"startup": []}',
+            "node": "tools",
+            "timestamp": "t3",
+            "duration_ms": 20,
         },
-        {"n": 5, "type": "final", "answer": "В автозапуску порожньо", "stop_reason": None},
+        {
+            "n": 5,
+            "type": "final",
+            "answer": "В автозапуску порожньо",
+            "stop_reason": None,
+            "node": "respond",
+            "timestamp": "t4",
+            "duration_ms": 300,
+        },
     ]
 
 
@@ -67,7 +84,12 @@ def test_save_trajectory_unknown_step():
     history = [SystemMessage("sample")] + histories.history_no_call
 
     with pytest.raises(ValueError):
-        _trajectory_steps(history, None)
+        _trajectory_steps(history, None, histories.make_events(history))
+
+
+def test_save_trajectory_events_mismatch():
+    with pytest.raises(ValueError):
+        _trajectory_steps(histories.history_full, None, histories.events_full[:-1])
 
 
 def test_save_trajectory_file(monkeypatch, tmp_path: Path):

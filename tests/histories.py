@@ -91,7 +91,25 @@ history_sources = [
     AIMessage(content="sample content"),
 ]
 
+# Події run_agent для history_full: guard без повідомлень, у tools їх два. Час і тривалість у кожної
+# події свої, щоб тест помітив, якщо вони потраплять не до того кроку.
+events_full = [
+    {"node": "agent", "timestamp": "t1", "duration_ms": 100, "messages": [history_full[1]]},
+    {"node": "guard", "timestamp": "t2", "duration_ms": 1, "messages": []},
+    {"node": "tools", "timestamp": "t3", "duration_ms": 20, "messages": history_full[2:4]},
+    {"node": "respond", "timestamp": "t4", "duration_ms": 300, "messages": [history_full[4]]},
+]
+
+
+def make_events(messages: list) -> list[dict]:
+    """Події для довільної історії: по одній на кожне повідомлення після запитання."""
+    return [
+        {"node": f"node_{i}", "timestamp": f"t{i}", "duration_ms": i, "messages": [message]}
+        for i, message in enumerate(messages[1:], start=1)
+    ]
+
 
 def make_run(messages: list, stop_reason: str | None = None) -> dict:
     """Мінімальний результат _run_case: лише те, що читає save_trajectory."""
-    return {"id": "sample_case", "result": {"messages": messages, "stop_reason": stop_reason}}
+    result = {"messages": messages, "stop_reason": stop_reason, "events": make_events(messages)}
+    return {"id": "sample_case", "result": result}
