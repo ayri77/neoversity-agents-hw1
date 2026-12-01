@@ -17,7 +17,7 @@ from langgraph.prebuilt import ToolNode
 
 import config
 from prompts import SYSTEM_PROMPTS
-from response import STOP_REASONS, ModelAnswer, answer_request, collect_sources
+from response import STOP_REASONS, ModelAnswer, answer_request, code_response, collect_sources
 from safety import guard
 from tools import compare_snapshots, get_inventory, get_resource_metrics
 
@@ -93,7 +93,10 @@ def prepare_agent() -> Runnable:
 
 
 def run_agent(graph: Runnable, query: str) -> dict:
-    """Один прогін на одне питання; повертає кінцевий стан графа і events — вузли з часом виконання."""
+    """Один прогін на одне питання: кінцевий стан графа, events — вузли з часом, error — текст винятку.
+
+    Виняток прогону не зупиняє: відповідь має статус error, а повідомлення й події до збою збережено.
+    """
     initial_state = {
         "messages": [HumanMessage(query)],
         "steps": 0,
@@ -102,31 +105,51 @@ def run_agent(graph: Runnable, query: str) -> dict:
         "response": None,
     }
     events = []
-    state = None
+    state = initial_state
+    error = None
     started = time.perf_counter()  # відлік кроку; started_at у стані — відлік усього прогону
 
-    # stream доповідає після кожного вузла: updates — хто і що змінив (є назва вузла),
-    # values — увесь стан цілком; потрібен лише останній, його повернув би invoke
-    for mode, data in graph.stream(initial_state, stream_mode=["updates", "values"]):
-        if mode == "updates":
-            # рівно одна пара «вузол: оновлення»; якщо раптом дві — краще впасти, ніж записати хибний час
-            [(node, update)] = data.items()
-            # update is None, коли вузол нічого не змінив (guard без зупинки)
-            messages = update.get("messages", []) if update is not None else []
-            duration = time.perf_counter() - started
-            events.append(
-                {
-                    "node": node,
-                    "timestamp": datetime.now(config.timezone).isoformat(),  # справжній час, не config.now()
-                    "duration_ms": round(duration * 1000),
-                    "messages": messages,
-                }
-            )
-            started = time.perf_counter()
-        else:
-            state = data
+    try:
+        # stream доповідає після кожного вузла: updates — хто і що змінив (є назва вузла),
+        # values — увесь стан цілком; потрібен лише останній, його повернув би invoke
+        for mode, data in graph.stream(initial_state, stream_mode=["updates", "values"]):
+            if mode == "updates":
+                # рівно одна пара «вузол: оновлення»; якщо раптом дві — краще впасти, ніж записати хибний час
+                [(node, update)] = data.items()
+                # update is None, коли вузол нічого не змінив (guard без зупинки)
+                messages = update.get("messages", []) if update is not None else []
+                duration = time.perf_counter() - started
+                events.append(
+                    {
+                        "node": node,
+                        "timestamp": datetime.now(
+                            config.timezone
+                        ).isoformat(),  # справжній час, не config.now()
+                        "duration_ms": round(duration * 1000),
+                        "messages": messages,
+                    }
+                )
+                started = time.perf_counter()
+            else:
+                state = data
+    except Exception as e:
+        error = f"{type(e).__name__}: {e}"
+        # повідомлення і подія додаються разом: траєкторія зіставляє їх за порядком
+        error_message = AIMessage(f"Помилка виконання: {error}")
+        events.append(
+            {
+                "node": "error",
+                "timestamp": datetime.now(config.timezone).isoformat(),
+                "duration_ms": round((time.perf_counter() - started) * 1000),
+                "messages": [error_message],
+            }
+        )
+        state = state | {
+            "messages": state["messages"] + [error_message],
+            "response": code_response("error", error_message.content, collect_sources(state["messages"])),
+        }
 
-    return state | {"events": events}
+    return state | {"events": events, "error": error}
 
 
 # ============================== Вузли графа ==============================
@@ -164,13 +187,7 @@ def respond(state: AgentState, answer_llm: Runnable) -> dict:
     sources = collect_sources(state["messages"])
     if state["stop_reason"]:
         reason = STOP_REASONS[state["stop_reason"]] + f" Успішних викликів інструментів: {len(sources)}."
-        response = {
-            "status": state["stop_reason"],
-            "answer": reason,
-            "confidence": 0.0,
-            "clarification_question": None,
-            "sources": sources,
-        }
+        response = code_response(state["stop_reason"], reason, sources)
         return {
             "response": response,
             "messages": [AIMessage(content=reason)],

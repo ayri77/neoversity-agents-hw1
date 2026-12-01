@@ -3,54 +3,54 @@
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 
-def _ai_call(name: str, args: dict, call_id: str) -> AIMessage:
+def ai_call(name: str, args: dict, call_id: str) -> AIMessage:
     """Відповідь моделі з одним викликом інструмента."""
     return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": call_id}])
 
 
 history_repeat = [
     HumanMessage("що в автозапуску?"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_2"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_2"),
 ]
 history_no_repeat = [
     HumanMessage("що в автозапуску?"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_inventory", {"sections": ["startup, os"]}, "call_2"),
+    ai_call("get_inventory", {"sections": ["startup, os"]}, "call_2"),
 ]
 history_ABA = [
     HumanMessage("що в автозапуску?"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_inventory", {"sections": ["os"]}, "call_2"),
+    ai_call("get_inventory", {"sections": ["os"]}, "call_2"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_2"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_2"),
 ]
 history_ABA_keys = [
     HumanMessage("що в автозапуску?"),
-    _ai_call("get_inventory", {"sections": ["startup"], "at": "2026-11-21 14:00:00+01:00"}, "call_1"),
+    ai_call("get_inventory", {"sections": ["startup"], "at": "2026-11-21 14:00:00+01:00"}, "call_1"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_inventory", {"sections": ["os"]}, "call_2"),
+    ai_call("get_inventory", {"sections": ["os"]}, "call_2"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_2"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_2"),
 ]
 history_repeat_keys_order = [
     HumanMessage("що в автозапуску?"),
-    _ai_call("get_inventory", {"sections": ["startup"], "at": "2026-11-21 14:00:00+01:00"}, "call_1"),
+    ai_call("get_inventory", {"sections": ["startup"], "at": "2026-11-21 14:00:00+01:00"}, "call_1"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_inventory", {"at": "2026-11-21 14:00:00+01:00", "sections": ["startup"]}, "call_2"),
+    ai_call("get_inventory", {"at": "2026-11-21 14:00:00+01:00", "sections": ["startup"]}, "call_2"),
 ]
 history_repeat_diff_name = [
     HumanMessage("що в автозапуску?"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
     ToolMessage("{}", tool_call_id="call_1"),
-    _ai_call("get_resource_metrics", {"sections": ["startup"]}, "call_2"),
+    ai_call("get_resource_metrics", {"sections": ["startup"]}, "call_2"),
 ]
 history_no_call = [
     HumanMessage("що в автозапуску?"),
-    _ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
+    ai_call("get_inventory", {"sections": ["startup"]}, "call_1"),
     ToolMessage("{}", tool_call_id="call_1"),
     AIMessage(content="sample content"),
 ]
@@ -86,7 +86,7 @@ history_sources = [
     ),
     ToolMessage('{"cpu": 42}', name="get_resource_metrics", tool_call_id="call_2"),
     ToolMessage('{"startup": ["Steam"]}', name="get_inventory", tool_call_id="call_1"),
-    _ai_call("compare_snapshots", {"sections": ["os"]}, "call_3"),
+    ai_call("compare_snapshots", {"sections": ["os"]}, "call_3"),
     ToolMessage('{"sections": {}}', name="compare_snapshots", tool_call_id="call_3"),
     AIMessage(content="sample content"),
 ]

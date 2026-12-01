@@ -8,7 +8,7 @@ from langchain_core.messages import AIMessage, SystemMessage
 
 import config
 from agent import AgentState, PromptsError, agent, build_graph, prepare_agent, respond, route, run_agent
-from histories import _ai_call, history_no_call, history_no_repeat, history_repeat, history_sources
+from histories import ai_call, history_no_call, history_no_repeat, history_repeat, history_sources
 from prompts import SYSTEM_PROMPTS
 from response import STOP_REASONS, ModelAnswer, answer_request, collect_sources
 
@@ -135,7 +135,7 @@ def test_agent_error(monkeypatch):
 
 def test_graph_ok():
 
-    call = _ai_call("get_inventory", {"sections": ["startup"]}, "call_1")
+    call = ai_call("get_inventory", {"sections": ["startup"]}, "call_1")
     llm = FakeModel(call, AIMessage("в автозапуску Steam"))
 
     answer_llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
@@ -150,12 +150,13 @@ def test_graph_ok():
     assert [e["node"] for e in out["events"]] == ["agent", "guard", "tools", "agent", "guard", "respond"]
     assert out["messages"][1:] == [m for e in out["events"] for m in e["messages"]]
     assert all(e["duration_ms"] >= 0 for e in out["events"])
+    assert out["error"] is None
 
 
 def test_graph_loop():
 
-    call_1 = _ai_call("get_inventory", {"sections": ["startup"]}, "call_1")
-    call_2 = _ai_call("get_inventory", {"sections": ["startup"]}, "call_2")
+    call_1 = ai_call("get_inventory", {"sections": ["startup"]}, "call_1")
+    call_2 = ai_call("get_inventory", {"sections": ["startup"]}, "call_2")
     llm = FakeModel(call_1, call_2)
 
     answer_llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
@@ -182,3 +183,18 @@ def test_graph_duration():
     assert out["events"][0]["duration_ms"] >= 40
     assert out["events"][1]["duration_ms"] < 40
     assert all(before <= datetime.fromisoformat(e["timestamp"]) <= after for e in out["events"])
+
+
+def test_graph_error():
+    llm = FakeModel(ai_call("get_inventory", {"sections": ["startup"]}, "call_1"))
+    answer_llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
+    graph = build_graph(llm, answer_llm)
+    out = run_agent(graph, "що в автозапуску?")
+
+    assert out["response"]["status"] == "error"
+    assert "IndexError" in out["error"]
+    assert len(out["response"]["sources"]) == 1
+    assert [e["node"] for e in out["events"]] == ["agent", "guard", "tools", "error"]
+    assert out["messages"][1:] == [m for e in out["events"] for m in e["messages"]]
+    assert out["response"]["answer"] == out["messages"][-1].content
+    assert all(e["duration_ms"] >= 0 for e in out["events"])

@@ -66,3 +66,14 @@ def answer_request(messages: list) -> list:
     text = ANSWER_INSTRUCTION + "\n" + "\n".join(lines)
 
     return messages + [HumanMessage(text)]
+
+
+def code_response(status: str, answer: str, sources: list) -> dict:
+    """Відповідь від коду, без моделі (зупинив guard або сталася помилка): ті самі поля, що з ModelAnswer."""
+    return {
+        "status": status,
+        "answer": answer,
+        "confidence": 0.0,
+        "clarification_question": None,
+        "sources": sources,
+    }

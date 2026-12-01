@@ -159,7 +159,7 @@ def _case_record(run: dict) -> dict:
         "run_time_s": run["run_time"],
         "check_result": run["check_result"],
         "trajectory": f"trajectories/{run['id']}.json",
-        "error": None,
+        "error": result["error"],
     }
 
 
