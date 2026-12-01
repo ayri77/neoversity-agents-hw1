@@ -77,6 +77,7 @@ class TestModelAnswer:
         ["status", "answer", "confidence"],
     )
     def test_response_required(self, field):
+        # той самий набір без одного поля
         data = {k: v for k, v in TEST_CASE.items() if k != field}
         with pytest.raises(ValidationError):
             ModelAnswer(**data)

@@ -20,7 +20,7 @@ class FakeModel:
     """Підроблена модель: запам'ятовує останній запит і повертає готові відповіді по черзі."""
 
     def __init__(self, *replies: AIMessage | ModelAnswer) -> None:
-        self.replies = list(replies)
+        self.replies = list(replies)  # *replies — кортеж, з нього не можна виймати pop
         self.request = None
 
     def invoke(self, request: list) -> AIMessage | ModelAnswer:
@@ -148,6 +148,7 @@ def test_graph_ok():
     assert len(out["response"]["sources"]) == 1
     assert out["response"]["sources"][0]["tool"] == "get_inventory"
     assert [e["node"] for e in out["events"]] == ["agent", "guard", "tools", "agent", "guard", "respond"]
+    # повідомлення з подій підряд = історія без запитання: на цьому тримаються мітки часу траєкторії
     assert out["messages"][1:] == [m for e in out["events"] for m in e["messages"]]
     assert all(e["duration_ms"] >= 0 for e in out["events"])
     assert out["error"] is None
@@ -156,6 +157,7 @@ def test_graph_ok():
 def test_graph_loop():
 
     call_1 = ai_call("get_inventory", {"sections": ["startup"]}, "call_1")
+    # окремий об'єкт: те саме повідомлення двічі LangGraph замінить за id, а не додасть
     call_2 = ai_call("get_inventory", {"sections": ["startup"]}, "call_2")
     llm = FakeModel(call_1, call_2)
 
@@ -186,6 +188,7 @@ def test_graph_duration():
 
 
 def test_graph_error():
+    # одна відповідь на два виклики: другий впаде з IndexError
     llm = FakeModel(ai_call("get_inventory", {"sections": ["startup"]}, "call_1"))
     answer_llm = FakeModel(ModelAnswer(status="answered", answer="A", confidence=0.9))
     graph = build_graph(llm, answer_llm)

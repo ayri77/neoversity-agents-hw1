@@ -18,6 +18,8 @@ def _find_repeat(messages: list) -> bool:
     tool_calls = []
     for message in messages:
         if isinstance(message, AIMessage):
+            # виклики цієї ж відповіді порівнюємо лише з попередніми відповідями: два однакові
+            # виклики в одній відповіді — зайвий виклик, а не зациклення
             current_tool_calls = []
             for tool_call in message.tool_calls:
                 if (tool_call["name"], tool_call["args"]) in tool_calls:
@@ -42,6 +44,7 @@ def _steps_exceeded(steps: int) -> bool:
 
 def guard(state: dict) -> dict:
     """Вузол захисту: перша причина зупинки за пріоритетом loop → timeout → step_limit."""
+    # без викликів модель уже відповіла: зупиняти нічого, навіть якщо ліміти вичерпано
     if not state["messages"][-1].tool_calls:
         return {}
 

@@ -64,6 +64,7 @@ def _run_case(graph: Runnable, case: dict) -> dict:
         if "LLM" in key:
             raise TestCaseError("Заборонено в тест-кейсах змінювати налаштування LLM-моделі")
 
+    # налаштування — атрибути модуля config: підміняємо на час кейсу і повертаємо у finally
     saved = {key: getattr(config, key) for key in overrides}
     try:
         for key, value in overrides.items():
@@ -184,6 +185,7 @@ def save_results(results: list[dict], run_id: str) -> None:
 
     print(f"Прогін {run_id}: {passed}/{total}")
 
+
 # ============================== Запуск ==============================
 
 
@@ -206,4 +208,3 @@ def run_cases() -> None:
 
 if __name__ == "__main__":
     run_cases()
-    

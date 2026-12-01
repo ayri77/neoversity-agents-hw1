@@ -46,6 +46,9 @@ def _end_less_now(v: datetime) -> datetime:
     return v
 
 
+# Дата з перевірками, спільна для всіх схем: спершу пояс config, потім «не в майбутньому».
+# WithJsonSchema змінює лише те, що бачить модель: без нього Pydantic додає format: date-time, а він
+# (RFC 3339) вимагає зсуву, і gpt-6-luna дописувала його попри опис «не вказуй часовий зсув».
 LocalDatetime = Annotated[
     datetime,
     AfterValidator(_convert_to_config_timezone),
@@ -71,7 +74,7 @@ def _normalize_choices(v: Any, allowed: tuple[str], choices_name: str) -> list[s
             f"Невідомі {choices_name}: {', '.join(bad)}. Допустимі {choices_name}: {', '.join(allowed)}"
         )
 
-    # повертаємо список без дублів
+    # список без дублів: ключі словника унікальні й зберігають порядок першої появи
     return list(dict.fromkeys(v))
 
 
@@ -179,6 +182,8 @@ def get_resource_metrics(start: datetime, end: datetime, metrics: list[str]) -> 
 class InventoryInput(BaseModel):
     """Параметри для запиту інвентаризації"""
 
+    # default_factory, а не default: «зараз» обчислюється під час виклику, а не імпорту;
+    # validate_default: типове значення теж проходить перевірки
     at: LocalDatetime = Field(
         default_factory=config.now,
         validate_default=True,
@@ -339,6 +344,7 @@ class CompareInput(BaseModel):
 def _diff_section(old: list[dict], new: list[dict], key: str) -> dict:
     """Порівняння двох секцій інвентаризації: додані, видалені та змінені записи."""
     result = {"added": [], "removed": [], "changed": []}
+    # словники за ключем: запис з іншого знімка знаходимо одразу, порядок записів не важливий
     old_by_key = {r[key]: r for r in old}
     new_by_key = {r[key]: r for r in new}
 

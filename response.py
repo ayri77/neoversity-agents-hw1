@@ -27,6 +27,7 @@ def collect_sources(messages: list) -> list[dict]:
 
     tool_answers = [m for m in messages if isinstance(m, ToolMessage)]
 
+    # результат шукаємо за id виклику: порядок результатів може не збігатися з порядком викликів
     by_id = {r.tool_call_id: r for r in tool_answers}
 
     tool_executed = []
@@ -60,6 +61,7 @@ def answer_request(messages: list) -> list:
     Повертає новий список, щоб прохання не потрапило в історію графа. Описи полів — у тексті,
     бо без них gemma через Ollama плутала статуси (проба: 4 з 6 без описів, 6 з 6 з описами).
     """
+    # описи беремо зі схеми, щоб не писати їх двічі
     properties = ModelAnswer.model_json_schema()["properties"]
 
     lines = [f"- {name}: {field['description']}" for name, field in properties.items()]

@@ -63,5 +63,6 @@ BASE_EXPECTED = {
     ],
 )
 def test_check_expected(changes, check_result):
+    # база + відмінність: значення з changes замінюють базові
     expected = {**BASE_EXPECTED, **changes}
     assert _check_expected(OUT, expected) == check_result

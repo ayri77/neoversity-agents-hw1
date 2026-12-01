@@ -54,7 +54,7 @@ def _trajectory_steps(messages: list, stop_reason: str | None, events: list) -> 
         elif isinstance(message, AIMessage):
             step.update(
                 type="model",
-                thought=message.text,
+                thought=message.text,  # не content: у деяких провайдерів це список блоків
                 calls=_model_calls(message),
                 usage=message.usage_metadata,
                 reasoning=message.additional_kwargs.get("reasoning_content"),

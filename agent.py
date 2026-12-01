@@ -85,6 +85,7 @@ def prepare_agent() -> Runnable:
     llm = _make_llm(config.LLM_REQUEST_TIMEOUT_S, config.LLM_REASONING)
     llm = llm.bind_tools(LLM_TOOLS)
 
+    # заповнити поля готовою відповіддю можна без міркувань: так у рази швидше
     answer_llm = _make_llm(config.LLM_REQUEST_TIMEOUT_S, reasoning=False).with_structured_output(ModelAnswer)
 
     graph = build_graph(llm, answer_llm)
@@ -161,6 +162,7 @@ def agent(state: AgentState, llm: Runnable) -> dict:
     system_prompt = SYSTEM_PROMPTS[config.PROMPT_VERSION]
 
     current_date = config.now().strftime("%Y-%m-%d %H:%M")
+    # системний промпт лише в запиті, в історію графа не потрапляє
     request = [SystemMessage(system_prompt.format(current_date=current_date))] + state["messages"]
 
     reply = llm.invoke(request)
@@ -207,6 +209,8 @@ def build_graph(llm: Runnable, answer_llm: Runnable) -> Runnable:
     """Зібрати граф: agent → guard → tools або respond."""
     builder = StateGraph(AgentState)
 
+    # граф передає вузлу лише стан, тож модель підставляємо заздалегідь через partial;
+    # тести так само підставляють підроблену
     builder.add_node("agent", partial(agent, llm=llm))
     builder.add_node("guard", guard)
     builder.add_node("respond", partial(respond, answer_llm=answer_llm))
