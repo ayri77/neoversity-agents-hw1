@@ -1,6 +1,9 @@
-"""Фінальна відповідь агента: джерела, зібрані кодом з історії повідомлень."""
+"""Фінальна відповідь агента: джерела з історії повідомлень і схема відповіді моделі."""
+
+from typing import Literal
 
 from langchain_core.messages import AIMessage, ToolMessage
+from pydantic import BaseModel, Field
 
 
 def collect_sources(messages: list) -> list[dict]:
@@ -24,3 +27,19 @@ def collect_sources(messages: list) -> list[dict]:
             tool_executed.append({"tool": call["name"], "args": call["args"], "result": answer.content})
 
     return tool_executed
+
+
+class ModelAnswer(BaseModel):
+    """Відповідь користувачеві"""
+
+    status: Literal["answered", "no_data", "unsupported", "needs_clarification"] = Field(
+        description="Стан відповіді. answered - відповідь надано, "
+        "no_data - дані за потрібний період не знайдено, "
+        "unsupported - такого показника немає в інструментів, "
+        "needs_clarification - потрібно уточнення"
+    )
+    answer: str = Field(description="Суть відповіді користувачеві.")
+    confidence: float = Field(description="Оцінка впевненості у відповіді від 0 до 1", ge=0, le=1)
+    clarification_question: str | None = Field(
+        default=None, description="Уточнювальне запитання, лише якщо status = needs_clarification"
+    )
