@@ -1,5 +1,7 @@
 # ReAct-агент для аналізу стану ноутбука
 
+> Course homework 1: a read-only ReAct agent for laptop diagnostics on synthetic data. The final project, with an English README: [laptop-support-mas](https://github.com/ayri77/laptop-support-mas).
+
 ## 1. Опис проєкту
 
 Агент на LangGraph відповідає українською на питання про стан ноутбука: що встановлено, що запускається
